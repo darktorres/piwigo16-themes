@@ -15,7 +15,8 @@
       "extension_description": "Un pack de 6 thèmes comprenant:\r\n\r\n- Boréalis Blue\r\n- Boréalis Green\r\n- Boréalis Orange\r\n- Boréalis Pink\r\n- Boréalis Purple\r\n- Boréalis Red",
       "revision_description": "Removing Windows system files.",
       "file_url": "https://piwigo.org/ext/upload/extension-345/revision-1527/Borealis_1.0.1.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1527"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1527",
+      "thumbnail": "thumbnails/Boréalis.jpg"
     },
     "Bubble_1.0.5": {
       "filename": "Bubble_1.0.5.zip",
@@ -28,7 +29,8 @@
       "extension_description": "A former template, converted to a theme for the Csn template.\r\n\r\nTo install, download then unzip the archive in the \"/templates/Csn\" folder (not in the /template/yoga folder).\r\n\r\nMain colour: blue\r\n\r\n\r\n",
       "revision_description": "Removing Windows system files.",
       "file_url": "https://piwigo.org/ext/upload/extension-332/revision-1528/Bubble_1.0.5.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1528"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1528",
+      "thumbnail": "thumbnails/Bubble.jpg"
     },
     "Csn_1.0.2": {
       "filename": "Csn_1.0.2.zip",
@@ -41,7 +43,8 @@
       "extension_description": "Un thème simple et gris. Pour le template yoga.",
       "revision_description": "Removing Windows system files.",
       "file_url": "https://piwigo.org/ext/upload/extension-337/revision-1529/Csn_1.0.2.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1529"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1529",
+      "thumbnail": "thumbnails/Csn.jpg"
     },
     "Float_1.4": {
       "filename": "Float_1.4.zip",
@@ -54,7 +57,8 @@
       "extension_description": "Style for PwgCarbon_dft\r\nBasic theme that uses the jQuery Masonry",
       "revision_description": "Same Piwigo 2.6.0",
       "file_url": "https://piwigo.org/ext/upload/extension-642/revision-4684/Float_1.4.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=4684"
+      "download_url": "https://piwigo.org/ext/download.php?rid=4684",
+      "thumbnail": "thumbnails/Float.jpg"
     },
     "Full_Background_2.5.1": {
       "filename": "Full_Background_2.5.1.zip",
@@ -67,7 +71,8 @@
       "extension_description": "This theme displays the picture as the background of the page. When browsing the pictures, the background swipes and the thumbnail flips.\r\nDue to a higher-than-average loading time, it's recommended to not use it on galleries with numerous pictures.",
       "revision_description": "New languages:\r\n* Bulgarian (Български [BG]), thanks to turnokopa\r\n* Estonian (Estonian [EE]), thanks to kersta\r\n* Hungarian (Magyar [HU]), thanks to samli\r\n* Romanian (Română [RO]), thanks to smarmie\r\n* Swedish (Svenska [SE]), thanks to AndersS",
       "file_url": "https://piwigo.org/ext/upload/extension-649/revision-5021/Full_Background_2.5.1.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5021"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5021",
+      "thumbnail": "thumbnails/Full_Background.jpg"
     },
     "Greenpixel_1.0.1": {
       "filename": "Greenpixel_1.0.1.zip",
@@ -80,7 +85,8 @@
       "extension_description": "It's a modification of the theme Sylvia with the colors green and red.\r\n \r\nThe icons where taken from the theme Sakura BW.",
       "revision_description": "Smoothed the edges of the menu box.",
       "file_url": "https://piwigo.org/ext/upload/extension-546/revision-2859/Greenpixel_1.0.1.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=2859"
+      "download_url": "https://piwigo.org/ext/download.php?rid=2859",
+      "thumbnail": "thumbnails/Greenpixel.jpg"
     },
     "Junk_1.0.1": {
       "filename": "Junk_1.0.1.zip",
@@ -93,7 +99,8 @@
       "extension_description": "Thème avec un style original et coloré.\r\nmenus horizontaux\r\nquick_connection et quick_register originaux\r\nconfigurable en plusieurs couleurs",
       "revision_description": "bug fix",
       "file_url": "https://piwigo.org/ext/upload/extension-763/revision-4990/Junk_1.0.1.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=4990"
+      "download_url": "https://piwigo.org/ext/download.php?rid=4990",
+      "thumbnail": "thumbnails/Junk.jpg"
     },
     "Keaihui_1.0": {
       "filename": "Keaihui_1.0.zip",
@@ -119,7 +126,8 @@
       "extension_description": "A template with a Linux-like theme ...\r\nMain colours: coffee, cream\r\n\r\nNote: put the unzipped template directly in the template folder",
       "revision_description": "Removing Windows system files and change \"themeconf.inc.php.",
       "file_url": "https://piwigo.org/ext/upload/extension-333/revision-1526/KoffeeTux_1.0.7.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1526"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1526",
+      "thumbnail": "thumbnails/KoffeeTux.jpg"
     },
     "Lineaments": {
       "filename": "Lineaments.zip",
@@ -132,7 +140,8 @@
       "extension_description": "Template based on monblancxl",
       "revision_description": "New release compatible piwigo 2.0\r\nPlanned for photos 640px\r\nTested only on the release 2.0",
       "file_url": "https://piwigo.org/ext/upload/extension-91/revision-1029/Lineaments.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1029"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1029",
+      "thumbnail": "thumbnails/Linéaments.jpg"
     },
     "Metal_1.2": {
       "filename": "Metal_1.2.zip",
@@ -145,7 +154,8 @@
       "extension_description": "Theme of stainless steel with a few little rusted bolts and a dot of solder",
       "revision_description": "- Corrected syntax",
       "file_url": "https://piwigo.org/ext/upload/extension-553/revision-3251/Metal_1.2.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3251"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3251",
+      "thumbnail": "thumbnails/Metal.jpg"
     },
     "Moewp": {
       "filename": "Moewp.zip",
@@ -158,7 +168,8 @@
       "extension_description": "'MoeWP' Theme is a modification of default 'Sylvia' theme.  It has a pink look with small fixes. It's designed for http://www.moewp.com (no longer using Piwigo)\r\n\r\nThis theme is not suitable for languages like Hebrew (עברית IL) which starts from the right instead of the left.",
       "revision_description": "- Small updates",
       "file_url": "https://piwigo.org/ext/upload/extension-526/revision-3011/Moewp.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3011"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3011",
+      "thumbnail": "thumbnails/MoeWP_Theme.jpg"
     },
     "OS_default_2.6.3": {
       "filename": "OS_default_2.6.3.zip",
@@ -184,7 +195,8 @@
       "extension_description": "This theme depends on the 'OS_default' plugin.  Please download it first:\r\nhttp://piwigo.org/ext/extension_view.php?eid=497\r\n\r\nThis theme has a clear/blue style, faded background for the bars, rounded thumbnails, and also:\r\n-tooltips are shown for icons (see the screenshot)\r\n-one menu is horizontal\r\n-the menu on the left is dynamic: the block can be hidden or shown by clicking on it\r\n-the menus are shown on every page except photo pages\r\n\r\nThe dynamic tabs and display of the menus on pages can be customized:\r\ncreate themeconf_local.inc.php in \"OS_glass\" folder and write/customize this:\r\n\r\n$themeconf = array(\r\n\t'add_menu_on_public_pages' => true,\t# activation\r\n\t'Exclude' => array('theNBMPage','thePicturePage','thePopuphelpPage',),\t# Excluded pages\r\n\t'tab_system' => true,\t# activation of dynamic tabs\r\n\t'tab_closed' => array('mbLinks','mbTags','mbSpecials','mbIdentification'),\t# tabs which are closed when the page is loaded\r\n);\r\n\r\nEnjoy!\r\n",
       "revision_description": "fully 2.7 compliant ",
       "file_url": "https://piwigo.org/ext/upload/extension-498/revision-5307/OS_glass_2.4.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5307"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5307",
+      "thumbnail": "thumbnails/OS_glass.jpg"
     },
     "OS_glass_clear_2.4.0": {
       "filename": "OS_glass_clear_2.4.0.zip",
@@ -197,7 +209,8 @@
       "extension_description": "This theme depends on the 'OS_default' plugin.  Please download it first:\r\nhttp://piwigo.org/ext/extension_view.php?eid=497\r\n\r\nThis theme has a clear blue style, faded background for the bars, rounded thumbnails, and also:\r\n-tooltips are shown for icons (see the screenshot)\r\n-one menu is horizontal\r\n-the menu on the left is dynamic: the block can be hidden or shown by clicking on it\r\n-the menus are shown on every page except photo pages\r\n\r\nThe dynamic tabs and display of the menus on pages can be customized:\r\ncreate themeconf_local.inc.php in \"OS_glass\" folder and write/customize this:\r\n\r\n$themeconf = array(\r\n\t'add_menu_on_public_pages' => true,\t# activation\r\n\t'Exclude' => array('theNBMPage','thePicturePage','thePopuphelpPage',),\t# Excluded pages\r\n\t'tab_system' => true,\t# activation of dynamic tabs\r\n\t'tab_closed' => array('mbLinks','mbTags','mbSpecials','mbIdentification'),\t# tabs which are closed when the page is loaded\r\n);\r\n\r\nEnjoy!\r\n",
       "revision_description": "fully 2.7 compliant ",
       "file_url": "https://piwigo.org/ext/upload/extension-514/revision-5308/OS_glass_clear_2.4.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5308"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5308",
+      "thumbnail": "thumbnails/OS_glass_clear.jpg"
     },
     "OS_glass_dark_2.4.0": {
       "filename": "OS_glass_dark_2.4.0.zip",
@@ -210,7 +223,8 @@
       "extension_description": "This theme depends on the 'OS_default' plugin.  Please download it first:\r\nhttp://piwigo.org/ext/extension_view.php?eid=497\r\n\r\nThis theme has a black/dark blue style, faded background for the bars, rounded thumbnails, and also:\r\n-tooltips are shown for icons (see the screenshot)\r\n-one menu is horizontal\r\n-the menu on the left is dynamic: the block can be hidden or shown by clicking on it\r\n-the menus are shown on every page except photo pages\r\n\r\nThe dynamic tabs and display of the menus on pages can be customized:\r\ncreate themeconf_local.inc.php in \"OS_glass\" folder and write/customize this:\r\n\r\n$themeconf = array(\r\n\t'add_menu_on_public_pages' => true,\t# activation\r\n\t'Exclude' => array('theNBMPage','thePicturePage','thePopuphelpPage',),\t# Excluded pages\r\n\t'tab_system' => true,\t# activation of dynamic tabs\r\n\t'tab_closed' => array('mbLinks','mbTags','mbSpecials','mbIdentification'),\t# tabs which are closed when the page is loaded\r\n);\r\n\r\nEnjoy!\r\n",
       "revision_description": "fully 2.7 compliant ",
       "file_url": "https://piwigo.org/ext/upload/extension-515/revision-5309/OS_glass_dark_2.4.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5309"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5309",
+      "thumbnail": "thumbnails/OS_glass_dark.jpg"
     },
     "OS_glass_dark_2_2.4.0": {
       "filename": "OS_glass_dark_2_2.4.0.zip",
@@ -223,7 +237,8 @@
       "extension_description": "This theme depends on the 'OS_default' plugin.  Please download it first:\r\nhttp://piwigo.org/ext/extension_view.php?eid=497\r\n\r\nThis theme has a black/dark blue effect, faded background for the bars, rounded thumbnails, and also:\r\n-tooltips are shown for icons (see the screenshot)\r\n-one menu is horizontal\r\n-the menu on the left is dynamic : the block can be hidden or shown by clicking on it\r\n-the menus are shown on every page except photo pages\r\n\r\nThe dynamic tabs and display of the menus on pages can be customized:\r\ncreate themeconf_local.inc.php in \"OS_glass\" folder and write/customize this:\r\n\r\n$themeconf = array(\r\n\t'add_menu_on_public_pages' => true,\t# activation\r\n\t'Exclude' => array('theNBMPage','thePicturePage','thePopuphelpPage',),\t# Excluded pages\r\n\t'tab_system' => true,\t# activation of dynamic tabs\r\n\t'tab_closed' => array('mbLinks','mbTags','mbSpecials','mbIdentification'),\t# tabs which are closed when the page is loaded\r\n);\r\n\r\nEnjoy!\r\n",
       "revision_description": "fully 2.7 compliant ",
       "file_url": "https://piwigo.org/ext/upload/extension-516/revision-5310/OS_glass_dark_2_2.4.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5310"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5310",
+      "thumbnail": "thumbnails/OS_glass_dark_2.jpg"
     },
     "Orange": {
       "filename": "Orange.zip",
@@ -236,7 +251,8 @@
       "extension_description": "this is just a modification of the yoga/Sylvia theme for color yellow/orange\r\n\r\nIt was made for my site http://www.brangier.com/piwigo/\r\n\r\nTo install it you'll have to copy the 'Orange' folder in : piwigo/template/yoga/theme/",
       "revision_description": "first version",
       "file_url": "https://piwigo.org/ext/upload/extension-365/revision-1553/Orange.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1553"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1553",
+      "thumbnail": "thumbnails/Orange.jpg"
     },
     "Pack_D1_1_0_4": {
       "filename": "Pack_D1_1_0_4.zip",
@@ -249,7 +265,8 @@
       "extension_description": "For floPure template, here comes a pack with several themes.\r\n\r\n- gorgeous theme \"autumn\", highly web 2.0, playing with colors (random colors)\r\n- very conceptual theme \"freaky\"",
       "revision_description": "compatible floPure 2.1.0",
       "file_url": "https://piwigo.org/ext/upload/extension-233/revision-1221/Pack_D1_1_0_4.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1221"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1221",
+      "thumbnail": "thumbnails/Pack_D1_for_floPure.jpg"
     },
     "Pack_blue_v2_0_5": {
       "filename": "Pack_blue_v2_0_5.zip",
@@ -262,7 +279,8 @@
       "extension_description": "For the template floPure only !\r\n\r\nIncluded themes:\r\n- clear_blue\r\n- tr_clear_blue\r\n- sky",
       "revision_description": "compatible 2.1.0",
       "file_url": "https://piwigo.org/ext/upload/extension-143/revision-1222/Pack_blue_v2_0_5.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1222"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1222",
+      "thumbnail": "thumbnails/Pack_blue_for_floPure.jpg"
     },
     "Pack_grey_v2_0_5": {
       "filename": "Pack_grey_v2_0_5.zip",
@@ -275,7 +293,8 @@
       "extension_description": "For the template floPure only !\r\n\r\nThemes included:\r\n- grey_light\r\n- grey_plastic",
       "revision_description": "-compatible floPure 2.1.0",
       "file_url": "https://piwigo.org/ext/upload/extension-158/revision-1220/Pack_grey_v2_0_5.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1220"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1220",
+      "thumbnail": "thumbnails/Pack_grey_for_floPure.jpg"
     },
     "PaysonsPlaces_11459": {
       "filename": "PaysonsPlaces_11459.zip",
@@ -288,7 +307,8 @@
       "extension_description": "A Light theme with horizontal menu scrolling effects using static backgrounds 1. color 2. Grey scale. Both background used color is true background grey scale is used on the tables.",
       "revision_description": "A Light theme with horizontal menu scrolling effects using static backgrounds 1. color 2. Grey scale. Both background used color is true background grey scale is used on the tables.\r\n\r\nRemoved \"Name:1\" used to identify a location in the footer",
       "file_url": "https://piwigo.org/ext/upload/extension-557/revision-2970/PaysonsPlaces_11459.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=2970"
+      "download_url": "https://piwigo.org/ext/download.php?rid=2970",
+      "thumbnail": "thumbnails/PaysonsPlaces.jpg"
     },
     "Pepito": {
       "filename": "Pepito.zip",
@@ -301,7 +321,8 @@
       "extension_description": "Here is the first draft of my theme 'Pepito.'\r\nIt was made ​​from the theme 'sakurabw'\r\nYour feedback is welcome!",
       "revision_description": "Tested on Piwigo 2.2.5, only",
       "file_url": "https://piwigo.org/ext/upload/extension-576/revision-3079/Pepito.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3079"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3079",
+      "thumbnail": "thumbnails/Pepito.jpg"
     },
     "Pesme-Black-Purple-Blue": {
       "filename": "Pesme-Black-Purple-Blue.zip",
@@ -327,7 +348,8 @@
       "extension_description": "Colors of autumn, randomly chosen for thumbnails, \"S\" blocks - a must have!",
       "revision_description": "update for piwigo 12",
       "file_url": "https://piwigo.org/ext/upload/extension-443/revision-8009/Pure_autumn_1.5.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=8009"
+      "download_url": "https://piwigo.org/ext/download.php?rid=8009",
+      "thumbnail": "thumbnails/Pure_autumn.jpg"
     },
     "Pure_clear_blue_1.3.0": {
       "filename": "Pure_clear_blue_1.3.0.zip",
@@ -340,7 +362,8 @@
       "extension_description": "This is my first style.\r\nRounded corners, a tranquil blue - a very peaceful, like-able theme.",
       "revision_description": "fully 2.7 compliant",
       "file_url": "https://piwigo.org/ext/upload/extension-383/revision-5319/Pure_clear_blue_1.3.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5319"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5319",
+      "thumbnail": "thumbnails/Pure_clear_blue.jpg"
     },
     "Pure_default_1.5.1": {
       "filename": "Pure_default_1.5.1.zip",
@@ -366,7 +389,8 @@
       "extension_description": "A special \"freaky\" theme that's more of a concept than a theme.\r\nOther backgrounds included.",
       "revision_description": "fully 2.7 compliant",
       "file_url": "https://piwigo.org/ext/upload/extension-444/revision-5317/Pure_freaky_1.3.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5317"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5317",
+      "thumbnail": "thumbnails/Pure_freaky.jpg"
     },
     "Pure_green_nature_1.4.0": {
       "filename": "Pure_green_nature_1.4.0.zip",
@@ -379,7 +403,8 @@
       "extension_description": "Rounded corners and a green inspired from nature are the two characteristics of this theme.",
       "revision_description": "small color change",
       "file_url": "https://piwigo.org/ext/upload/extension-385/revision-7554/Pure_green_nature_1.4.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=7554"
+      "download_url": "https://piwigo.org/ext/download.php?rid=7554",
+      "thumbnail": "thumbnails/Pure_green_nature.jpg"
     },
     "Pure_grey_1.4.0": {
       "filename": "Pure_grey_1.4.0.zip",
@@ -392,7 +417,8 @@
       "extension_description": "This theme is a subtle mix of grey with rounded corners and a slight glossy effect",
       "revision_description": "small color change",
       "file_url": "https://piwigo.org/ext/upload/extension-445/revision-7553/Pure_grey_1.4.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=7553"
+      "download_url": "https://piwigo.org/ext/download.php?rid=7553",
+      "thumbnail": "thumbnails/Pure_grey.jpg"
     },
     "Pure_grey_plastic_1.4.0": {
       "filename": "Pure_grey_plastic_1.4.0.zip",
@@ -405,7 +431,8 @@
       "extension_description": "This theme is a subtle mix of grey with rounded corners and 3d and glossy effects.",
       "revision_description": "small color change",
       "file_url": "https://piwigo.org/ext/upload/extension-446/revision-7552/Pure_grey_plastic_1.4.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=7552"
+      "download_url": "https://piwigo.org/ext/download.php?rid=7552",
+      "thumbnail": "thumbnails/Pure_grey_plastic.jpg"
     },
     "Pure_sky_1.4.0": {
       "filename": "Pure_sky_1.4.0.zip",
@@ -418,7 +445,8 @@
       "extension_description": "Welcome your guests in the sky!  Light blue theme with clouds at the top.",
       "revision_description": "small change on the picture page",
       "file_url": "https://piwigo.org/ext/upload/extension-447/revision-7551/Pure_sky_1.4.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=7551"
+      "download_url": "https://piwigo.org/ext/download.php?rid=7551",
+      "thumbnail": "thumbnails/Pure_sky.jpg"
     },
     "Pure_tr_clear_blue_1.3.0": {
       "filename": "Pure_tr_clear_blue_1.3.0.zip",
@@ -431,7 +459,8 @@
       "extension_description": "Similar to the 'Pure_clear_blue' theme, this theme has rounded corners, an image as background - which can be changed - and a blue style.",
       "revision_description": "fully 2.7 compliant",
       "file_url": "https://piwigo.org/ext/upload/extension-386/revision-5322/Pure_tr_clear_blue_1.3.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5322"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5322",
+      "thumbnail": "thumbnails/Pure_tr_clear_blue.jpg"
     },
     "Pure_tr_green_nature_1.4": {
       "filename": "Pure_tr_green_nature_1.4.zip",
@@ -444,7 +473,8 @@
       "extension_description": "Rounded corners and a green inspired from nature are the two main characteristics of this theme. The picture background - which can be changed - is what differs this from the 'Pure_green_nature' theme.",
       "revision_description": "small color change",
       "file_url": "https://piwigo.org/ext/upload/extension-442/revision-7550/Pure_tr_green_nature_1.4.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=7550"
+      "download_url": "https://piwigo.org/ext/download.php?rid=7550",
+      "thumbnail": "thumbnails/Pure_tr_green_nature.jpg"
     },
     "PwgCarbon_1.4": {
       "filename": "PwgCarbon_1.4.zip",
@@ -457,7 +487,8 @@
       "extension_description": "Requires the instalation of PwgCarbon_dft\r\nTheme is configurable for choice of color, background and background images\r\nChoice of opening images in a lighting box, choice of reflection thumbnails.",
       "revision_description": "Same Piwigo 2.6.0",
       "file_url": "https://piwigo.org/ext/upload/extension-640/revision-4687/PwgCarbon_1.4.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=4687"
+      "download_url": "https://piwigo.org/ext/download.php?rid=4687",
+      "thumbnail": "thumbnails/PwgCarbon.jpg"
     },
     "PwgCarbon_dft_1.6": {
       "filename": "PwgCarbon_dft_1.6.zip",
@@ -470,7 +501,8 @@
       "extension_description": "Theme with horizontal menu at the top of page\r\nMiniature reflection\r\nNew page picture",
       "revision_description": "Same Piwigo 2.6.0",
       "file_url": "https://piwigo.org/ext/upload/extension-639/revision-4689/PwgCarbon_dft_1.6.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=4689"
+      "download_url": "https://piwigo.org/ext/download.php?rid=4689",
+      "thumbnail": "thumbnails/PwgCarbon_dft.jpg"
     },
     "Sable": {
       "filename": "Sable.zip",
@@ -483,7 +515,8 @@
       "extension_description": " this is just a modification of the yoga/Sylvia theme for color Sand/Blue\r\n\r\nIt was made for my site http://www.brangier.com/piwigo/\r\n\r\nTo install it you'll have to copy the 'Sable' folder in : piwigo/template/yoga/theme/",
       "revision_description": "first version",
       "file_url": "https://piwigo.org/ext/upload/extension-366/revision-1555/Sable.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1555"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1555",
+      "thumbnail": "thumbnails/Sable.jpg"
     },
     "Slide_2.8": {
       "filename": "Slide_2.8.zip",
@@ -496,7 +529,8 @@
       "extension_description": "Navigation par slide entre les pages.\r\nConfigurable en deux couleurs.",
       "revision_description": "Modification des onglets, pour laisser plus de place à la page, quand il y a plus de 3 onglets ouverts, les onglets se rabattent de moitié.\r\nCompatibilité accru avec GThumb+ ",
       "file_url": "https://piwigo.org/ext/upload/extension-688/revision-5019/Slide_2.8.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5019"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5019",
+      "thumbnail": "thumbnails/Slide.jpg"
     },
     "Slim_2.0": {
       "filename": "Slim_2.0.zip",
@@ -509,7 +543,8 @@
       "extension_description": "Slim uses a scrolling carousel\r\nIt is configurable on three levels:\r\n* Slim Piwigo is very thin: most menus, plus comments, plus info on images and just a lighting box to open.\r\n* Slim_XL: Piwigo has grown a bit: it has a search menu, but still just the lighting box and still no comments.\r\n* Slim_XXL: Piwigo recovers all these functions, it has added weight.\r\nSlim is configurable in three colors.",
       "revision_description": "Nouveau Carousel: compatible avec les écrans touch-screen, possibilité de manœuvrer avec la molette de la sourie.\r\nNouvelle lightbox: fancybox ",
       "file_url": "https://piwigo.org/ext/upload/extension-643/revision-5023/Slim_2.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5023"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5023",
+      "thumbnail": "thumbnails/Slim.jpg"
     },
     "Slimi_2.0": {
       "filename": "Slimi_2.0.zip",
@@ -522,7 +557,8 @@
       "extension_description": "Slim template style",
       "revision_description": "New languages:\r\n* Catalan (Català [CA]), thanks to josep.torne\r\n* Czech (Česky [CZ]), thanks to sichr\r\n* Esperanto (Esperanto [EO]), thanks to sylvbarrier\r\n* Persian (فارسی [IR]), thanks to PicaKing\r\n* Finnish (Finnish [FI]), thanks to Juhi24\r\n* Hungarian (Magyar [HU]), thanks to samli\r\n* Polish (Polski [PL]), thanks to kuba, K.S.\r\n* Portuguese (Português [PT]), thanks to toze\r\n* Slovenian (Slovenščina [SL]), thanks to MarkoAm\r\n* Traditional Chinese (中文 (繁體) [TW]), thanks to tedx",
       "file_url": "https://piwigo.org/ext/upload/extension-644/revision-5022/Slimi_2.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5022"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5022",
+      "thumbnail": "thumbnails/Slimi.jpg"
     },
     "SylviaSigisGreen_v0.1": {
       "filename": "SylviaSigisGreen_v0.1.zip",
@@ -535,7 +571,8 @@
       "extension_description": "This is modification of Sylvia style.",
       "revision_description": "Sylvia colors modification.",
       "file_url": "https://piwigo.org/ext/upload/extension-636/revision-3765/SylviaSigisGreen_v0.1.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3765"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3765",
+      "thumbnail": "thumbnails/SylviaSigisGreen.jpg"
     },
     "Sylvia_2.9.6": {
       "filename": "Sylvia_2.9.6.zip",
@@ -548,7 +585,8 @@
       "extension_description": "This theme was added in Piwigo 2.1. It's a pink floral design on a dark background.",
       "revision_description": "Compatibility Piwigo 12",
       "file_url": "https://piwigo.org/ext/upload/extension-368/revision-7968/Sylvia_2.9.6.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=7968"
+      "download_url": "https://piwigo.org/ext/download.php?rid=7968",
+      "thumbnail": "thumbnails/Sylvia.jpg"
     },
     "Sylvia_Modern_Transparent_1.0": {
       "filename": "Sylvia_Modern_Transparent_1.0.zip",
@@ -561,7 +599,8 @@
       "extension_description": "Did some changes on Sylvia using CSS3! Doesnt work with IE8 and lower.\r\n\r\nI suggest you to include the page via iframe and set a background since its transparent. Set framBorder to 0. Suggested width is 1224 px.\r\n\r\nEvery language which are supported on Sylvia are also supported here.",
       "revision_description": "First try. Report issues.",
       "file_url": "https://piwigo.org/ext/upload/extension-674/revision-4003/Sylvia_Modern_Transparent_1.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=4003"
+      "download_url": "https://piwigo.org/ext/download.php?rid=4003",
+      "thumbnail": "thumbnails/Sylvia_Modern_Transparent.jpg"
     },
     "Terra_1.0.4": {
       "filename": "Terra_1.0.4.zip",
@@ -574,7 +613,8 @@
       "extension_description": "A very spatial template ;)\r\nMain colours: black, night blue\r\nNote: put the unzipped template directly in the template folder\r\n\r\nThis template contains an \"extras\" folder with the header psd",
       "revision_description": "Removing Windows system files.",
       "file_url": "https://piwigo.org/ext/upload/extension-334/revision-1530/Terra_1.0.4.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1530"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1530",
+      "thumbnail": "thumbnails/Terra.jpg"
     },
     "Versa_0.7": {
       "filename": "Versa_0.7.zip",
@@ -587,7 +627,8 @@
       "extension_description": "Versa is a responsive dark theme for modern browsers that maximises the visualization of photographs. The picture page adapts to the browser window and the photograph is displayed using the largest available space. Therefore, this theme works in both mobile and desktop and allows to easily browse the gallery with fullscreen pictures by rotating the screen or resizing the window.\r\n\r\n- In landscape mode (or wide windows) the photograph fills the screen. The information and comments of the photograph are accessible by scrolling the page. \r\n- In portrait mode (or tall windows) the top part of the screen shows the full image and the bottom part its information and comments.\r\n\r\nIn either mode and on both desktop and mobile, it is possible to navigate the gallery by a single swipe gesture, dragging the image with the mouse or clicking/taping the sides of the image. Slideshows adapt to the medium in a similar way, but switch the navigation to their corresponding controls.\r\n\r\nThumbnails on the index and albums pages are scaled to fit the browser window as well. To ensure the quality of the images shown, the pictures and thumbnails are downscaled only, never upscaled.\r\n\r\nFeatures:\r\n\r\n- Dark low-contrast theme\r\n- Responsive design for mobile and desktop platforms\r\n- Photographs can be browsed fullscreen in landscape mode\r\n- Support of tactile gestures and mouse events to browse the gallery\r\n- Thumbnails are scaled depending on the screen/window size\r\n- Scalable graphics thanks to Font Awesome (http://fontawesome.io)\r\n- Friendly to existing plugins and languages as it is based on the default theme\r\n\r\nInstructions:\r\n\r\n- Settings related to picture sizes only define the maximum size of the image in this theme, as they are dynamically downscaled to fit the browser window.\r\n- Set the size of the thumbnails to be between 1.5x and 2.0x larger than the desired size. For instance, 400x400 will result in thumbnails around 300x300 in size (varying between 200 and 400 px). This is needed for the dynamic scaling of the thumbnails. \r\n\r\nDisclaimer:\r\n\r\n*Beta status* This theme was developed originally for my personal site. Even though I think it is now in a sufficiently mature state to be shared, be warned that I do not have the resources to test all possible configurations. Therefore, bugs may appear on other ends.\r\n- Tested browsers: Firefox on Linux, Firefox on Android, Chrome on Android, Safari on iOS.\r\n- Tested compatible plugins: Batch Downloader, Community, Exif View, PWG Stuffs, Simple Copyright, GThumb+.",
       "revision_description": "Changelog from previous revision:\r\n- Fixed hardcoded paths with capitalisation errors\r\n- Improved compatibility with the Community plugin\r\n- Nicer display of warning messages\r\n",
       "file_url": "https://piwigo.org/ext/upload/extension-853/revision-6745/Versa_0.7.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=6745"
+      "download_url": "https://piwigo.org/ext/download.php?rid=6745",
+      "thumbnail": "thumbnails/Versa.jpg"
     },
     "VerticalWhite_2.7.a": {
       "filename": "VerticalWhite_2.7.a.zip",
@@ -600,7 +641,8 @@
       "extension_description": "Theme based on the 'Clear Yoga' theme. The very clear tendency:\r\n- White\r\n- Title light gray\r\n- Hover light green\r\n- Dotted border",
       "revision_description": "Compatible with Piwigo 2.7 + 2.8",
       "file_url": "https://piwigo.org/ext/upload/extension-203/revision-5266/VerticalWhite_2.7.a.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5266"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5266",
+      "thumbnail": "thumbnails/VerticalWhite.jpg"
     },
     "WinterForest_1.0.2": {
       "filename": "WinterForest_1.0.2.zip",
@@ -613,7 +655,8 @@
       "extension_description": "New winter and snowy theme for the Csn template.",
       "revision_description": "Removing Windows system files.",
       "file_url": "https://piwigo.org/ext/upload/extension-344/revision-1531/WinterForest_1.0.2.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1531"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1531",
+      "thumbnail": "thumbnails/WinterForest.jpg"
     },
     "Wood_1.1": {
       "filename": "Wood_1.1.zip",
@@ -626,7 +669,8 @@
       "extension_description": "style for PwgCarbon_dft\r\nThe theme uses the excellent jQuery Masonry Vanilla plugin on a wooden background",
       "revision_description": "Same Piwigo 2.6.0",
       "file_url": "https://piwigo.org/ext/upload/extension-641/revision-4692/Wood_1.1.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=4692"
+      "download_url": "https://piwigo.org/ext/download.php?rid=4692",
+      "thumbnail": "thumbnails/Wood.jpg"
     },
     "aqua-1-1-2": {
       "filename": "aqua-1-1-2.zip",
@@ -639,7 +683,8 @@
       "extension_description": "A theme based on yellow (index pages and categories) and sea green (top photo) washes, designed to showcase a collection of watercolors.\r\nBased on yoga template.\r\n\r\nInstallation: download and unzip the extension, then transfer the aqua directory onto your gallery, in the template/yoga/theme directory.",
       "revision_description": "Add the missing screenshot for the themes manager",
       "file_url": "https://piwigo.org/ext/upload/extension-361/revision-1683/aqua-1-1-2.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1683"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1683",
+      "thumbnail": "thumbnails/Aquarelle.jpg"
     },
     "bakary": {
       "filename": "bakary.zip",
@@ -665,7 +710,8 @@
       "extension_description": "Style sobre et simple, noir et bleu foncé, basé sur yoga.\r\n",
       "revision_description": "Première version, testée avec succès sur 1.6.1 et 1.7.0RC1.",
       "file_url": "https://piwigo.org/ext/upload/extension-111/revision-190/blacknblue.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=190"
+      "download_url": "https://piwigo.org/ext/download.php?rid=190",
+      "thumbnail": "thumbnails/BlacknBlue.jpg"
     },
     "blancmontxl_15.a": {
       "filename": "blancmontxl_15.a.zip",
@@ -678,7 +724,8 @@
       "extension_description": "BlancMontXL theme is the negative colors of MontBlancXL.",
       "revision_description": "PHP 8.x compatibility\r\n\r\nNew languages:\r\n* עברית [IL]\r\n* Русский [RU]\r\n* Slovensky [SK]\r\n* 中文 (简体) [CN]",
       "file_url": "https://piwigo.org/ext/upload/extension-232/revision-9706/blancmontxl_15.a.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=9706"
+      "download_url": "https://piwigo.org/ext/download.php?rid=9706",
+      "thumbnail": "thumbnails/BlancMont_XL.jpg"
     },
     "bootstrap_darkroom_16.d": {
       "filename": "bootstrap_darkroom_16.d.zip",
@@ -691,7 +738,8 @@
       "extension_description": "A feature-rich and mobile-ready theme based on Bootstrap 4.\r\n\r\nFeatures:\r\n\r\n* Over 30 color styles\r\n-> Bootswatch\r\n-> Material Design\r\n-> Custom low-contrast dark color scheme based on Lightroom® colors\r\n\r\n* Full screen slideshow view using PhotoSwipe\r\n-> Supports auto play\r\n-> Supports HTML5 video\r\n-> Album thumbnails can be linked to PhotoSwipe directly (like smartpocket)\r\n\r\n* 100% mobile ready\r\n-> fully responsive Navbars, Carousel, PhotoSwipe slideshow, video content\r\n-> async/ondemand loading of carousel & PhotoSwipe content, adaptive image size selection, swipe & tap events\r\n\r\n* Carousel album navigation on the picture page using Slick slider\r\n* Video support using native HTML 5 video widget\r\n* Optional hero image or jumbotron banner\r\n* Different layouts for infos on picture page\r\n* Tons of configuration options\r\n\r\n\r\nRequirements:\r\n\r\n* PHP >= 5.3\r\n\r\nRecommended plugins for best mobile experience:\r\n\r\n* GThumb+ or gdThumb (for best \\'available screen space usage\\')\r\n* RV Thumbnail Scroller (to keep initial page load size small and allow for easy \\'swipe through\\')\r\n\r\nCompatible with \\'User collections\\', \\'Expiry date\\' & \\'Batch downloader\\' plugins\r\n",
       "revision_description": "#416 update standard pages check in menubar",
       "file_url": "https://piwigo.org/ext/upload/extension-831/revision-10278/bootstrap_darkroom_16.d.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=10278"
+      "download_url": "https://piwigo.org/ext/download.php?rid=10278",
+      "thumbnail": "thumbnails/Bootstrap_Darkroom.jpg"
     },
     "bootstrapdefault-1.0.7": {
       "filename": "bootstrapdefault-1.0.7.zip",
@@ -704,7 +752,8 @@
       "extension_description": "A modern and responsive theme for Piwigo built with standard Bootstrap components and using the default Bootstrap theme.\r\nIntended for easy customisation using Bootstrap styles or as a parent theme for creating responsive themes for Piwigo...\r\n\r\nFeatures\r\n\r\n* Fully responsive and fully featured theme based on Bootstrap's default theme\r\n* Browse albums as a grid or list with selectable thumbnail sizes\r\n* Image size selection enabled for better viewing of images and slide show on higher resolution monitors, with responsive scaling of over sized images\r\n* Slide in side bar with image information\r\n* Share buttons for Twitter, Facebook and Google+\r\n* Gravatar support for comment avatars\r\n* HTML5 canvas and masonry style tag views\r\n* Configuration page in admin to customise features such as Bootstrap theme, social integration and comments\r\n* Works with all supported languages (admin page is currently English only)\r\n\r\nRequires PHP 5.3+",
       "revision_description": "Fixes a versioning issue with 1.0.6",
       "file_url": "https://piwigo.org/ext/upload/extension-796/revision-6232/bootstrapdefault-1.0.7.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=6232"
+      "download_url": "https://piwigo.org/ext/download.php?rid=6232",
+      "thumbnail": "thumbnails/Bootstrap_Default.jpg"
     },
     "clear_12.a": {
       "filename": "clear_12.a.zip",
@@ -717,7 +766,8 @@
       "extension_description": "Minimalistic template, with clear colors by default (light gray).",
       "revision_description": "Compatibility with Piwigo 12",
       "file_url": "https://piwigo.org/ext/upload/extension-9/revision-7947/clear_12.a.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=7947"
+      "download_url": "https://piwigo.org/ext/download.php?rid=7947",
+      "thumbnail": "thumbnails/Clear.jpg"
     },
     "clear_20a": {
       "filename": "clear_20a.zip",
@@ -730,7 +780,8 @@
       "extension_description": "Clear theme for administration pannel\r\n\r\nUsage:\r\n- extract archive in admin/template/goto/theme/\r\n- insert the following line in your config_local.inc.php:\r\n$conf['admin_layout'] = 'goto/clear';\r\n\r\n\r\nWARNING: Piwigo upgrade process is impacted.\r\nSet ( // ) in comments this configuration parameter before any upgrade:\r\n// $conf['admin_layout'] = 'goto/clear';\r\n\r\nThis is evident DON'T lose sight of it !!!   ;-)",
       "revision_description": "First release",
       "file_url": "https://piwigo.org/ext/upload/extension-275/revision-1052/clear_20a.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1052"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1052",
+      "thumbnail": "thumbnails/goto_clear_admin_theme.jpg"
     },
     "cuise": {
       "filename": "cuise.zip",
@@ -743,7 +794,8 @@
       "extension_description": "A new theme for Gally\r\n\r\nTo install, download and unzip the archive, then copy the \"Gally\" folder in the  /templates folder (NOT in /template/yoga !!!)\r\n\r\n - this theme is based on grum-dark-II",
       "revision_description": "A new theme for Gally",
       "file_url": "https://piwigo.org/ext/upload/extension-331/revision-1422/cuise.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1422"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1422",
+      "thumbnail": "thumbnails/cuise.jpg"
     },
     "dark_2.9.5": {
       "filename": "dark_2.9.5.zip",
@@ -756,7 +808,8 @@
       "extension_description": "This theme was added in Piwigo 2.1. Greyscale design on a dark background.",
       "revision_description": "same as Piwigo 2.9.5\r\n\r\n",
       "file_url": "https://piwigo.org/ext/upload/extension-369/revision-6856/dark_2.9.5.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=6856"
+      "download_url": "https://piwigo.org/ext/download.php?rid=6856",
+      "thumbnail": "thumbnails/dark.jpg"
     },
     "darkblack": {
       "filename": "darkblack.zip",
@@ -808,7 +861,8 @@
       "extension_description": "Theme based on Elegant with the following changes:\r\n\r\n- Thumbnails on picture page using slick.js\r\n- Openstreetmap from category on picture page (if piwigo-openstreetmap is used)\r\n- No category page: jump directly to first image (can be switched on/off)\r\n- Maximize panorama height: Pictures with width/height > 3.5 are rescaled to maximum height (can be switched on/off)\r\n",
       "revision_description": "First version of the theme",
       "file_url": "https://piwigo.org/ext/upload/extension-852/revision-6122/elegant_slick_1.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=6122"
+      "download_url": "https://piwigo.org/ext/download.php?rid=6122",
+      "thumbnail": "thumbnails/Elegant_Slick.jpg"
     },
     "expo-1.0.1": {
       "filename": "expo-1.0.1.zip",
@@ -821,7 +875,8 @@
       "extension_description": "Description: A dark background, groove frames and a stylish font to enhance your pictures.\r\n\r\nNB: the theme uses the Papyrus font; you can download it from the web if it is not available on your computer.\r\n",
       "revision_description": "Fix a content problem in the .zip archive",
       "file_url": "https://piwigo.org/ext/upload/extension-404/revision-1743/expo-1.0.1.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1743"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1743",
+      "thumbnail": "thumbnails/Exposition.jpg"
     },
     "floOS_v1_1_2": {
       "filename": "floOS_v1_1_2.zip",
@@ -834,7 +889,8 @@
       "extension_description": "\"floOs\" is a template. 4 styles are provided: glass, glass_clear, glass_dark and glass_dark_2.\r\n\r\nHorizontal + vertical menu. Graphical themes inspired from Windows Vista (black ice). Photo page was redesigned. A must have!",
       "revision_description": "-correct ie bug : stars not visible",
       "file_url": "https://piwigo.org/ext/upload/extension-230/revision-1255/floOS_v1_1_2.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1255"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1255",
+      "thumbnail": "thumbnails/floOS.jpg"
     },
     "floPure_v2_1_1": {
       "filename": "floPure_v2_1_1.zip",
@@ -847,7 +903,8 @@
       "extension_description": "\"floPure\" is a template :it's supplied with its 2 style green_nature and tr_green_nature. Other style are available separately.\r\n  This template design distinguishes itself by its round corners, backgrounds in gradations and shadow : the menus appear as classy \"bubbles\". A must!",
       "revision_description": "-optimization of the 'version-checker'\r\n-better compatibility pwg_stuff\r\n-allow template-extension of menubar",
       "file_url": "https://piwigo.org/ext/upload/extension-135/revision-1247/floPure_v2_1_1.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1247"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1247",
+      "thumbnail": "thumbnails/floPure.jpg"
     },
     "flop_mauve_3.3.1": {
       "filename": "flop_mauve_3.3.1.zip",
@@ -860,7 +917,8 @@
       "extension_description": "-Theme template for yoga, predominantly purple and adapted yoga / dark\r\n    -Style template for the yoga, dominance in purple and adapted from yoga / dark\r\n\r\n     ------------------------\r\n     Thank you especially to the creators of yoga and dark cyan\r\n     ------------------------",
       "revision_description": "strip_tags when truncate",
       "file_url": "https://piwigo.org/ext/upload/extension-62/revision-3739/flop_mauve_3.3.1.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3739"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3739",
+      "thumbnail": "thumbnails/Theme_flop_mauve.jpg"
     },
     "gally-black-graphite_1.5.0": {
       "filename": "gally-black-graphite_1.5.0.zip",
@@ -873,7 +931,8 @@
       "extension_description": "'Gally/Black-graphite' theme for Piwigo 2.1\r\n\r\n * Management of wide (panoramic) photos\r\n * Management of high definition (HD) photos\r\n * Icon tooltip boxes on mouse-over\r\n * Display information (description, metadata, comments) on tabs\r\n * Alternative banner display for photos\r\n * Option settings\r\n * Horizontal Menu\r\n * Menu display on mouse-over\r\n * Fixed-width pages",
       "revision_description": "Compatibility with Piwigo 2.4",
       "file_url": "https://piwigo.org/ext/upload/extension-485/revision-3694/gally-black-graphite_1.5.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3694"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3694",
+      "thumbnail": "thumbnails/Gally_Black-graphite.jpg"
     },
     "gally-default_1.5.1": {
       "filename": "gally-default_1.5.1.zip",
@@ -886,7 +945,8 @@
       "extension_description": "Theme 'Gally/Default' first released for Piwigo 2.x\r\n\r\nParent for themes:\r\n - Gally/Grum dark II\r\n - Gally/Graphite\r\n - Gally/Lapis-lazuli\r\n - Gally/Minimalist",
       "revision_description": "This release fix the following bug:\r\n - bug:2734 => Problem with corrupted config on fresh install\r\n\r\n",
       "file_url": "https://piwigo.org/ext/upload/extension-382/revision-3721/gally-default_1.5.1.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3721"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3721",
+      "thumbnail": "thumbnails/Gally_Default.jpg"
     },
     "gally-graphite_1.5.0": {
       "filename": "gally-graphite_1.5.0.zip",
@@ -899,7 +959,8 @@
       "extension_description": "'Gally/Graphite' theme first released for Piwigo 2.1\r\n\r\n * Management of wide (panoramic) photos\r\n * Management of high definition (HD) photos\r\n * Icon tooltip boxes on mouse-over\r\n * Display information (description, metadata, comments) on tabs\r\n * Alternative banner display for photos\r\n * Option settings\r\n",
       "revision_description": "Compatibility with Piwigo 2.4",
       "file_url": "https://piwigo.org/ext/upload/extension-381/revision-3695/gally-graphite_1.5.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3695"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3695",
+      "thumbnail": "thumbnails/Gally_Graphite.jpg"
     },
     "gally-grum-dark-II_1.5.0": {
       "filename": "gally-grum-dark-II_1.5.0.zip",
@@ -912,7 +973,8 @@
       "extension_description": "'Gally/Grum dark II' theme first released for Piwigo 2.1\r\n\r\n * Management of wide (panoramic) photos\r\n * Management of high definition (HD) photos\r\n * Icon tooltip boxes on mouse-over\r\n * Display information (description, metadata, comments) on tabs\r\n * Alternative banner display for photos\r\n * Option settings\r\n",
       "revision_description": "Compatibility with Piwigo 2.4",
       "file_url": "https://piwigo.org/ext/upload/extension-371/revision-3696/gally-grum-dark-II_1.5.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3696"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3696",
+      "thumbnail": "thumbnails/Gally_Grum_dark_II.jpg"
     },
     "gally-lapis-lazuli_1.5.0": {
       "filename": "gally-lapis-lazuli_1.5.0.zip",
@@ -925,7 +987,8 @@
       "extension_description": "'Gally/Lapis-lazuli' theme first released for Piwigo 2.1\r\n\r\n * Management of wide (panoramic) photos\r\n * Management of high definition (HD) photos\r\n * Icon tooltip boxes on mouse-over\r\n * Display information (description, metadata, comments) on tabs\r\n * Alternative banner display for photos\r\n * Option settings\r\n * Horizontal Menu\r\n * Menu display on mouse-over\r\n * Fixed-width pages",
       "revision_description": "Compatibility with Piwigo 2.4",
       "file_url": "https://piwigo.org/ext/upload/extension-380/revision-3697/gally-lapis-lazuli_1.5.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3697"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3697",
+      "thumbnail": "thumbnails/Gally_Lapis-lazuli.jpg"
     },
     "gally-minimalist_1.5.0": {
       "filename": "gally-minimalist_1.5.0.zip",
@@ -938,7 +1001,8 @@
       "extension_description": "'Gally/Black-graphite' theme for Piwigo 2.4\r\n\r\nA very minimalistic black&white theme\r\n \r\n * Management of wide (panoramic) photos\r\n * Management of high definition (HD) photos\r\n * Icon tooltip boxes on mouse-over\r\n * Alternative banner display for photos\r\n * Option settings\r\n * Menu display on mouse-over\r\n * Big icons\r\n",
       "revision_description": "Minimalistic theme: to be adapted to your need...",
       "file_url": "https://piwigo.org/ext/upload/extension-629/revision-3698/gally-minimalist_1.5.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3698"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3698",
+      "thumbnail": "thumbnails/Gally_Minimalist.jpg"
     },
     "gally-v1.2.0": {
       "filename": "gally-v1.2.0.zip",
@@ -951,7 +1015,8 @@
       "extension_description": "Gally is a template for Piwigo.\r\nComes with two themes:\r\n  - graphite\r\n  - grum dark II\r\n  - lapis-lazuli\r\nThe themes are optimized for FF2/FF3 and IE7. May not be very beautiful with IE6 (not tested)\r\n\r\nFor installation, download the archive, unzip it, and copy the directory \"Gally\" in the directory /templates (not in the directory /template/yoga !)",
       "revision_description": "This version provides:\r\n - A new theme with horizontal menu \"lapis-lazuli\"\r\n - A new display management information from images\r\n - The EXIF & IPTC tags are translated automatically if they are defined in the local language files\r\n - Inclusion of local-layout\r\n - Compatibility with the plugin CommentEditor\r\n - Compatibility with the plugin VD Language Switch\r\n - Compatibility with the plugin PWG Stuff\r\n\r\nNote: the theme \"Grum Dark II\" is renamed \"Grum-Dark-II\". After updating, reassociate the theme to your users.",
       "file_url": "https://piwigo.org/ext/upload/extension-249/revision-1413/gally-v1.2.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1413"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1413",
+      "thumbnail": "thumbnails/Gally.jpg"
     },
     "gally_cuise_2.0.7": {
       "filename": "gally_cuise_2.0.7.zip",
@@ -964,7 +1029,8 @@
       "extension_description": "'Gally/Cuise' theme for Piwigo 2.x\r\n\r\nContinuing a theme by Gally Grum (thank you for the excellent work).\r\nOn a gray background.\r\n\r\n* Native support for panoramic images\r\n* Management of high-resolution images\r\n* Mouse-over on icons\r\n* Display information (description, metadata, comments) as tabs\r\n* Ability to display an alternative banner when viewing images\r\n* Many option settings",
       "revision_description": "-mise en conformite avec piwigo 2.4",
       "file_url": "https://piwigo.org/ext/upload/extension-398/revision-3872/gally_cuise_2.0.7.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3872"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3872",
+      "thumbnail": "thumbnails/gally-cuise.jpg"
     },
     "gpa": {
       "filename": "gpa.zip",
@@ -977,7 +1043,8 @@
       "extension_description": "Blue is the main color for this Yoga graphical theme.",
       "revision_description": "* Bug fix for IE 7\r\n* Tested against IE 7, IE 8, Firefox 3, Opera 9, Safari 4 and Google Chrome 1",
       "file_url": "https://piwigo.org/ext/upload/extension-114/revision-1109/gpa.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1109"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1109",
+      "thumbnail": "thumbnails/Theme_gpa.jpg"
     },
     "greydragon_1.4.3": {
       "filename": "greydragon_1.4.3.zip",
@@ -990,7 +1057,8 @@
       "extension_description": "GreyDragon Theme\r\n\r\n* Port of GD theme for Gallery 3 users to Piwigo\r\n* Bootstrap CSS support\r\n* Over 20 theme setting to customize theme's appearance\r\n* Color Pack support - 4 CP included: slateblue, blackhawk, whitehawk and greydragon. Allows create your own.\r\n* Root page support (requires \"Additional Pages\" plugin)\r\n* Full control over header and footer elements - logo, favicon, header/footer text, action links\r\n* Masonry style thumbs with gdThumb plugin\r\n* Tab format for photo metadata\r\n* Custom theme for admin area\r\n* Custom CSS option\r\n* and more\r\n",
       "revision_description": "version 1.4.3\r\n+ Verified compatibility with PIWIGO 16.x\r\n+ Bootstrap CSS updated to 5.3.8\r\n+ Font Awesome updated to 7.1",
       "file_url": "https://piwigo.org/ext/upload/extension-775/revision-10171/greydragon_1.4.3.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=10171"
+      "download_url": "https://piwigo.org/ext/download.php?rid=10171",
+      "thumbnail": "thumbnails/GreyDragon_Theme.jpg"
     },
     "grum-dark-II_2.4.a": {
       "filename": "grum-dark-II_2.4.a.zip",
@@ -1003,7 +1071,8 @@
       "extension_description": "Theme from my gallery, created from 'Yoga/dark' themes",
       "revision_description": "Compatible with Piwigo 2.4 + 2.5 + 2.6 + 2.7 + 2.8",
       "file_url": "https://piwigo.org/ext/upload/extension-227/revision-3625/grum-dark-II_2.4.a.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3625"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3625",
+      "thumbnail": "thumbnails/Grum_dark_II.jpg"
     },
     "heritage-1.0.0": {
       "filename": "heritage-1.0.0.zip",
@@ -1016,7 +1085,8 @@
       "extension_description": "A wine-colored background, lighted with dusty-pink headers, cream-colored texts and frameworks. This topic has been designed for a collection of old postcards.",
       "revision_description": "First version of the theme",
       "file_url": "https://piwigo.org/ext/upload/extension-406/revision-1741/heritage-1.0.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1741"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1741",
+      "thumbnail": "thumbnails/Héritage.jpg"
     },
     "hk-3_1.2": {
       "filename": "hk-3_1.2.zip",
@@ -1029,7 +1099,8 @@
       "extension_description": "Thème pour le template yoga de PWG1.6\r\n\r\nCouleurs : sombres, principalement gris, noir, bleu-nuit et bleu-gris.\r\n\tLa page d'accueil et celle des miniatures est sobre.\r\n\tLes miniatures sont présentées sous forme de planche de diapo.\r\n\tLa page des images est en gris et noir pour ne pas perturber la vision\r\n\tLes formulaires et la section admin sont plus colorées\r\n\r\nMenu : menu déroulant horizontal\r\n\r\nIcones : utilisation des icones standard",
       "revision_description": "Pour toute remarque ou question :\r\nhttp://forum.phpwebgallery.net/viewtopic.php?id=7563\r\n\r\n\r\nCorrige plusieurs bugs d'affichage dont le menu des tags liés, la form quickConnect dans IE6.\r\nExternalisation des règles IE6 pour être plus \"IE7 ready\".\r\n\r\nA noter : thème prévu pour PWG 1.6, fonctionne avec PWG 1.6RC2 moyennant \r\n\tl'intégration de csshover.htc pour faire fonctionner les menus avec\r\n\tIE6.\r\n\tPour PWG 1.6RC2 uniquement :\r\n\trécupérer http://www.xs4all.nl/~peterned/htc/csshover.htc\r\n\tet le placer dans template-common\r\n\r\n\tajouter le code suivant dans template/yoga/fix-ie5-ie6.css :\r\n\tBODY {\r\n  \t  behavior:url(\"template-common/csshover.htc\");\r\n\t}\r\n\r\n\tajouter le code suivant dans template/yoga/header.tpl :\r\n        \r\n\r\n        par exemple avant la ligne : &lt;!-- BEGIN next --&gt;\r\n\r\n\tPour PWG 1.6 : rien à faire car tout sera intégré.",
       "file_url": "https://piwigo.org/ext/upload/extension-47/revision-89/hk-3_1.2.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=89"
+      "download_url": "https://piwigo.org/ext/download.php?rid=89",
+      "thumbnail": "thumbnails/yoga_hk-3.jpg"
     },
     "hk-darkblue-left_1.0": {
       "filename": "hk-darkblue-left_1.0.zip",
@@ -1042,7 +1113,8 @@
       "extension_description": "Couleurs : sombres, principalement gris, noir, bleu-nuit et bleu-gris.\r\n\tLa page d'accueil et celle des miniatures est sobre.\r\n\tLes miniatures sont présentées sous forme de planche de diapo.\r\n\tLa page des images est en gris et noir pour ne pas perturber la vision\r\n\tLes formulaires et la section admin sont plus colorées\r\n\r\nMenu :\tmenu classique à gauche\r\n\r\nIcones : utilisation des icones standard\r\n\r\nNote :\tC'est pour l'instant le thème par défaut de ma galerie perso.\r\n\r\n===========================\r\n\r\nColors : Dark, mainly grey, black, dark-blue, gray-blue.\r\n\tThumbnails are like a board of slides.\r\n\tThe Image page is grey and black because the colors of the images \r\n\tare more important.\r\n\tForms have little more colors.\r\n\r\nMenu :\tClassical on the left of the page.\r\n\r\nIcons : Standard yoga icons\r\n\r\nNote :\tIt's currently my default theme",
       "revision_description": "Initial release",
       "file_url": "https://piwigo.org/ext/upload/extension-52/revision-92/hk-darkblue-left_1.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=92"
+      "download_url": "https://piwigo.org/ext/download.php?rid=92",
+      "thumbnail": "thumbnails/yoga_darkblue-left.jpg"
     },
     "hr_glass_xl_2.4.3": {
       "filename": "hr_glass_xl_2.4.3.zip",
@@ -1055,7 +1127,8 @@
       "extension_description": "A theme with an horizontal menu and a simple modern design.\r\nCreate themeconf_local.inc.php in the folder hr_glass_xl and custom it by adding this code modified as desired:\\\r\n\r\n$themeconf = array(\r\n'add_menu_on_public_pages' => true, # activation\r\n'Exclude' => array('theNBMPage','thePopuphelpPage',), # Excluded pages\r\n);",
       "revision_description": "Correcting Return issue",
       "file_url": "https://piwigo.org/ext/upload/extension-502/revision-8145/hr_glass_xl_2.4.3.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=8145"
+      "download_url": "https://piwigo.org/ext/download.php?rid=8145",
+      "thumbnail": "thumbnails/hr_glass_xl.jpg"
     },
     "hr_os_2.5.3": {
       "filename": "hr_os_2.5.3.zip",
@@ -1068,7 +1141,8 @@
       "extension_description": "A theme with an horizontal menu and a simple modern design.\r\nCreate \"themeconf_local.inc.php\" file in the folder \"hr_os\" and customize it by adding this code (modified as desired):\r\n\r\n$themeconf = array(\r\n'add_menu_on_public_pages' => true, # activation\r\n'Exclude' => array('theNBMPage','thePopuphelpPage',), # Excluded pages\r\n);",
       "revision_description": "Correcting Return issue",
       "file_url": "https://piwigo.org/ext/upload/extension-503/revision-8144/hr_os_2.5.3.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=8144"
+      "download_url": "https://piwigo.org/ext/download.php?rid=8144",
+      "thumbnail": "thumbnails/hr_os.jpg"
     },
     "hr_os_xl_2.5.3": {
       "filename": "hr_os_xl_2.5.3.zip",
@@ -1081,7 +1155,8 @@
       "extension_description": "A theme with an horizontal menu and a simple modern design.\r\nCreate themeconf_local.inc.php in the folder hr_os_xl and customize it by adding this code modified as desire:\r\n\r\n$themeconf = array(\r\n'add_menu_on_public_pages' => true, # activation\r\n'Exclude' => array('theNBMPage','thePopuphelpPage',), # Excluded pages\r\n);",
       "revision_description": "Correcting Return issue",
       "file_url": "https://piwigo.org/ext/upload/extension-504/revision-8142/hr_os_xl_2.5.3.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=8142"
+      "download_url": "https://piwigo.org/ext/download.php?rid=8142",
+      "thumbnail": "thumbnails/hr_os_xl.jpg"
     },
     "kardon_2.7.a": {
       "filename": "kardon_2.7.a.zip",
@@ -1094,7 +1169,8 @@
       "extension_description": "Theme with sand style + smart slideshow (photo centered)\r\n\r\nCreated by galain",
       "revision_description": "Compatibility with Piwigo 2.7 + 2.8\r\n\r\n",
       "file_url": "https://piwigo.org/ext/upload/extension-399/revision-5101/kardon_2.7.a.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5101"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5101",
+      "thumbnail": "thumbnails/Kardon.jpg"
     },
     "luciano_14.c": {
       "filename": "luciano_14.c.zip",
@@ -1107,7 +1183,8 @@
       "extension_description": "Dark theme created by Luciano Amodio (AdamQuadmon)\r\n\r\nComments are not available with this theme",
       "revision_description": "#1 fix javascript error \r\n#2 fix overlapping info and arrows",
       "file_url": "https://piwigo.org/ext/upload/extension-387/revision-9233/luciano_14.c.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=9233"
+      "download_url": "https://piwigo.org/ext/download.php?rid=9233",
+      "thumbnail": "thumbnails/Luciano_Amodio.jpg"
     },
     "marine-1.0.0": {
       "filename": "marine-1.0.0.zip",
@@ -1120,7 +1197,8 @@
       "extension_description": "A marine atmosphere, chosen to illustrate a gallery of sea-kayak trips.",
       "revision_description": "First version",
       "file_url": "https://piwigo.org/ext/upload/extension-407/revision-1752/marine-1.0.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1752"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1752",
+      "thumbnail": "thumbnails/Marine.jpg"
     },
     "mixmax-1.0.0": {
       "filename": "mixmax-1.0.0.zip",
@@ -1146,7 +1224,8 @@
       "extension_description": "- responsive layout, retina aware\r\n- comes with several color flavors (including clear and dark colors)\r\n- horizontal menu (becomes vertical on mobile devices and small screens)\r\n- automatic photo size selection on photo page (retina aware, graceful degradation on non javascript browsers, active from the first hit ...)\r\n- thumbnails full row layout (no space lost, à la plugin GThumb, retina aware)\r\n\r\nIncompatible with the following plugins: AutomaticSize",
       "revision_description": "#115 [bug] image doesn\\'t show up when image url protection is active",
       "file_url": "https://piwigo.org/ext/upload/extension-728/revision-10415/modus_16.3.0.1.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=10415"
+      "download_url": "https://piwigo.org/ext/download.php?rid=10415",
+      "thumbnail": "thumbnails/modus.jpg"
     },
     "montblanc_v1.0.4": {
       "filename": "montblanc_v1.0.4.zip",
@@ -1159,7 +1238,8 @@
       "extension_description": "- basé sur le thème hk-3 de chrisaga (menu horizontal déroulant)\r\n- icônes Tango\r\n- affichage des images en 640 pixels maxi (utiliser pwg_high pour les résolutions supérieures)\r\n- possibilité d'ajout un menu supplémentaire (voir README)\r\n\r\n-----------------------------------------\r\n\r\n- based on hk-3 theme by chrisaga\r\n- Tango icons\r\n- image size limited to 640 pixels max (use pwg_high for higher resolutions)\r\n- possibility to add a menu on the top (see README)\r\n",
       "revision_description": "add missing icons",
       "file_url": "https://piwigo.org/ext/upload/extension-127/revision-722/montblanc_v1.0.4.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=722"
+      "download_url": "https://piwigo.org/ext/download.php?rid=722",
+      "thumbnail": "thumbnails/Thème_MontBlanc.jpg"
     },
     "montblancxl-fun": {
       "filename": "montblancxl-fun.zip",
@@ -1172,7 +1252,8 @@
       "extension_description": "Thème fonctionnant avec le template \"Yoga\"\r\n\r\nCe thème se base sur celui de P@t. Quelques modifications ont été faites sur la css, en particulier les couleurs. Le thème de couleur est inspiré du thème Wordpress \"Ahinsa\".\r\n\r\nPour modifier le bandeau d'entête, il suffit de remplacer le fichier img/header.jpg. la source de ce bandeau est disponible dans le même dossier img/header-piwigo.xcf.\r\n\r\nVous pouvez voir ce thème en situation à cette adresse :\r\nhttp://galerie.peupleloup.info\r\n\r\n\r\n\r\n",
       "revision_description": "1ere version du thème.N'hésitez pas à faire des retours en cas de souci.",
       "file_url": "https://piwigo.org/ext/upload/extension-318/revision-1327/montblancxl-fun.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1327"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1327",
+      "thumbnail": "thumbnails/montblancxl-fun.jpg"
     },
     "montblancxl_15.a": {
       "filename": "montblancxl_15.a.zip",
@@ -1185,7 +1266,8 @@
       "extension_description": "Fixed 860px width, graphical banner, horizontal drop down menu.",
       "revision_description": "PHP 8.x compatibility\r\n\r\nNew languages:\r\n* فارسی [IR]\r\n* עברית [IL]\r\n* Íslenska [IS]\r\n* Română [RO]",
       "file_url": "https://piwigo.org/ext/upload/extension-133/revision-9705/montblancxl_15.a.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=9705"
+      "download_url": "https://piwigo.org/ext/download.php?rid=9705",
+      "thumbnail": "thumbnails/MontBlanc_XL.jpg"
     },
     "naive-0.6": {
       "filename": "naive-0.6.zip",
@@ -1198,7 +1280,8 @@
       "extension_description": "'Naïve' is a light and clean theme for Piwigo. It is derived from the 'simple' themes.",
       "revision_description": "- Correct the fixed thumbnail size\r\n- Display errors and infos when available\r\n",
       "file_url": "https://piwigo.org/ext/upload/extension-593/revision-3870/naive-0.6.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3870"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3870",
+      "thumbnail": "thumbnails/naive.jpg"
     },
     "p0w0_3.2": {
       "filename": "p0w0_3.2.zip",
@@ -1211,7 +1294,8 @@
       "extension_description": "'p0w0' is themed with blue. 'p0w0' was distributed in Piwigo core until removed from Piwigo 2.1.",
       "revision_description": "Compatible with Piwigo 2.7 + 2.8",
       "file_url": "https://piwigo.org/ext/upload/extension-362/revision-5267/p0w0_3.2.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5267"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5267",
+      "thumbnail": "thumbnails/p0w0.jpg"
     },
     "phpwebgallery-jillij-v7": {
       "filename": "phpwebgallery-jillij-v7.zip",
@@ -1350,7 +1434,8 @@
       "extension_description": "Bonjour.\r\n\r\nVoici la version béta du thème rainbow.\r\nThème à menu horizontal. \r\n\r\nCe thème doit servir de base à un futur plugin \"rainbow\".\r\nCelui-ci est destiné à faire des changements de couleurs en ligne. \r\nIl permet aussi de changer le nombre de colonnes ou d'adapter les dimentions des cadres à celle de vos vignettes.\r\n\r\nVous pouvez utiliser ce thème librement et le personnaliser; Si vous souhaiter garder les possibilités de l'utiliser avec le plugin rainbow,  ne modifiez pas les lignes contenant la mention \"rainbow\".\r\n\r\nVos commentaires sont bienvenus.\r\néric.\r\n",
       "revision_description": "juste une correction du fichier theme_conf qui ne pointait pas vers rainbow... erreur de débutant, sorry..:o)",
       "file_url": "https://piwigo.org/ext/upload/extension-195/revision-603/rainbow_beta2.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=603"
+      "download_url": "https://piwigo.org/ext/download.php?rid=603",
+      "thumbnail": "thumbnails/thème_rainbow.jpg"
     },
     "sakurabw": {
       "filename": "sakurabw.zip",
@@ -1363,7 +1448,8 @@
       "extension_description": "Theme 'Sakura BW' for Piwigo.\r\nA simple theme (black, gray), making much out the photos.\r\nOriginally based on the CSS in the 'Sylvia' theme (although the final result is quite different!) And Kardon (for icons).\r\nOptimized for 128px thumbnails and photos of 800px. The display is in fixed width (1000px). The entries and photos currently selected are highlighted by color.",
       "revision_description": "- ajout de l'icône \"recent by child\"\r\n- légère modification du thème (bordures plus fines, marges)",
       "file_url": "https://piwigo.org/ext/upload/extension-486/revision-3771/sakurabw.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3771"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3771",
+      "thumbnail": "thumbnails/Sakura_BW.jpg"
     },
     "silver": {
       "filename": "silver.zip",
@@ -1389,7 +1475,8 @@
       "extension_description": "Another theme, mainly black or very dark, for the \"Simple\" template made by boulde.",
       "revision_description": "Compatible with Simple Grey 4.0",
       "file_url": "https://piwigo.org/ext/upload/extension-347/revision-3900/simple-black_2.4.a.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3900"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3900",
+      "thumbnail": "thumbnails/Simple_Black.jpg"
     },
     "simple_15.a": {
       "filename": "simple_15.a.zip",
@@ -1402,7 +1489,8 @@
       "extension_description": "'Simple Grey' theme was inspired by 'gally/Graphite' theme\r\nfor Piwigo, and 'Carbon' theme for Gallery, with the goal to simplify the\r\ndesign back to the basics: the photos !\r\n",
       "revision_description": "compatibility Piwigo 15.7.0 and 16.0.0",
       "file_url": "https://piwigo.org/ext/upload/extension-308/revision-9896/simple_15.a.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=9896"
+      "download_url": "https://piwigo.org/ext/download.php?rid=9896",
+      "thumbnail": "thumbnails/Simple_Grey.jpg"
     },
     "simpleng_15.b": {
       "filename": "simpleng_15.b.zip",
@@ -1415,7 +1503,8 @@
       "extension_description": "This theme is a complete redesign of the 'Simple Grey' theme, taking advantage of the new features of the web: \r\n\r\n- Switch to HTML5\r\n- Responsive design\r\n- Based on Bootstrap\r\n- Use Open Sans font ",
       "revision_description": "- compatibility Piwigo 15.7.0 and 16.0.0",
       "file_url": "https://piwigo.org/ext/upload/extension-602/revision-9895/simpleng_15.b.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=9895"
+      "download_url": "https://piwigo.org/ext/download.php?rid=9895",
+      "thumbnail": "thumbnails/SimpleNG.jpg"
     },
     "smartpocket_16.3.0": {
       "filename": "smartpocket_16.3.0.zip",
@@ -1428,7 +1517,8 @@
       "extension_description": "Mobile theme.",
       "revision_description": "Same as embed in Piwigo 16.3.0",
       "file_url": "https://piwigo.org/ext/upload/extension-599/revision-10330/smartpocket_16.3.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=10330"
+      "download_url": "https://piwigo.org/ext/download.php?rid=10330",
+      "thumbnail": "thumbnails/Smart_Pocket_mobile_theme.jpg"
     },
     "smartpocket_clear_2.4.b": {
       "filename": "smartpocket_clear_2.4.b.zip",
@@ -1441,7 +1531,8 @@
       "extension_description": "Clear version of the Smart Pocket mobile theme",
       "revision_description": "Add a screenshot",
       "file_url": "https://piwigo.org/ext/upload/extension-671/revision-3986/smartpocket_clear_2.4.b.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3986"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3986",
+      "thumbnail": "thumbnails/Smart_Pocket_Clear_mobile_theme.jpg"
     },
     "sobre_2.1.2": {
       "filename": "sobre_2.1.2.zip",
@@ -1454,7 +1545,8 @@
       "extension_description": "Thème globalement dépouillé, foncé.\r\n\r\nMenu horizontal, entête désactivable sur certaines pages, colonne centrale.\r\nConvient à un affichage de 1024px de large. Largeur maxi de la colonne : 1190px\r\n\r\nFourni avec un ascenseur jQuery, compatible pour les navigateurs gérants le CSS3.",
       "revision_description": "Thank you to the Polish and Italian translators",
       "file_url": "https://piwigo.org/ext/upload/extension-375/revision-2822/sobre_2.1.2.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=2822"
+      "download_url": "https://piwigo.org/ext/download.php?rid=2822",
+      "thumbnail": "thumbnails/Sobre.jpg"
     },
     "stripped-galleria_1.5.0": {
       "filename": "stripped-galleria_1.5.0.zip",
@@ -1467,7 +1559,8 @@
       "extension_description": "stripped-galleria is based on stripped theme and needs stripped 2.x.\r\n\r\nIt uses the galleria script: http://galleria.aino.se/ and its \"classic\" theme, both released under the MIT license.\r\nThe thumbnail page is removed, the script is launched when entering an album.\r\nA thumbnail carousel is displayed at the bottom of the page.\r\n\r\nSeveral options are available on the configuration page.",
       "revision_description": "New languages:\r\n* Esperanto (Esperanto [EO]), thanks to sylvbarrier\r\n* Persian (فارسی [IR]), thanks to ipic\r\n* Slovenian (Slovenščina [SL]), thanks to MarkoAm\r\n* Traditional Chinese (中文 (繁體) [TW]), thanks to tedx",
       "file_url": "https://piwigo.org/ext/upload/extension-585/revision-4606/stripped-galleria_1.5.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=4606"
+      "download_url": "https://piwigo.org/ext/download.php?rid=4606",
+      "thumbnail": "thumbnails/stripped-galleria.jpg"
     },
     "stripped-slide_1.2.0": {
       "filename": "stripped-slide_1.2.0.zip",
@@ -1480,7 +1573,8 @@
       "extension_description": "stripped-slide is based on stripped theme and needs stripped 2.x.\r\n\r\nIt has been designed to view the images in a very simple way.\r\nNo thumbnail page, the images of each album are all displayed on one page in an horizontal gallery.\r\nYou can scroll through the images using the slider below them.\r\n\r\nThe maximum height can be set on the configuration page.\r\n(for a better display quality, set this height to the same as the websize height in your Piwigo options)",
       "revision_description": "Compatibility with Piwigo 2.4",
       "file_url": "https://piwigo.org/ext/upload/extension-586/revision-3998/stripped-slide_1.2.0.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3998"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3998",
+      "thumbnail": "thumbnails/stripped-slide.jpg"
     },
     "stripped_15.h": {
       "filename": "stripped_15.h.zip",
@@ -1493,7 +1587,8 @@
       "extension_description": "'Stripped' theme is designed as a simple, clean theme, that focuses on the photos.\r\nThis theme comes with 3 different styles (original, black, white) and several options are available on the configuration page.\r\n(Admin/Configuration/Themes -> stripped Configuration)\r\n\r\nIt includes an automatic re-sizing to fit the whole photo - even on small screens - and photo pre-loading for faster browsing.\r\n\r\nIt is based on the 'Simple Black' theme by Saïmon (contact@saimon.org) , and also influenced by 'Gally' theme (by Grum) and 'Luciano Amodio' theme(by P@t and AdamQuadmon).\r\nThanks to the authors!\r\n\r\n",
       "revision_description": "- compatibility Piwigo 15.7.0 and 16.0.0",
       "file_url": "https://piwigo.org/ext/upload/extension-471/revision-9894/stripped_15.h.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=9894"
+      "download_url": "https://piwigo.org/ext/download.php?rid=9894",
+      "thumbnail": "thumbnails/stripped.jpg"
     },
     "stripped_black_bloc_2.6.8": {
       "filename": "stripped_black_bloc_2.6.8.zip",
@@ -1506,7 +1601,8 @@
       "extension_description": "Child theme of 'Stripped,' 'Stripped & Columns' introduces an innovative way for displaying thumbnails: using the plugin 'jquery masonry,' the thumbnails are automatically organised in rows and columns. The dimension of thumbnails can vary (and it's better like that) and the 'Pwg Stuff' plugin blocks are compatible.\r\nAs a child theme of 'Stripped,' it includes its features: hide/show menu with a single click, text instead of icons, etc.  \r\nAll these options can be changed in the theme 'Stripped.'\r\nLast but not least, columns are dynamically sorted with the menu animation!",
       "revision_description": "Piwigo 12 compatibility",
       "file_url": "https://piwigo.org/ext/upload/extension-568/revision-8026/stripped_black_bloc_2.6.8.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=8026"
+      "download_url": "https://piwigo.org/ext/download.php?rid=8026",
+      "thumbnail": "thumbnails/Stripped_Columns.jpg"
     },
     "stripped_cuise_bloc_1.0.1": {
       "filename": "stripped_cuise_bloc_1.0.1.zip",
@@ -1532,7 +1628,8 @@
       "extension_description": "'Stripped' theme with responsive thumbnails.\r\nVertical menu adapted for mobile devices and small screens.\r\n\r\nLooks perfect with Fotorama, Menu Random Photo, GThumb+ and RV Thumb Scroller plugins. Smart Pocket theme should be disabled for activate this plugins on mobile.",
       "revision_description": "- compatibility Piwigo 15.7.0 and 16.0.0",
       "file_url": "https://piwigo.org/ext/upload/extension-773/revision-9893/stripped_responsive_15.b.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=9893"
+      "download_url": "https://piwigo.org/ext/download.php?rid=9893",
+      "thumbnail": "thumbnails/stripped-responsive.jpg"
     },
     "stripped_white_bloc_0.40": {
       "filename": "stripped_white_bloc_0.40.zip",
@@ -1545,7 +1642,8 @@
       "extension_description": "This is a child theme to flop25's \"Stripped & Columns\".\r\n\r\nPrerequisites:\r\n      Install \"Stripped\", configuration settings here have the same effect as if you were going to use the original \"Stripped and Columns\". Set the \"Stripped\" configuration to the white variant.\r\n      Install \"Stripped & Columns\", configuration settings here have the same effect as if you were going to use the original \"Stripped and Columns\". I set the \"not gray\" color to the color-negative (19AAB0) of the original setting.\r\n\r\nAll files in the img directory are negatives of the ones from Stripped.\r\n\r\nHave fun! ",
       "revision_description": "bug fix: removed reference to non-existent directory, checked PHP syntax.",
       "file_url": "https://piwigo.org/ext/upload/extension-646/revision-3871/stripped_white_bloc_0.40.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=3871"
+      "download_url": "https://piwigo.org/ext/download.php?rid=3871",
+      "thumbnail": "thumbnails/White_Stripped_Columns.jpg"
     },
     "strippedbage": {
       "filename": "strippedbage.zip",
@@ -1558,7 +1656,8 @@
       "extension_description": "strippedbage",
       "revision_description": "Fixed the themeconf.inc file ",
       "file_url": "https://piwigo.org/ext/upload/extension-536/revision-2787/strippedbage.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=2787"
+      "download_url": "https://piwigo.org/ext/download.php?rid=2787",
+      "thumbnail": "thumbnails/StrippedBage.jpg"
     },
     "strippedblue": {
       "filename": "strippedblue.zip",
@@ -1571,7 +1670,8 @@
       "extension_description": "Theme: \"stripped\" by Zaphod\r\n\r\nall I did is change the css and images",
       "revision_description": "Fixed the themeconf.inc file",
       "file_url": "https://piwigo.org/ext/upload/extension-534/revision-2788/strippedblue.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=2788"
+      "download_url": "https://piwigo.org/ext/download.php?rid=2788",
+      "thumbnail": "thumbnails/Stripped_Blue.jpg"
     },
     "strippedred": {
       "filename": "strippedred.zip",
@@ -1584,7 +1684,8 @@
       "extension_description": "strippedred",
       "revision_description": "Fixed themeconf.inc.php",
       "file_url": "https://piwigo.org/ext/upload/extension-539/revision-2807/strippedred.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=2807"
+      "download_url": "https://piwigo.org/ext/download.php?rid=2807",
+      "thumbnail": "thumbnails/strippedred.jpg"
     },
     "strippedwhite": {
       "filename": "strippedwhite.zip",
@@ -1597,7 +1698,8 @@
       "extension_description": "strippedwhite",
       "revision_description": "update the themeconf.inc file",
       "file_url": "https://piwigo.org/ext/upload/extension-538/revision-2803/strippedwhite.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=2803"
+      "download_url": "https://piwigo.org/ext/download.php?rid=2803",
+      "thumbnail": "thumbnails/strippedwhite.jpg"
     },
     "vimages_SweetCandy": {
       "filename": "vimages_SweetCandy.zip",
@@ -1623,7 +1725,8 @@
       "extension_description": "Voici la variation en gris de mon template à menu horizontal.\r\n",
       "revision_description": "Version aboutie du template gris, avec menu horizontal.\r\nCommentaires bienvenus... \r\n\r\n",
       "file_url": "https://piwigo.org/ext/upload/extension-185/revision-577/vimages_gray_2_flat.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=577"
+      "download_url": "https://piwigo.org/ext/download.php?rid=577",
+      "thumbnail": "thumbnails/yoga_vimages_gray_1.jpg"
     },
     "vimages_sport1": {
       "filename": "vimages_sport1.zip",
@@ -1649,7 +1752,8 @@
       "extension_description": "Template blanc et gris.\r\nMenu horizontal.\r\nInspiré des templates GBO, hr_glass... merci à leurs auteurs.\r\n\r\nReste à modifier : l'affichage des tags dans le menu... \r\n\r\npour PWG 1.7.0",
       "revision_description": "ready to use...",
       "file_url": "https://piwigo.org/ext/upload/extension-182/revision-537/vimages_white_2.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=537"
+      "download_url": "https://piwigo.org/ext/download.php?rid=537",
+      "thumbnail": "thumbnails/yoga_vimages_white_2.jpg"
     },
     "white": {
       "filename": "white.zip",
@@ -1675,7 +1779,8 @@
       "extension_description": "Thème white pour le template yoga de PhpWebGallery sur la base du template white 0.1.1 pour PWG1.5.2 de flipflip.",
       "revision_description": "Pour toute remarque ou question :\r\nhttp://forum.phpwebgallery.net/viewtopic.php?id=7144",
       "file_url": "https://piwigo.org/ext/upload/extension-46/revision-84/white_0.2.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=84"
+      "download_url": "https://piwigo.org/ext/download.php?rid=84",
+      "thumbnail": "thumbnails/yoga_white.jpg"
     },
     "white_2.7.a": {
       "filename": "white_2.7.a.zip",
@@ -1688,7 +1793,8 @@
       "extension_description": "Another theme, mainly white, for the \"Simple\" template made by boulde.",
       "revision_description": "Compatible with Piwigo 2.7 + 2.8 + 2.9\r\n\r\n",
       "file_url": "https://piwigo.org/ext/upload/extension-346/revision-5143/white_2.7.a.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=5143"
+      "download_url": "https://piwigo.org/ext/download.php?rid=5143",
+      "thumbnail": "thumbnails/Simple_White.jpg"
     },
     "wipi_14.a": {
       "filename": "wipi_14.a.zip",
@@ -1701,7 +1807,8 @@
       "extension_description": "'wipi' is a dark and blue theme. 'wipi' was distributed in Piwigo core until removed from Piwigo 2.1.",
       "revision_description": "Fixed a display bug in \"Search for a word\" on the search page\r\n\r\n",
       "file_url": "https://piwigo.org/ext/upload/extension-363/revision-9176/wipi_14.a.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=9176"
+      "download_url": "https://piwigo.org/ext/download.php?rid=9176",
+      "thumbnail": "thumbnails/wipi.jpg"
     },
     "yoga-black": {
       "filename": "yoga-black.zip",
@@ -1752,7 +1859,8 @@
       "extension_description": "Il s'agit d'un pack de thèmes pour le template yoga (par défaut de piwigo). Les thèmes sont à mettre dans le dossier ./template/yoga/theme/\r\n\r\nthèmes du pack :\r\nhr_os\r\nhr_os_xl\r\nhr_glass_xl\r\n\r\n\r\nAttention !\r\nPour des raisons de gain de poids, les icones sont uniquement dans le dossier hr_os_xl\r\nDonc le theme hr_os_xl est INDISPENSABLE au bon fonctionnement des 2 autres thèmes",
       "revision_description": "maj pour piwigo 2.0.x\r\n\r\nupdate for piwigo 2.0.x",
       "file_url": "https://piwigo.org/ext/upload/extension-160/revision-1156/yoga_os_2.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1156"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1156",
+      "thumbnail": "thumbnails/Pack_yoga_OS.jpg"
     },
     "zouz": {
       "filename": "zouz.zip",
@@ -1765,7 +1873,8 @@
       "extension_description": "Pink is the main color for this yoga theme.",
       "revision_description": "* Bug fix for IE 7\r\n* Tested against IE 7, IE 8, Firefox 3, Opera 9, Safari 4 and Google Chrome 1",
       "file_url": "https://piwigo.org/ext/upload/extension-115/revision-1108/zouz.zip",
-      "download_url": "https://piwigo.org/ext/download.php?rid=1108"
+      "download_url": "https://piwigo.org/ext/download.php?rid=1108",
+      "thumbnail": "thumbnails/Theme_zouz.jpg"
     }
   }
 }
