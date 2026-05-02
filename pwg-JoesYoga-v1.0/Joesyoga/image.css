@@ -1,0 +1,178 @@
+#imageHeaderBar {
+    padding: 2px 10px;
+    margin: 7px 0;
+}
+
+#browsePath_id { 
+    text-align: left;
+    font-size: 120%; 
+}
+
+#imageHeaderBar .browsePath { float: left; }
+
+#imageHeaderBar .imageNumber { 
+     display: inline;
+     text-align: center;
+}
+
+#imageHeaderBar .boutons {
+     width: 150px;     
+     float: left;
+     clear: left;
+}    
+
+#imageHeaderBar .contreBoutons {
+     display: inline;
+     width: 150px;     
+     float: right;
+}
+
+#imageHeaderBar H2 {
+    /*margin: 1ex 0;  override default-layout for less bottom-margin */
+    text-align: center;
+    padding: 0;
+    color: #6d6d6d;
+}
+
+#imageHeaderBar A {
+    border: none;
+    margin: 0; 
+    padding: 0;
+}
+
+#imageHeaderBar IMG {
+    margin: 1px auto;
+    border: 0px; 
+    padding: 5px;
+}
+
+#imageToolBar {
+    text-align: left;
+    clear: both;
+    padding: 0;
+    float: left;
+    left: 0px;
+    width: 15em;
+    margin: 0 0 10px 1em;
+    /* Fix against the "double margin of a floated item" IE bug */
+    /* Damned: that screws up top_navbar in opera 7.54/Linux! */
+    display: inline;
+}
+
+#imageToolBar table {
+    width: 15em; 
+    padding: 0;
+}
+
+imageToolBar .randomButtons A { 
+    float: center; 
+}
+#imageToolBar .navButtons    A { 
+    float: center; 
+}
+#PrevNext { 
+    float: right;
+    position: absolute;
+    right:2px;
+    top:4px;
+}
+  
+#PrevNext img {
+     border: 1px solid #d3d3d3;
+}
+
+#PrevNext A {
+    border: none;
+}
+
+#imageToolBar .info table { 
+    float: left;
+    display: block;
+  }
+
+#theImage {
+     clear: both;
+}
+
+#theImage>IMG {
+     display: block; 
+    margin: 0 auto;
+}
+
+.thumbLink.prev {
+    margin-right: 10px;
+    margin-left: 5px;
+}
+
+.thumbLink.next {
+    margin-right: 5px;
+    margin-left: 10px;
+}
+
+TABLE.infoTable {
+    margin: auto;
+}
+TABLE.infoTable .value {
+    text-align: left;
+}
+
+TABLE.infoTable .label {
+    font-weight: bold;
+    text-align: right;
+    padding-right: 0.5em; 
+}
+
+TABLE.infoTable TD.value UL {
+  margin: 0;
+  padding: 0 0 0 1.5em;
+  list-style-type: square;
+}
+
+#comments {
+	margin: 0 10% 0 10%;
+	float:right;
+    display: inline;
+    text-align: left;
+    width: 80%;
+}
+
+#comments .comment {
+    margin: 3ex 0;
+}
+
+#comments H2 {
+	font-size: 85%;
+	font-weight: normal;
+    margin: 1ex 0;
+    color: #6d6d6d;
+}
+
+#comments P {
+    margin: 0;
+}
+
+#comments blockquote {
+	color: #6d6d6d;
+}
+
+#comments .author {
+    font-weight: bold;
+}
+
+#comments BLOCKQUOTE {
+    margin: 1ex 0 1ex 2em;
+    padding: 4px 4px 0 /* IE bug */ 4px;
+}
+
+#comments BLOCKQUOTE P {
+    margin: 0;
+    padding-bottom: 4px; /* IE bug follow-up */
+}
+#comments BLOCKQUOTE P+P {
+    margin-top: 1ex;
+}
+
+#comments P.userCommentDelete {
+    float: right;
+    margin: 0;
+}

@@ -1,0 +1,74 @@
+Template jillij
+==============
+
+Description
+-----------
+
+Simple template with javascript menus. Some images are taken from wordpress (background).
+The javascript code is taken for "Aplus" wordpress theme.
+Just try it! 
+
+Author
+------
+
+Jérôme LECOQ 
+
+I designed this template for my website <http://jillij.free.fr>. 
+
+Installation
+------------
+
+- download archive version compatible with your PhpWebGallery installation
+- uncompress 
+- Read INSTALL file in archive
+
+Changelog
+----------
+
+2006-04-25  Version 7
+~~~~~~~~~~~~~~~~~~~~~
+
+ * Version for IE7
+ * Smaller menus
+ 
+2005-12-28  Version 5
+~~~~~~~~~~~~~~~~~~~~~
+
+ * Version PhpWebGallery 1.5.2
+
+2005-12-20  Version 4
+~~~~~~~~~~~~~~~~~~~~~
+
+ * Version PhpWebGallery 1.5.1
+ * Transparent menus
+
+2005-11-13  Version 3
+~~~~~~~~~~~~~~~~~~~~~
+
+ * PhpWebGallery 1.5 version 
+
+2005-10-16  Version 2
+~~~~~~~~~~~~~~~~~~~~~
+
+ * Correction of multiples problem. Internet Explorer should not crash anymore
+ * CSS reorganisation and optimisation to ease changing
+ * Compatible with Opera
+
+2005-09-28  Version 1
+~~~~~~~~~~~~~~~~~~~~~
+
+ * First version
+ * compatible with PhpWebGallery 1.4.1
+
+Compatibility
+-------------
+
+           jillij
+          ------------------
+          | 1 2 3 4 5 7
+          +-----------------
+PWG 1.4.0 | x x 
+PWG 1.4.1 | x x
+PWG 1.5.0 |     x	
+PWG 1.5.1 |       x
+PWG 1.5.2 |         x x

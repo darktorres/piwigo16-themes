@@ -1,0 +1,139 @@
+/* $Id: theme.css 1812 2007-02-13 22:42:27Z rub $ */
+
+/* text color */
+BODY, H1, H2, DT,
+INPUT.rateButtonSelected /* <= why IE doesn't inherit this ? */ {
+  color:#000000;	
+  font-family:Calibri, Lucida Sans Unicode;
+}
+H3, .table2, .throw {
+  color:#FFFFFF;	
+  font-family:Calibri, Lucida Sans Unicode;
+}
+
+#copyright {
+  color: #EFEFEF;	
+  font-family:Calibri, Lucida Sans Unicode;
+}
+
+#comments, .infoTable {
+color: #ffffff;
+}
+
+/* backgrounds */
+BODY, H3, .throw {
+  background-color: #000000;	/* white */
+}
+
+H2, #menubar DT, #imageHeaderBar, #imageToolBar A:hover, .row1 {
+  background-color: #004890;
+  font-family:Calibri, Lucida Sans Unicode;
+}
+
+#menubar DL, #content, #imageToolBar, .header_notes, .content {
+  background-color: #eeeeee;
+}
+
+/* borders */
+#menubar DL, #content, #imageToolBar, 
+#comments DIV.comment BLOCKQUOTE {
+  border: 1px solid #d3d3d3;
+}
+
+#theImage IMG {
+  border-color: #d3d3d3;
+}
+
+#content UL.thumbnail IMG {
+    border: 1px solid #a0a0a0;
+}
+
+FIELDSET, INPUT, SELECT, TEXTAREA,
+#content DIV.comment  A.illustration IMG, #infos,
+#content DIV.thumbnailCategory {
+  border: 1px solid gray;
+}
+
+#comments DIV.comment BLOCKQUOTE {
+  border-left: 2px solid #696969;
+  background-color: #eee;
+}
+
+#content UL.thumbnails SPAN.wrap2 {
+  border: 1px solid #aaaaaa;	/* thumbnails border color and style */
+  -moz-border-radius: 4px;	/* round corners with Geko */
+  border-radius: 4px 4px;	/* round corners with CSS3 compliant browsers */
+}
+
+#content UL.thumbnails SPAN.wrap2:hover {
+  background-color: #dbdbdb;
+  border-color: black;		/* thumbnails border color when mouse cursor is over it */
+  color: #004589;
+}
+
+#content UL.thumbnailCategories DIV.thumbnailCategory:hover {
+  background-color: #dbdbdb;
+  border-color: black;		/* thumbnails border color when mouse cursor is over it */
+  color: #004589;
+}
+
+#content UL.thumbnailCategories DIV.thumbnailCategory:hover A {
+  background-color: #dbdbdb;
+  border-color: black;		/* thumbnails border color when mouse cursor is over it */
+  color: #004589;
+}
+
+/* links */
+A, INPUT.rateButton {
+    color: #005e89;
+    background: transparent;
+}
+
+A:hover, INPUT.rateButton:hover {
+    color: #002f5e;
+}
+
+H2 A{
+    color: #000000;
+}
+
+dt A{
+    color: #000000;
+}
+
+.browsePath A{
+    color: #000000;
+}
+
+#imageToolBar A, #imageToolBar A:hover {
+    border-bottom: none;
+}
+
+A.navThumb, A.navThumb:hover {
+    border-bottom: none;
+}
+
+/* others */
+.pleaseNote {
+    background: #9c9c9c;
+    color: #ffff99;
+    padding: 1ex;
+    font-weight: bold;
+}
+
+/*calendar elements*/
+SPAN.calItemEmpty { color: silver; }
+
+SPAN.calItem, SPAN.calItemEmpty
+{
+  border: 1px solid silver;
+}
+
+/* nice looking month calendar*/
+TD.calDayCellEmpty, TD.calDayCellFull { border: 1px solid #7E7262;}
+
+TD.calDayCellEmpty { color: silver; }
+
+.calBackDate { color: #000; }
+.calForeDate { color: #fff; }
+.virtual_cat { background: #fff !important; }

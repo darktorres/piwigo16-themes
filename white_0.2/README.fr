@@ -1,0 +1,13 @@
+Thème white pour le template yoga de PhpWebGallery
+
+Auteur : chrisaga sur la base du template white 0.1.1 pour PWG1.5.2 de flipflip.
+
+Couleurs : claires
+
+Menu : standard à gauche
+
+Icones : utilisation des icones standard
+
+A noter : Je n'ai pas repris les modifications de template :
+	* intégration du mod Tools Bar Cat
+	* description de la galerie au dessus des miniatures.

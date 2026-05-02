@@ -1,0 +1,926 @@
+/* -----------------------------------------------------------------------------
+  GRUM:GRAPHITE
+  Theme for Piwigo
+  ------------------------------------------------------------------------------
+  file: gally/graphite/theme.css
+  file version: 1.1.0
+  date: 2008-11-11
+  ------------------------------------------------------------------------------
+  author: grum at grum.dnsalias.com
+  << May the Little SpaceFrog be with you >>
+  ------------------------------------------------------------------------------
+  Graphite for template "Gally"
+----------------------------------------------------------------------------- */
+
+
+div.errors {
+  background:#FFB0B0;
+  border:4px solid #A04040;
+  color:#A04040;
+  padding:8px;
+}
+div.errors a {
+  color:#FF0000;
+  font-weight:bold;
+}
+
+div.infos {
+  background:#B0FFB0;
+  border:4px solid #40A040;
+  color:#40A040;
+  padding:8px;
+}
+div.infos a {
+  color:#00FF00;
+  font-weight:bold;
+}
+
+div.errors ul, div.infos ul {
+  text-align:justify;
+  padding-left:0px;
+}
+
+div.errors ul li, div.infos ul li {
+  margin-bottom:4px;
+}
+
+.ui-dialog-overlay {
+  background:#333333;
+  opacity:0.88;
+  filter:alpha(opacity:88);
+}
+
+.ui-dialog-buttonpane {
+  margin-bottom:8px;
+}
+
+
+
+/*
+ page
+*/
+body, #menubar {
+  background-color:#333333;
+  color:#999999;
+}
+
+a {
+  color:#f0f0f0;
+}
+
+#menubar p.totalImages {
+  font-style:italic;
+}
+
+a.button, a.navButton {
+  display:block;
+  display:inline-block;
+  /*display:table-cell;*/
+  width:28px;
+  height:28px;
+}
+
+/* index.tpl */
+#icon_menu {
+  background:url(./../../icon/menu-show.png);
+}
+#icon_menu:hover {
+  background:url(./../../icon/menu-show_h.png);
+}
+#icon_menu.button2 {
+  display:block;
+  display:inline-block;
+  /*display:table-cell;*/
+  width:28px;
+  height:28px;
+  background:url(./../../icon/menu-hide.png);
+}
+#icon_menu.button2:hover {
+  display:block;
+  display:inline-block;
+  /*display:table-cell;*/
+  width:28px;
+  height:28px;
+  background:url(./../../icon/menu-hide_h.png);
+}
+
+
+#icon_caddie {
+  background:url(./../../icon/caddie_add.png);
+}
+#icon_caddie:hover {
+  background:url(./../../icon/caddie_add_h.png);
+}
+
+#icon_category_edit {
+  background:url(./../../icon/category_edit.png);
+}
+#icon_category_edit:hover {
+  background:url(./../../icon/category_edit_h.png);
+}
+
+#icon_search_rules {
+  background:url(./../../icon/search_rules.png);
+}
+#icon_search_rules:hover {
+  background:url(./../../icon/search_rules_h.png);
+}
+
+#icon_start_slideshow {
+  background:url(./../../icon/start_slideshow.png);
+}
+#icon_start_slideshow:hover {
+  background:url(./../../icon/start_slideshow_h.png);
+}
+
+#icon_flat {
+  background:url(./../../icon/flat.png);
+}
+#icon_flat:hover {
+  background:url(./../../icon/flat_h.png);
+}
+
+#icon_normal_mode {
+  background:url(./../../icon/normal_mode.png);
+}
+#icon_normal_mode:hover {
+  background:url(./../../icon/normal_mode_h.png);
+}
+
+#icon_calendar {
+  background:url(./../../icon/calendar.png);
+}
+#icon_calendar:hover {
+  background:url(./../../icon/calendar_h.png);
+}
+
+#icon_calendar_created {
+  background:url(./../../icon/calendar_created.png);
+}
+#icon_calendar_created:hover {
+  background:url(./../../icon/calendar_created_h.png);
+}
+
+/* about.tpl */
+/* comments.tpl */
+/* identification.tpl */
+/* nbm.tpl */
+/* notification.tpl */
+/* password.tpl */
+/* tags.tpl */
+/* profile.tpl */
+/* register.tpl */
+/* upload.tpl */
+#icon_home {
+  background:url(./../../icon/home.png);
+}
+#icon_home:hover {
+  background:url(./../../icon/home_h.png);
+}
+
+/* identification.tpl */
+/* menubar_identification.tpl */
+#icon_lost_password {
+  background:url(./../../icon/lost_password.png);
+}
+#icon_lost_password:hover {
+  background:url(./../../icon/lost_password_h.png);
+}
+
+#icon_register, #icon_register2, #icon_register3 {
+  background:url(./../../icon/register.png);
+}
+#icon_register:hover, #icon_register2:hover, #icon_register3:hover {
+  background:url(./../../icon/register_h.png);
+}
+
+#icon_lost_password, #icon_lost_password2, #icon_lost_password3 {
+  background:url(./../../icon/lost_password.png);
+}
+#icon_lost_password:hover, #icon_lost_password2:hover, #icon_lost_password3:hover {
+  background:url(./../../icon/lost_password_h.png);
+}
+
+/* menubar_categories.tpl */
+#icon_start_filter {
+  background:url(./../../icon/start_filter.png);
+}
+#icon_start_filter:hover {
+  background:url(./../../icon/start_filter_h.png);
+}
+
+#icon_stop_filter {
+  background:url(./../../icon/stop_filter.png);
+}
+#icon_stop_filter:hover {
+  background:url(./../../icon/stop_filter_h.png);
+}
+
+/* picture.tpl */
+#icon_start_slideshow {
+  background:url(./../../icon/start_slideshow.png);
+}
+#icon_start_slideshow:hover {
+  background:url(./../../icon/start_slideshow_h.png);
+}
+
+#icon_stop_slideshow {
+  background:url(./../../icon/stop_slideshow.png);
+}
+#icon_stop_slideshow:hover {
+  background:url(./../../icon/stop_slideshow_h.png);
+}
+
+#icon_metadata {
+  background:url(./../../icon/metadata.png);
+}
+#icon_metadata:hover {
+  background:url(./../../icon/metadata_h.png);
+}
+
+#icon_save {
+  background:url(./../../icon/save.png);
+}
+#icon_save:hover {
+  background:url(./../../icon/save_h.png);
+}
+
+#icon_favorite {
+  background:url(./../../icon/favorite.png);
+}
+#icon_favorite:hover {
+  background:url(./../../icon/favorite_h.png);
+}
+
+#icon_del_favorite {
+  background:url(./../../icon/del_favorite.png);
+}
+#icon_del_favorite:hover {
+  background:url(./../../icon/del_favorite_h.png);
+}
+
+#icon_delall_favorite {
+  background:url(./../../icon/del_favorite.png);
+}
+#icon_delall_favorite:hover {
+  background:url(./../../icon/del_favorite_h.png);
+}
+
+#icon_representative {
+  background:url(./../../icon/representative.png);
+}
+#icon_representative:hover {
+  background:url(./../../icon/representative_h.png);
+}
+
+#icon_preferences {
+  background:url(./../../icon/preferences.png);
+}
+#icon_preferences:hover {
+  background:url(./../../icon/preferences_h.png);
+}
+
+/* tags.tpl */
+#icon_cloud {
+  background:url(./../../icon/tag_cloud.png);
+}
+#icon_cloud:hover {
+  background:url(./../../icon/tag_cloud_h.png);
+}
+
+#icon_tag_letters {
+  background:url(./../../icon/tag_letters.png);
+}
+#icon_tag_letters:hover {
+  background:url(./../../icon/tag_letters_h.png);
+}
+
+/* picture_nav_buttons.tpl */
+#icon_last {
+  background:url(./../../icon/last.png);
+}
+#icon_last:hover {
+  background:url(./../../icon/last_h.png);
+}
+
+#icon_right {
+  background:url(./../../icon/right.png);
+}
+#icon_right:hover {
+  background:url(./../../icon/right_h.png);
+}
+
+#icon_play {
+  background:url(./../../icon/play.png);
+}
+#icon_play:hover {
+  background:url(./../../icon/play_h.png);
+}
+
+#icon_pause {
+  background:url(./../../icon/pause.png);
+}
+#icon_pause:hover {
+  background:url(./../../icon/pause_h.png);
+}
+
+#icon_up {
+  background:url(./../../icon/up.png);
+}
+#icon_up:hover {
+  background:url(./../../icon/up_h.png);
+}
+
+#icon_left {
+  background:url(./../../icon/left.png);
+}
+#icon_left:hover {
+  background:url(./../../icon/left_h.png);
+}
+
+#icon_first {
+  background:url(./../../icon/first.png);
+}
+#icon_first:hover {
+  background:url(./../../icon/first_h.png);
+}
+
+#icon_start_repeat {
+  background:url(./../../icon/start_repeat.png);
+}
+#icon_start_repeat:hover {
+  background:url(./../../icon/start_repeat_h.png);
+}
+
+#icon_stop_repeat {
+  background:url(./../../icon/stop_repeat.png);
+}
+#icon_stop_repeat:hover {
+  background:url(./../../icon/stop_repeat_h.png);
+}
+
+#icon_dec_period {
+  background:url(./../../icon/dec_period.png);
+}
+#icon_dec_period:hover {
+  background:url(./../../icon/dec_period_h.png);
+}
+
+#icon_inc_period {
+  background:url(./../../icon/inc_period.png);
+}
+#icon_inc_period:hover {
+  background:url(./../../icon/inc_period_h.png);
+}
+
+/* popuphelp.tpl */
+/* search_rules.tpl */
+#icon_exit {
+  background:url(./../../icon/exit.png);
+}
+#icon_exit:hover {
+  background:url(./../../icon/exit_h.png);
+}
+
+/* search.tpl */
+#icon_help {
+  background:url(./../../icon/help.png);
+}
+#icon_help:hover {
+  background:url(./../../icon/help_h.png);
+}
+
+
+
+
+/*
+ page : title
+*/
+.titrePage, .navigationBar, #imageHeaderBar {
+  background-color:#606060;
+}
+
+/*
+ page content : thumbnails
+*/
+
+#additional_infoTOP, #additional_infoBOTTOM {
+  border-top:1px solid #404040;
+  border-bottom:1px solid #404040;
+}
+
+.additional_info {
+  border-right:1px #606060 dotted;
+}
+
+#thumbnails {
+  font-size:80%;
+  font-weight:bold;
+}
+
+
+.wrap2 a img{
+  border:1px #707070 solid;
+}
+
+.wrap2 a:hover img{
+  border:1px #f0f0f0 solid;
+}
+
+/*
+  page content : categories thumbnails
+*/
+.thumbnailCategory {
+  border-bottom: 3px #606060 solid;
+  background-color:#404040;
+}
+
+.thumbnailCategory:hover {
+  background-color:#606060;
+}
+
+.illustration a img {
+  border:1px #606060 solid;
+}
+
+.illustration a:hover img {
+  border:1px #f0f0f0 solid;
+}
+
+p.thumbCatDesc {
+  border-top:1px #606060 dotted;
+  text-align:justify;
+}
+
+/*
+ * page :profile
+*/
+form#profile {
+  padding-bottom:20px;
+}
+
+
+/*
+ * page :search
+*/
+form.filter {
+  padding-bottom:20px;
+}
+
+/*
+ * page:help
+*/
+.help {
+  margin:8px;
+}
+
+/*
+ page : copyright
+*/
+#copyright {
+  font-size:10px;
+  border-top:2px #606060 solid;
+  background:#404040;
+}
+
+/*
+ page : menubar
+*/
+#menubar {
+ border:1px #606060 solid;
+ padding-bottom:30px;
+}
+
+#menubar dt {
+ background-color: #606060;
+}
+
+/*
+ calendar bar
+*/
+.calItem, .calItemP, .calItemN {
+  border:1px #606060 solid;
+}
+
+.calItem:hover, .calItemP:hover, .calItemN:hover {
+  background-color:#606060;
+}
+
+.calendarBar {
+  text-align:center;
+}
+
+.calItemP {
+  border-left-width:8px;
+  float:left;
+}
+.calItemN {
+  border-right-width:8px;
+  float:right;
+}
+
+table.calMonth {
+  border:1px #606060 solid;
+  background:transparent url('./../../icon/calendar-bg.png');
+}
+
+table.calMonth thead {
+  background-color:#606060;
+}
+
+table.calMonth tbody {
+  color:#f0f0f0;
+}
+
+table.calMonth tbody td.calDayCellFull, table.calMonth tbody td.calDayCellEmpty {
+  background:#333333;
+  border:1px #606060 solid;
+  overflow:hidden;
+}
+
+
+.calBackDate {
+  color:#000000;
+}
+
+.calendarCalBar {
+  border-bottom:1px dotted #606060;
+  padding-left:10px;
+}
+
+div.calImg {
+  position:relative;
+  left:8px;
+  top:8px;
+}
+
+table.calMonth td.calDayCellFull:hover {
+  background-color:#606060;
+}
+
+table.calMonth {
+  margin-left:auto;
+  margin-right:auto;
+  left:0px;
+}
+
+td.calDayCellEmpty  {
+  color:#606060;
+}
+
+
+/*
+  inputs
+*/
+input[type="text"], input[type="password"], select, textarea, file {
+ font-family: monospace;
+ background: #f0f0f0;
+ color:#333333;
+ border:none;
+ margin:0px;
+}
+
+input:focus, select:focus {
+  background: #ffffff;
+  color:#000000;
+}
+
+input[type="submit"], input[type="button"], input[type="reset"], button {
+  font-family: monospace;
+  border-bottom:1px #606060 solid;
+  border-right:1px #606060 solid;
+  border-top:1px #ffffff solid;
+  border-left:1px #ffffff solid;
+}
+
+input[type="submit"]:active, input[type="button"]:active, input[type="reset"]:active {
+  border-bottom:1px #ffffff solid;
+  border-right:1px #ffffff solid;
+  border-top:1px #606060 solid;
+  border-left:1px #606060 solid;
+}
+
+fieldset {
+  border:1px #606060 dotted;
+  margin:3px;
+  padding:8px;
+}
+
+fieldset legend {
+  background-color:#333333;
+  padding-left:3px;
+  padding-right:3px;
+}
+
+
+
+/*
+  picture page
+*/
+.imageNumber {
+  border:1px #999999 solid;
+}
+
+#theImgContainer {
+  border:8px #ffffff solid;
+}
+
+#imageHeaderBar {
+  height:20px;
+}
+
+#imageHeaderBar .browsePath h2 {
+  font-weight:normal;
+}
+
+#imageToolBarContainer {
+  top:-2px;
+  border-bottom:1px #606060 solid;
+}
+
+#navThumbPrevContainer {
+  top:-1px;
+  left:0px;
+  height:200px;
+  border-bottom:1px #606060 solid;
+  border-right:1px #606060 solid;
+  background:#404040;
+}
+
+#navThumbNextContainer {
+  top:-1px;
+  right:0px;
+  height:200px;
+  border-bottom:1px #606060 solid;
+  border-left:1px #606060 solid;
+  background:#404040;
+}
+
+.imageToolBarBg {
+  background:#404040;
+  z-index:-1;
+  left:0px;
+}
+
+#navThumbNext, #navThumbPrev {
+  top:53px;
+}
+
+.navThumbPrevContent a img, .navThumbNextContent a img {
+  border:1px #606060 solid;
+}
+
+.navThumbPrevContent a:hover img, .navThumbNextContent a:hover img {
+  border:1px #f0f0f0 solid;
+}
+
+#imageToolBar {
+  top:0px;
+}
+
+#imageToolBar h2 {
+  color:#f0f0f0;
+  margin-top:6px;
+}
+
+#imageInfosContainer {
+  margin-left:140px;
+  margin-right:140px;
+}
+
+
+.infoTable {
+  margin:auto;
+  font-size:90%;
+  max-width:80%;
+  color:#f0f0f0;
+  z-index:200;
+  border-collapse:collapse;
+  position:relative;
+  left:25px;
+}
+
+.infoTable td {
+  padding-bottom:5px;
+  padding-left:4px;
+  padding-right:50px;
+}
+
+.infoTable .label {
+  font-weight:bold;
+  border-left:1px dotted #606060;
+}
+
+.infoTable tr:hover {
+  background-color:#606060;
+}
+.infoTable tr.emptyrow:hover {
+  background:transparent;
+}
+.infoTable tr.emptyrow td {
+  height:4px;
+  padding:0px;
+}
+
+
+#rateForm input[type="button"].rateButtonStarFull,
+#rateForm input[type="button"].rateButtonStarFull:focus,
+#rateForm input[type="submit"].rateButtonStarFull  {
+  background: url('./../../icon/rating-stars.png') no-repeat scroll; background-position:-16px center; width:16px;
+}
+
+#rateForm input[type="button"].rateButtonStarEmpty,
+#rateForm input[type="button"].rateButtonStarEmpty:focus,
+#rateForm input[type="submit"].rateButtonStarEmpty {
+  background: url('./../../icon/rating-stars.png') no-repeat scroll; background-position:0 center; width:16px;
+}
+
+#rateForm input[type="button"],
+#rateForm  input[type="button"]:active,
+#rateForm input[type="submit"],
+#rateForm  input[type="submit"]:active {
+  cursor:pointer;
+  border:none;
+  padding:0;
+}
+
+
+#theComments {
+  background:#404040;
+}
+
+#theCommentBG {
+  position:absolute;
+  top:0;
+  width:100%;
+  z-index:-1;
+}
+
+#theComments div.navigationBar {
+  bottom:0;
+  position:absolute;
+  width:100%;
+}
+
+.commentDetail {
+  border-bottom:1px dotted #606060;
+}
+
+.commentDetail ul {
+  list-style-type:none;
+  padding:4px;
+}
+
+.commentDetail .description .author,
+.commentDetail .description .date {
+  font-weight:bold;
+  color:#f0f0f0;
+}
+
+.commentDetail .description blockquote {
+  margin:0;
+  padding:4px 4px 8px 12px;
+  text-align:justify;
+}
+
+#titleComment h3:hover {
+  background:#606060;
+}
+
+.comment_icon {
+  height:10px;
+  position:absolute;
+  right:0;
+  top:2px;
+}
+
+
+#imageMetaBg {
+  position:absolute;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+
+#theTabs {
+}
+
+#theTabsBg {
+  background:#404040;
+  border-top:1px solid #606060;
+  position:absolute;
+  top:20px;
+}
+
+#theTabsheets li.tab {
+  background-color:#404040;
+  border:1px solid #606060;
+  display:block;
+  float:left;
+  margin:0 0 0 4px;
+  padding:2px 8px;
+  position:relative;
+}
+
+#theTabsheets li.tab:hover {
+  background-color:#606060;
+}
+
+#theTabsheets li.ui-tabs-selected:hover  {
+  background-color:#404040;
+}
+
+#theTabsheets li.ui-tabs-selected {
+  padding:4px 8px;
+  top:-5px;
+  border-top-width:3px;
+  border-bottom-width:0px;
+}
+
+
+#theTabsContainer .navigationBar {
+  text-align:right;
+}
+
+
+/*
+  tags
+*/
+
+#fullTagCloud SPAN a:hover {
+  background:#606060;
+}
+
+#menuTagCloud SPAN {
+  margin:0px;
+}
+
+.nbEntries {
+  text-align:right;
+}
+
+.tagaddbutton {
+  left:-4px;
+  position:relative;
+  top:-3px;
+}
+
+
+.mandatorystar {
+  color:#A04040;
+}
+
+.mandatorynfo {
+  font-size:90%;
+  margin:0 0 4px 8px
+}
+
+/*
+  help
+*/
+#thePopuphelpPage h1 {
+  background:#606060;
+}
+
+
+/*
+ vd language switch plugin
+*/
+.menuf ul li a, .menuf ul li a:visited {
+  height:27px;
+  line-height:27px;
+  margin-top:5px;
+}
+
+.menuf ul.flag-pan .flags:hover, .menuf a img.flags {
+  border:1px solid #606060;
+}
+
+.menuf ul.flag-pan .flags {
+  border:1px solid #303030;
+}
+
+ul.flag-pan {
+  background-color:#404040;
+  border:2px solid #606060;
+}
+
+/*
+ * PWG Stuff plugin compatibility
+*/
+div.stuffs {
+  margin:0px;
+}
+
+div.stuffs h2 {
+  margin-top:0px;
+}
+
+/*
+ * Comment editor compatibility
+*/
+div#ce-content.content, div#ce-message-block.content {
+  background-color:#333333;
+  border:2px solid #606060;
+}
+

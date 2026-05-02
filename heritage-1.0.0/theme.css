@@ -1,0 +1,62 @@
+/**
+ * Thème expo
+ */
+
+/* text color */
+BODY, H1, H3, DT {
+	font-family: "Comic Sans MS", sans-serif;
+	color: #f7f9c6;
+}
+
+/* backgrounds */
+BODY {
+	background-color: #b6413b;
+}
+
+#the_page {
+	background-color: #6e1c21;
+}
+H2, #imageHeaderBar, #menubar DT {
+	background-color: #b6413b;
+}
+
+/* borders */
+#menubar DL, 
+#content, 
+#theCategoryPage DIV.thumbnailCategory, 
+#content UL.thumbnails SPAN.wrap2,
+#imageHeaderBar, 
+#edito {
+	border: 1px outset #6e1c21;
+}
+FIELDSET, INPUT, SELECT, TEXTAREA {
+	border: 1px outset #6e1c21;
+}
+H2, #menubar DT, #imageToolBar {
+	border-bottom: 1px none #6e1c21;
+}
+#the_page {
+	border: 1px solid #483524;
+}
+#theImage IMG {
+	border: 10px groove #dfbc7b;
+}
+
+/* other styles */
+LI {
+	list-style-type: none;
+}
+
+/* links */
+A, INPUT.rateButton {
+	border-bottom: medium none;
+	color: #f7f9c6;
+	text-decoration: none;
+}
+A:HOVER {
+	border-bottom: medium none;
+	color:#b080d8;
+}
+#content UL.thumbnails SPAN.wrap2:HOVER {
+	border-color: #b080d8;
+}

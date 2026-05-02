@@ -1,0 +1,30 @@
+// use this in case of conflicts with other js frameworks
+// jQuery.noConflict();
+
+jQuery(document).ready(function($){
+  jQuery("#comments h3").click(function () {
+    jQuery("#pictureComments").toggle("slow");
+  });
+
+  $("#menuswitcher").click(function(){
+    if ($("#menubar").is(":hidden")) {
+      $("#menubar").show("slow");
+      $.cookie('side-menu', 'showing', {path: "/"});
+      return false;
+    } else {
+      $("#menubar").hide("slow");
+      $.cookie('side-menu', 'hiding', {path: "/"});
+      return false;
+    }
+  });
+
+  // creates a variable with the contents of the cookie side-menu
+  var sidemenu = $.cookie('side-menu');
+  // if cookie says the menu is hiding, keep it hidden!
+  if (sidemenu == 'hiding') {
+    $("#menubar").hide();
+  }
+  if (sidemenu == 'showing') {
+    $("#menubar").show();
+  };
+});

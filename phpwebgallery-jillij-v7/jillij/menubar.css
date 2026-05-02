@@ -1,0 +1,113 @@
+/* Rolling Menu Styles */
+
+.sidetable
+{
+	width:720px;
+	background: #000000;
+	border: 0px;
+    	margin-left: auto;
+    	margin-right: auto;
+}
+
+#menu {
+	display: block;
+}
+
+#menu ul {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	list-style-type: none;
+}
+
+#menu li {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	display: block;
+	float: left;
+	position: relative;
+}
+
+#menu a {
+	display: block;
+}
+
+#menu li li {
+	width: 100%;
+}
+
+#menu li li ul {
+	top: 0;
+	left: 0;
+}
+
+#menu li li:hover ul {
+	left: 100%;
+}
+
+/* initialy hide all sub sidemenus */
+#menu li ul {
+	display: none;
+	position: absolute;
+	z-index: 10;
+}
+
+/* display them on hover */
+#menu li:hover>ul {
+	display: block;
+}
+
+/* this is needed if you want to style #sidemenu div - force containment of floated LIs inside of main UL */
+#menuList:after {
+	content: ".";
+	height: 0;
+	display: block;
+	visibility: hidden;
+	overflow: hidden;
+	clear: both;
+}
+
+/* Fix for IE5/Mac \*//*/
+#menu a {
+	float: left;
+}
+
+#menuList {
+	display: inline-block;
+}
+
+/*  */
+
+/*		------   Make-up	--------			*/
+#menu {
+	color: #FFFFFF;
+}
+
+#menu a {
+	text-decoration:none;
+	text-align: left;
+	color: #FFFFFF;
+	padding: 5px 16px 5px;
+}
+
+#menu li ul {
+	width: 140px;
+}
+
+#menu li ul a {
+	width: 108px;
+	text-align: left;
+}
+
+/* for "Hello login" */
+#ConnectStatus {
+	width: 108px;
+	background-color: #333333;
+	font-weight: bold;
+	padding: 5px 16px 5px;
+	filter:alpha(opacity=90); /* for IE */
+		-moz-opacity:0.9; /* for mozilla */
+		opacity: 0.9; /* for safari */
+		khtml-opacity: 0.9 /* for konquerer and older safari */		
+}

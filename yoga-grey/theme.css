@@ -1,0 +1,145 @@
+/* $Id: theme.css 1340 2006-06-04 10:15:29Z chrisaga $ */
+
+/* TITRE ET TEXTE DE FOND text color */
+BODY, H1, H2, H3, DT {
+  color:#FFFFFF;	/* dimgray #696969 */
+}
+
+/* FOND ECRAN backgrounds */
+BODY {
+  background-color: #202020;	/* white #FFFFFF */
+}
+
+/* FOND TITRE ADMIN */
+H3, .throw {
+  background-color: transparent
+}
+
+/* FOND DES TITRES */
+H2, #menubar DT, #imageToolBar, .row1 {
+  background-color: #d3d3d3;	/* #d3d3d3 */
+}
+
+/* FOND DES ICONES IMAGES */
+#imageHeaderBar {
+  background-color: transparent;
+}
+
+/* FOND DES TITRES IMAGES*/
+H2im {
+  background-color: #202020;
+  font-weight: bold;
+  font-size:120%;
+}
+
+/* FOND DES FENETRES */
+#content, #imageToolBar {
+  background-color: #404040;	/* #eeeeee */
+}
+
+/* FOND FENETRE MENU */
+#menubar DL {
+  background-color: #6d6d6d;	/* #404040 */
+}
+
+/* borders */
+#menubar DL, #content, #imageToolBar,
+#comments DIV.comment BLOCKQUOTE {
+  border: 1px solid #d3d3d3;
+}
+
+/* IMAGE */
+#theImage IMG {
+  border-color: #FFFFFF;	/* #d3d3d3 */
+}
+
+#content UL.thumbnail IMG {
+    border: 1px solid #a0a0a0;
+}
+
+FIELDSET, INPUT, SELECT, TEXTAREA,
+#content DIV.comment  A.illustration IMG, #infos,
+#content DIV.thumbnailCategory {
+  border: 1px solid gray;
+}
+
+/* CADRE COMMENTAIRE IMAGE */
+#comments DIV.comment BLOCKQUOTE {
+  border-left: 2px solid #696969;
+  background-color: #404040;	/* #eee */
+}
+
+/* VIGNETTE */
+#content UL.thumbnails SPAN.wrap2 {
+  border: 1px solid #000000;	/* thumbnails border color and style #aaaaaa */
+  -moz-border-radius: 4px;	/* round corners with Geko */
+  border-radius: 4px 4px;	/* round corners with CSS3 compliant browsers */
+  background: #202020;		/* ### MODIF FOND VIGNETTE ### */
+}
+
+/* CADRE SELECTION VIGNETTE */
+#content UL.thumbnails SPAN.wrap2:hover {
+  border-color: darkgoldenrod;		/* thumbnails border color when mouse cursor is over it (yellow) */
+}
+
+/* links */
+/* NON VISITE */
+A, .rateButton {
+    color: #eeeeee;	/* #005e89 */
+    background: transparent;
+}
+
+/* SELECTIONNE */
+A:hover {
+    color: #bbbbbb;	/* #858460 */
+}
+
+/* LIENS AU MOMENT DE L ACTION */
+a:active {
+        text-decoration: none;
+        color: #000000;
+}
+
+/* LIENS VISITES */
+a:visited {
+        text-decoration: none;
+        color: #AAAAAA;
+}
+
+#imageToolBar A, #imageToolBar A:hover {
+    border-bottom: none;
+}
+
+A.navThumb, A.navThumb:hover {
+    border-bottom: none;
+}
+
+/* others */
+.pleaseNote {
+    background: #9c9c9c;
+    color: #ffff99;
+    padding: 1ex;
+    font-weight: bold;
+}
+
+/*calendar elements*/
+SPAN.calItemEmpty { color: silver; }
+
+SPAN.calItem, SPAN.calItemEmpty
+{
+  border: 1px solid silver;
+}
+
+/* nice looking month calendar*/
+TD.calDayCellEmpty, TD.calDayCellFull { border: 1px solid #7E7262;}
+
+TD.calDayCellEmpty { color: silver; }
+
+.calBackDate { color: #000; }
+.calForeDate { color: #fff; }
+
+/* TAGS */
+#menubar UL#menuTagCloud>LI {
+  display: block; /*FF doesn't like it inline, IE doesn't like it block*/
+  padding-left: 18px;
+}

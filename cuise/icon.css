@@ -1,0 +1,307 @@
+/* CSS Document */
+/* index.tpl */
+#icon_menu {
+  background:url(../../icon/menu-show.png);
+}
+#icon_menu:hover {
+  background:url(../../icon/menu-show_h.png);
+}
+
+#icon_menu.button2 {
+  display:block;
+  display:inline-block;
+  /*display:table-cell;*/
+  width:28px;
+  height:28px;
+  background:url(./icon/menu-hide.png);
+}
+#icon_menu.button2:hover {
+  display:block;
+  display:inline-block;
+  /*display:table-cell;*/
+  width:28px;
+  height:28px;
+  background:url(./icon/menu-hide_h.png);
+}
+
+
+#icon_caddie {
+  background:url(./icon/caddie_add.png);
+}
+#icon_caddie:hover {
+  background:url(./icon/caddie_add_h.png);
+}
+
+#icon_category_edit {
+  background:url(./icon/category_edit.png);
+}
+#icon_category_edit:hover {
+  background:url(./icon/category_edit_h.png);
+}
+
+#icon_search_rules {
+  background:url(./icon/search_rules.png);
+}
+#icon_search_rules:hover {
+  background:url(./icon/search_rules_h.png);
+}
+
+#icon_start_slideshow {
+  background:url(./icon/start_slideshow.png);
+}
+#icon_start_slideshow:hover {
+  background:url(./icon/start_slideshow_h.png);
+}
+
+#icon_flat {
+  background:url(./icon/flat.png);
+}
+#icon_flat:hover {
+  background:url(./icon/flat_h.png);
+}
+
+#icon_normal_mode {
+  background:url(./icon/normal_mode.png);
+}
+#icon_normal_mode:hover {
+  background:url(./icon/normal_mode_h.png);
+}
+
+#icon_calendar {
+  background:url(./icon/calendar.png);
+}
+#icon_calendar:hover {
+  background:url(./icon/calendar_h.png);
+}
+
+#icon_calendar_created {
+  background:url(./icon/calendar_created.png);
+}
+#icon_calendar_created:hover {
+  background:url(./icon/calendar_created_h.png);
+}
+
+/* about.tpl */
+/* comments.tpl */
+/* identification.tpl */
+/* nbm.tpl */
+/* notification.tpl */
+/* password.tpl */
+/* tags.tpl */
+/* profile.tpl */
+/* register.tpl */
+/* upload.tpl */
+#icon_home {
+  background:url(./icon/home.png);
+}
+#icon_home:hover {
+  background:url(./icon/home_h.png);
+}
+
+/* identification.tpl */
+/* menubar_identification.tpl */
+#icon_lost_password {
+  background:url(./icon/lost_password.png);
+}
+#icon_lost_password:hover {
+  background:url(./icon/lost_password_h.png);
+}
+
+#icon_register, #icon_register2, #icon_register3 {
+  background:url(./icon/register.png);
+}
+#icon_register:hover, #icon_register2:hover, #icon_register3:hover {
+  background:url(./icon/register_h.png);
+}
+
+#icon_lost_password, #icon_lost_password2, #icon_lost_password3 {
+  background:url(./icon/lost_password.png);
+}
+#icon_lost_password:hover, #icon_lost_password2:hover, #icon_lost_password3:hover {
+  background:url(./icon/lost_password_h.png);
+}
+
+/* menubar_categories.tpl */
+#icon_start_filter {
+  background:url(./icon/start_filter.png);
+}
+#icon_start_filter:hover {
+  background:url(./icon/start_filter_h.png);
+}
+
+#icon_stop_filter {
+  background:url(./icon/stop_filter.png);
+}
+#icon_stop_filter:hover {
+  background:url(./icon/stop_filter_h.png);
+}
+
+/* picture.tpl */
+#icon_start_slideshow {
+  background:url(./icon/start_slideshow.png);
+}
+#icon_start_slideshow:hover {
+  background:url(./icon/start_slideshow_h.png);
+}
+
+#icon_stop_slideshow {
+  background:url(./icon/stop_slideshow.png);
+}
+#icon_stop_slideshow:hover {
+  background:url(./icon/stop_slideshow_h.png);
+}
+
+#icon_metadata {
+  background:url(./icon/metadata.png);
+}
+#icon_metadata:hover {
+  background:url(./icon/metadata_h.png);
+}
+
+#icon_save {
+  background:url(./icon/save.png);
+}
+#icon_save:hover {
+  background:url(./icon/save_h.png);
+}
+
+#icon_favorite {
+  background:url(./icon/favorite.png);
+}
+#icon_favorite:hover {
+  background:url(./icon/favorite_h.png);
+}
+
+#icon_del_favorite {
+  background:url(./icon/del_favorite.png);
+}
+#icon_del_favorite:hover {
+  background:url(./icon/del_favorite_h.png);
+}
+
+#icon_delall_favorite {
+  background:url(./icon/del_favorite.png);
+}
+#icon_delall_favorite:hover {
+  background:url(./icon/del_favorite_h.png);
+}
+
+#icon_representative {
+  background:url(./icon/representative.png);
+}
+#icon_representative:hover {
+  background:url(./icon/representative_h.png);
+}
+
+#icon_preferences {
+  background:url(./icon/preferences.png);
+}
+#icon_preferences:hover {
+  background:url(./icon/preferences_h.png);
+}
+
+/* tags.tpl */
+#icon_cloud {
+  background:url(./icon/tag_cloud.png);
+}
+#icon_cloud:hover {
+  background:url(./icon/tag_cloud_h.png);
+}
+
+#icon_tag_letters {
+  background:url(./icon/tag_letters.png);
+}
+#icon_tag_letters:hover {
+  background:url(./icon/tag_letters_h.png);
+}
+
+/* picture_nav_buttons.tpl */
+#icon_last {
+  background:url(./icon/last.png);
+}
+#icon_last:hover {
+  background:url(./icon/last_h.png);
+}
+
+#icon_right {
+  background:url(./icon/right.png);
+}
+#icon_right:hover {
+  background:url(./icon/right_h.png);
+}
+
+#icon_play {
+  background:url(./icon/play.png);
+}
+#icon_play:hover {
+  background:url(./icon/play_h.png);
+}
+
+#icon_up {
+  background:url(./icon/up.png);
+}
+#icon_up:hover {
+  background:url(./icon/up_h.png);
+}
+
+#icon_left {
+  background:url(./icon/left.png);
+}
+#icon_left:hover {
+  background:url(./icon/left_h.png);
+}
+
+#icon_first {
+  background:url(./icon/first.png);
+}
+#icon_first:hover {
+  background:url(./icon/first_h.png);
+}
+
+#icon_start_repeat {
+  background:url(./icon/start_repeat.png);
+}
+#icon_start_repeat:hover {
+  background:url(./icon/start_repeat_h.png);
+}
+
+#icon_stop_repeat {
+  background:url(./icon/stop_repeat.png);
+}
+#icon_stop_repeat:hover {
+  background:url(./icon/stop_repeat_h.png);
+}
+
+#icon_dec_period {
+  background:url(./icon/dec_period.png);
+}
+#icon_dec_period:hover {
+  background:url(./icon/dec_period_h.png);
+}
+
+#icon_inc_period {
+  background:url(./icon/inc_period.png);
+}
+#icon_inc_period:hover {
+  background:url(./icon/inc_period_h.png);
+}
+
+/* popuphelp.tpl */
+/* search_rules.tpl */
+#icon_exit {
+  background:url(./icon/exit.png);
+}
+#icon_exit:hover {
+  background:url(./icon/exit_h.png);
+}
+
+/* search.tpl */
+#icon_help {
+  background:url(./icon/help.png);
+}
+#icon_help:hover {
+  background:url(./icon/help_h.png);
+}
+
+
+

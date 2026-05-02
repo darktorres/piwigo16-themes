@@ -1,0 +1,34 @@
+Thème  hk-3 pour le template yoga de PhpWebGallery
+
+Auteur : chrisaga
+
+Version : 1.1
+
+Couleurs : sombres, principalement gris, noir, bleu-nuit et bleu-gris.
+	La page d'accueil et celle des miniatures est sobre.
+	Les miniatures sont présentées sous forme de planche de diapo.
+	La page des images est en gris et noir pour ne pas perturber la vision
+	Les formulaires et la section admin sont plus colorées
+
+Menu : menu déroulant horizontal
+
+Icones : utilisation des icones standard
+
+A noter : thème prévu pour PWG 1.6, fonctionne avec PWG 1.6RC2 moyennant 
+	l'intégration de csshover.htc pour faire fonctionner les menus avec
+	IE6.
+	Pour PWG 1.6RC2 uniquement :
+	récupérer http://www.xs4all.nl/~peterned/htc/csshover.htc
+	et le placer dans template-common
+
+	ajouter le code suivant dans template/yoga/fix-ie5-ie6.css :
+	BODY {
+  	  behavior:url("template-common/csshover.htc");
+	}
+
+	ajouter le code suivant dans template/yoga/header.tpl :
+        {themeconf:local_head}
+
+        par exemple avant la ligne : <!-- BEGIN next -->
+
+	Pour PWG 1.6 : rien à faire car tout sera intégré.

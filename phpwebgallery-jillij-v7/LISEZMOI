@@ -1,0 +1,75 @@
+Template jillij
+=============
+
+Description
+-----------
+
+C'est un thème tout simple avec des menus déroulants, type javascript.
+Quelques images de fond ont été prises de wordpress. Le code Javascript est celui du theme "Aplus" de wordpress.
+Essayez-le!
+
+Auteur
+------
+
+Jérôme LECOQ 
+
+J'ai crée ce thème pour mon site perso <http://jillij.free.fr>. 
+
+Installation
+------------
+
+- Téléchargez la version compatible avec votre installation de PhpWebGallery
+- Décompressez
+- Lisez le fichier INSTALL de l'archive
+
+Changement
+----------
+
+
+2006-04-25  Version 7
+~~~~~~~~~~~~~~~~~~~~~
+
+ * Version for IE7
+ * Smaller menus
+
+2005-12-28  Version 5
+~~~~~~~~~~~~~~~~~~~~~
+
+ * Version PhpWebGallery 1.5.2
+
+2005-12-20  Version 4
+~~~~~~~~~~~~~~~~~~~~~
+
+ * Version PhpWebGallery 1.5.1
+ * Menus transparents
+
+2005-11-13  Version 3
+~~~~~~~~~~~~~~~~~~~~~
+
+ * Version PhpWebGallery 1.5
+ 
+2005-10-16  Version 2
+~~~~~~~~~~~~~~~~~~~~~
+
+ * Correction de multiples bug dont un crash général d'Internet Explorer
+ * Réorganisation et optimisation du CSS pour faciliter les changements
+ * Compatibilité avec Opera
+
+2005-09-28  Version 1
+~~~~~~~~~~~~~~~~~~~~~
+
+ * première version
+ * compatible avec PhpWebGallery 1.4.1
+
+Compatibilité
+-------------
+
+           jillij
+          ------------------
+          | 1 2 3 4 5 7
+          +-----------------
+PWG 1.4.0 | x x 
+PWG 1.4.1 | x x
+PWG 1.5.0 |     x
+PWG 1.5.1 |       x
+PWG 1.5.2 |         x x

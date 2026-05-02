@@ -1,0 +1,179 @@
+BODY {
+	color:BLACK;
+    /*color:#111111;*/
+    background: #0000FF;
+}
+
+H1 {
+    color: #0000FF;
+    background: transparent;
+}
+
+H2 {
+    color: #0000FF;
+    background: #88DEFF;
+    BORDER-BOTTOM: #0000FF 2px outset;
+}
+H2 A{
+    color: WHITE;
+}
+H2 A:hover {
+    color: #0000FF;
+}
+
+H3 {color: #3300CC;
+    background: #00CCFF; }
+
+A {
+    color: #945442;
+}
+
+A:hover {color: #C67259;
+    font-weight: bold;}
+
+
+.pleaseNote {
+  text-align: center;
+  background-color: palegreen;
+  color: darkgreen;
+  font-weight: bold;
+  margin: 5px;
+  border:1px solid gray;
+  padding: 10px 10px 10px 10px;
+}
+
+#imageHeaderBar {
+    color:WHITE;
+    background: #88DEFF;
+  /*  border-bottom: 1px solid #FAD079;  */
+}
+#imageHeaderBar A {
+    color: WHITE;
+    font-weight:bold;
+}
+#imageHeaderBar A:hover {
+    color: #0000FF;
+}
+#imageToolBar {
+}
+#imageToolBar * {
+    background: inherit;
+}
+
+#imageToolBar A, #imageToolBar A:hover {
+    border-bottom: none;
+}
+#imageToolBar A:hover {right: -2px; bottom: -2px; position: relative}
+
+#theImage IMG {
+    border: 1px solid #0000FF;
+}
+A.navThumb, A.navThumb:hover {
+    border-bottom: none;
+}
+
+
+#content {
+    BORDER-RIGHT: #0000FF 2px outset; BORDER-TOP: #0000FF 2px outset; BORDER-LEFT: #0000FF 2px outset; BORDER-BOTTOM: #0000FF 2px outset;
+    background:#D2F5FC;
+}
+
+#content H3 {
+    text-align: center;
+}
+
+#content UL.thumbnail IMG {
+    border: 1px solid #a0a0a0;
+}
+
+/* So that non-links are slightly greyed out */
+#content .navigationBar {
+    color: #aaaaaa;
+}
+#content .pageNumberSelected {
+    color: #000000;
+}
+
+
+#menubar DL {
+   /* border: 1px solid #0000FF; */
+    background: #D2F5FC;
+    BORDER-RIGHT: #0000FF 2px outset; BORDER-TOP: #0000FF 2px outset; BORDER-LEFT: #0000FF 2px outset;
+}
+
+#menubar DT {
+    color: #0000FF;
+    background: #88DEFF;
+    BORDER-BOTTOM: #0000FF 2px outset;    
+}
+#menubar DT A{
+    color: WHITE;
+}
+#menubar DT A:hover {
+    color: #0000FF;
+}
+#menubar DD {
+    background: #D2F5FC;
+    BORDER-BOTTOM: #0000FF 2px outset;
+}
+
+#comments BLOCKQUOTE {
+    background: #FFE3AA;
+    border-left: 2px solid #0000FF;    
+}
+
+/* Tables & forms */
+.throw {
+        color: #0000FF;
+        background: #88DEFF;
+}
+select, textarea {
+	color:black;
+    border: 1px solid #0000FF;
+}
+input.bouton {color: #0000FF; font-weight: bold;
+    BORDER-RIGHT: #0000FF 2px outset; BORDER-TOP: #0000FF 2px outset; BORDER-LEFT: #0000FF 2px outset; BORDER-BOTTOM: #0000FF 2px outset;
+    background: #88DEFF;
+}
+
+#errors { /* Errors display */
+  color: red;
+  background-color: #ffe1e1;
+  font-weight: bold;
+  text-align: left;
+  margin: 5px;
+  border: 1px solid red;
+  background-image: url(admin/images/errors.png);
+  background-repeat: no-repeat;
+  background-position: top right;
+  padding: 10px 50px 10px 10px;
+}
+
+#errors ul li
+{
+  font-weight: normal;
+}
+
+/**
+ * Informations box in administration
+ */
+#infos {
+  text-align: left;
+  background-color: palegreen;
+  background-image: url(admin/images/infos.png);
+  background-repeat: no-repeat;
+  background-position: top right;
+  color: darkgreen;
+  font-weight: bold;
+  margin: 5px;
+  border:1px solid gray;
+  padding: 10px 50px 10px 10px;
+}
+
+LEGEND {
+  font-style: italic;
+}
+
+FIELDSET {
+  border: 1px solid #0000FF;
+}

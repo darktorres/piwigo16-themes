@@ -1,0 +1,278 @@
+
+/* ---- Themes colors ---- */
+.gcText { color: #666666; }                 /* used for text */
+.gcText2 { color: #c0c0c0; }                /* used for table header */
+.gcText3 { color: #c0c0c0; }                /* used for tabs text */
+.gcTextInput { color:#202020; font-family:monospace; }             /* used for inputs */
+.gcLink { color: #c0c0c0; }                 /* used for link */
+.gcLinkHover { color: #f0f0f0; }            /* used for link */
+.gcBgPage { background-color: #202020; }               /* used for page background */
+.gcBgTabSheet { background-color: #404040; }           /* used inside tabsheet & menu */
+.gcBgTableRow1 { background-color: #292929; }            /* used in for tables rows background */
+.gcBgTableRow2 { background-color: #202020; }            /* used in tables rows & some widgets background */
+.gcBgInput { background-color:#F0F0F0; }                      /* used for inputs */
+.gcBorder    { border: none; }            /* used for borders */
+.gcBorder2   { border: none; }            /* used for widgets borders */
+.gcBorderInput { border: none; }           /* used for inputs */
+.cPnDisabled { cursor:default; color:#666666; }
+.pnInactive:hover { background:#666666; color:#F0F0F0; }
+.pnActive { background:#404040; color:#F0F0F0; font-weight:bold; }
+
+.ui-datepicker, .ui-category-selector, .ui-category-selector-list,
+.ui-tag-selector-list, .ui-tag-selector-input {
+  background-color:#F0F0F0;
+  color:#202020;
+  border:none;
+}
+div.ui-datepicker { border:none; }
+.ui-datepicker-title { color:#f0f0f0; font-weight:bold; }
+.ui-datepicker td { background-color:#f0f0f0; color:#202020; }
+.ui-datepicker td a { color:#666666; }
+.ui-datepicker td:hover { background-color:#666666; color:#f0f0f0; }
+.ui-datepicker td:hover a { color:#f0f0f0; }
+.ui-datepicker td.ui-datepicker-current-day { background-color:#404040; color:#f0f0f0; }
+.ui-datepicker td.ui-datepicker-current-day a { color:#f0f0f0; }
+.ui-category-selector-arrow {
+  background-image: url("./../icon/buttons_gpc.png");
+  background-position: -30px -30px;
+  background-repeat: no-repeat;
+  border: 0 none;
+  border-radius: 2px 2px 2px 2px;
+}
+.ui-category-selector-arrow:hover {
+  background-position: -30px -15px;
+}
+.ui-category-selector, .ui-category-selector-list { font-family:monospace; font-size:12px; }
+li.ui-category-selector-item:hover, li.ui-tag-selector-list-item:hover { background-color:#666666; color:#f0f0f0; }
+.ui-category-selector-selected-item { background-color:#202020; color:#f0f0f0; }
+
+.ui-category-selector-expandable-item { background-image:url(./../icon/asearchengine/expand_b.png); }
+.ui-category-selector-collapsable-item { background-image:url(./../icon/asearchengine/collapse_b.png); }
+.ui-category-selector-expandable-item:hover, .ui-category-selector-selected-item.ui-category-selector-expandable-item { background-image:url(./../icon/asearchengine/expand.png); }
+.ui-category-selector-collapsable-item:hover, .ui-category-selector-selected-item.ui-category-selector-collapsable-item { background-image:url(./../icon/asearchengine/collapse.png); }
+li.ui-category-selector-item div.ui-category-selector-check { background-image:url(./../icon/asearchengine/check_notchecked.png); }
+li.ui-category-selector-selected-item div.ui-category-selector-check { background-image:url(./../icon/asearchengine/check_checked.png); }
+
+
+.ui-tag-selector-list, .ui-tag-selector-input { font-family:monospace; }
+.ui-tag-selector-text {
+  font-style:italic;
+  font-size:80%;
+  border-top:1px dotted #101010;
+  background:#F0F0F0;
+  color:#404040;
+}
+.ui-tag-selector-selected-tag-list li.ui-tag-selector-selected-tag {
+  background:#202020;
+  color:#F0F0F0;
+  margin-top:0px;
+  padding-bottom:1px;
+  padding-top:1px;
+  font-size: 12px;
+}
+.ui-tag-selector-highlight {
+  color:#666666;
+  font-weight:bold;
+  background:#DEDEDE;
+}
+
+.ui-dialog {
+  -moz-border-radius:8px 8px 4px 4px;
+  -webkit-border-radius:8px 8px 4px 4px;
+  -khtml-border-radius:8px 8px 4px 4px;
+  border-radius:8px 8px 4px 4px;
+}
+.ui-dialog-titlebar {
+  display:block;
+  -moz-border-radius:8px 8px 0 0;
+  -webkit-border-radius:8px 8px 0 0;
+  -khtml-border-radius:8px 8px 0 0;
+  border-radius:8px 8px 0 0;
+  padding-left:6px;
+  border-bottom:4px solid #292929;
+}
+
+
+.iconSwitchCondition,
+.iconMove,
+.iconEdit,
+.iconDelete {
+  background:url(./../icon/buttons_gpc.png) no-repeat 0 0 transparent;
+  -moz-border-radius:2px;
+  -webkit-border-radius:2px;
+  -khtml-border-radius:2px;
+  border-radius:2px;
+}
+.iconSwitchCondition:hover,
+.iconMove:hover,
+.iconEdit:hover,
+.iconDelete:hover {
+  background-color:#666666;
+}
+
+
+.iconEdit {
+  background-position:-240px -30px;
+}
+.iconDelete {
+  background-position:-255px -30px;
+}
+.iconMove {
+  background-position:-285px -30px;
+}
+.iconSwitchCondition {
+  background-position:-300px -30px;
+}
+.iconEdit:hover {
+  background-position:-240px -15px;
+}
+.iconDelete:hover {
+  background-position:-255px -15px;
+}
+.iconMove:hover {
+  background-position:-285px -15px;
+}
+.iconSwitchCondition:hover {
+  background-position:-300px -15px;
+}
+
+
+.cbItemMultiple { border:1px solid #666666; }
+.cbItemOverGroup { border:1px dotted #666666; }
+.itemContent { border-left:22px solid #666666; min-height:34px; padding:3px; }
+.cbItem { padding:0px; }
+
+
+#iRBCriteriaForm {
+  margin-top: 20px;
+}
+
+fieldset { margin:3px 18px; }
+#iResultQuery { margin-bottom:15px; }
+div.cbOperatorBg, .cbButtons, .ui-dialog-titlebar,
+.ui-datepicker .ui-datepicker-header { background:#666666; }
+
+.cbItem, .pnInactive, .pnActive {
+  -moz-border-radius:4px;
+  -webkit-border-radius:4px;
+  -khtml-border-radius:4px;
+  border-radius:4px;
+}
+.cbButtons {
+  -moz-border-radius: 4px;
+  -webkit-border-radius:4px;
+  -khtml-border-radius:4px;
+  border-radius:4px;
+  background:#202020;
+  border:none;
+  color: #C0C0C0;
+  font-family: monospace;
+  font-weight: bold;
+  padding: 4px;
+  cursor:pointer;
+}
+.cbButtons:hover {
+  color: #c0c0c0;
+  background:#666666;
+}
+
+input.cRequestCriterions {
+  margin-left:30px;
+  margin-top:10px;
+}
+
+#iMenuCItems ul {
+  background:#202020;
+  -moz-border-radius:0px 4px 4px 4px;
+  -webkit-border-radius:0px 4px 4px 4px;
+  -khtml-border-radius:0px 4px 4px 4px;
+  border-radius:0px 4px 4px 4px;
+}
+#iMenuCItems ul li, .cbButtons:hover #iMenuCText { background:#202020; }
+#iMenuCItems ul li:hover { background:#404040; }
+#iMenuCTitle:hover {
+  -moz-border-radius:4px 4px 0px 0px;
+  -webkit-border-radius:4px 4px 0px 0px;
+  -khtml-border-radius:4px 4px 0px 0px;
+  border-radius:4px 4px 0px 0px;
+}
+
+div#iMenuCaddieBar div#iMenuCaddieItems { z-index:1000; }
+div#iMenuCriterions div#iMenuCItems { margin-top: 0px; }
+
+ul.rbResultList td.rbResultItemDetail {
+  width:99%;
+}
+.rbResultItemDetail hr {
+  border-color: #292929;
+  border-right: medium none #292929;
+  border-style: solid none none;
+  border-width: 4px medium medium;
+}
+ul.rbResultList li {
+  width: 48%;
+}
+#iResultQueryContent a {
+  border-bottom:1px dotted #666666;
+}
+
+
+#iResultQuery .gcBgInput {
+  background-color: #202020;
+  color: #666666;
+}
+
+#iDialogASECategoryChoose #iASECategoryCategory {
+  width:495px;
+}
+
+
+.ui-datepicker-next,
+.ui-datepicker-prev {
+  cursor:pointer;
+}
+#ui-datepicker-div div.ui-datepicker-header a.ui-datepicker-next span {
+  left:auto;
+  right:0;
+}
+
+#iASECategoryCategory .ui-category-selector-name li.ui-category-selector-selected-cat {
+  background: none repeat scroll 0 0 #202020;
+  border-radius: 8px 8px 8px 8px;
+  font-size: 12px;
+  margin-top: 0;
+  padding-bottom: 1px;
+  padding-top: 1px;
+  color:#f0f0f0;
+}
+#iASECategoryCategory div.ui-category-selector-check {
+  position:relative;
+}
+div.ui-dialog-buttonset {
+  padding-left:2px;
+  padding-bottom:2px;
+}
+
+/* AMD specific CSS */
+span.tagName { border-right:1px dotted #666666; }
+#iTagList { border-top:1px solid #101010; font-size:12px; }
+#iTagList li:hover { cursor:pointer; background:#606060; color:#f0f0f0; }
+#iTagList.selected, #iTagList li.gcText3 { background:#303030; color:#f0f0f0; }
+div.ruleTypeM, div.ruleTypeM2 { border:0px solid #666666; }
+.error, input.error { background:#FFAAAA; border:1px solid #800000; color:#800000; }
+#iDMCSelectMeta { font-size:12px; }
+#iDMCListValues li.valueItems {
+  border: 0 none;
+  border-radius: 4px 4px 4px 4px;
+  margin-bottom: 5px;
+  padding: 4px;
+}
+
+
+/* LMT */
+#iBDLMTLicenceList li.valueItems {
+  border: 0 none;
+  border-radius: 4px 4px 4px 4px;
+  margin-bottom: 5px;
+  padding: 4px;
+}

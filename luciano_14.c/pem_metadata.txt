@@ -1,0 +1,4 @@
+File automatically created from SVN or Git repository.
+
+URL: https://github.com/plegall/Piwigo-luciano 
+Revision: 776dfae7805aa6cb58642eeb5a60a55740ca0b6e (Wed Jun 5 14:33:10 2024 +0200)

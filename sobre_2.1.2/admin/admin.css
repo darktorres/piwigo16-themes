@@ -1,0 +1,8 @@
+#configContent FIELDSET {border:2px solid #777;}
+#configContent FIELDSET SELECT{margin-left:2.6%;}
+table#tips {border:1px solid;}
+table#tips .tn_dimensions {padding-right: 5px; text-align: right; font-weight:bold;}
+table#tips td.tn_width, table#tips td.tn_height {text-align:center;}
+table#tips tr#l1 {font-style:italic;}
+table#troncate {border:1px solid;}
+table#troncate {font-weight:bold;}

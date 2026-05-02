@@ -1,0 +1,69 @@
+BODY {margin:0px}
+BODY,H1,H3,INPUT.rateButtonSelected, H2, #menubar DT{color:#C2C2C2}
+FIELDSET,INPUT,SELECT,TEXTAREA,.content .thumbnailCategory,.thumbnails .wrap2{background:none}
+FIELDSET{margin:0 60px;padding:0 60px}
+A,INPUT.rateButton{color:#C2C2C2}
+A:hover{color:#808060}
+FORM,.filter{border-radius:0;border:none;margin-top:0;background:#4f4f4f}
+#search form{background:transparent}
+FORM P{padding-bottom:10px}
+INPUT[type="submit"],INPUT[type="reset"]{background:-moz-linear-gradient(center top , #2f2f2f, #2f2c2c);border:none;border-radius:4px;text-shadow:none;color:#666}
+#theHeader{margin-bottom:80px}
+#theHeader H1{font-family:none}
+#theHeader p{margin:20px 0;font-family:none}
+#content{margin:0;width:100%}
+#infoBlock,#imageHeaderBar{border-radius:0;padding:0 60px;height:30px;line-height:30px;margin:30px 0;border-bottom:1px solid}
+#fullTagCloud,#piwigoAbout,.content .notification{width:80%;background:#4f4f4f;min-height:400px;margin:0;padding:20px 10%}
+#comments{background:#4f4f4f;width:95%}
+.commentElement{border-radius:0;border:none;color:#c2c2c2}
+.switchBox{z-index:1001}
+/*=========================================icon======================================================*/
+.pwg-icon{background-image:url("../default/s26/outline_ffffff.png")}
+.pwg-icon-filter{background-image:url("../default/s26/outline_ffffff.png")}
+
+/*=========================================categorie page======================================================*/
+.illustration{border-radius:0;margin-right:0;padding:0;margin-top:0px}
+.illustration img{border-radius:0;border:1px solid #C2C2C2}
+.CatMPdescription{text-align:left;position:absolute;top:0;left:0;opacity:0;-moz-transition:bottom 1s ease 0s, width 1s ease 0s, opacity 1s ease 0s;height:100%;width:100%;background:#000}
+.CatMPdescription img{border:none;float:right}
+.CatMPdescription:hover{text-align:left;position:absolute;top:0;left:0;opacity:0.65;-moz-transition:bottom 1s ease 0s, width 1s ease 0s, opacity 1s ease 0s;height:100%;width:100%;background:#000;z-index:100}
+.CatMPdescription .Nb_images{position:relative;bottom:auto;left:auto;background:none;overflow:auto;color:#c2c2c2;opacity:1;-moz-transition:bottom 1s ease 0s, width 1s ease 0s, opacity 1s ease 0s;border-radius:0px;border:0;padding:0;margin:0}
+.CatMPdescription h3,.CatMPdescription p,{margin-left:10px}
+
+
+/*=========================================footer======================================================*/
+#copyright a{color:rgba(250, 250, 250, 0.7)}
+#copyright{color: rgba(250, 250, 250, 0.7)}
+
+/*=========================================menu======================================================*/
+#menubar{background:#000;height:35px}
+.dd_wrapper,.cl_wrapper,.cc_wrapper,#menubar dt,#menubar dt a{line-height:35px;height:29px;padding:0 16px 6px;color:#c2c2c2}
+.dd_wrapper:hover,.cl_wrapper:hover,.cc_wrapper:hover,.activate,#menubar dt a:hover,#menubar dt:hover{z-index:100;background:#4f4f4f;color:#ff8a00;padding:0 16px 4px;text-shadow:none}
+#menubar dt a,#menubar dt a:hover{padding:0 0}
+span#menu_start{background:none}
+ul#topnav #loger ul li a:hover,ul#topnav .sub ul li a:hover,ul#topnav .sub #menuTagCloud div a:hover,ul#topnav .liSub dt a:hover{color:#ff8a00}
+#topnav .liSub{background:none}
+#topnav .sub, #topnav #loger{top:35px;border-radius:0;box-shadow:5px 5px 20px #000;background:rgba(0, 0, 0, 0.8)}
+ul#topnav .sub ul li,ul#topnav #loger ul li,ul#topnav .sub #menuTagCloud div{2px;border:1px solid #CBCBCB;border-radius:10px}
+ul#topnav .sub ul li a,ul#topnav #loger ul li a{background:none}
+ul#topnav .sub ul li.selected a{background:url(images/menu/navlist_arrow_select.png) no-repeat 0 5px}
+ul#topnav .sub ul li a:hover,ul#topnav .sub #menuTagCloud div a:hover{color:#ff8a00;background:url(images/menu/navlist_arrow_hover.png) no-repeat 0 5px}
+.sub p{color:#ff8a00}
+#quicksearch input[type=text]{background:#3F3F3F;border:none;margin-top:2px}
+#quicksearch input[type=submit]{background:url(images/menu/search.png) no-repeat}
+#quickconnect{background:none}
+#log{color:#ff8a00}
+#log INPUT[type=password],#log INPUT[type="text"]{background:#fff}
+#log INPUT[type=text]:hover{background-position:left bottom}
+#go INPUT[type=submit]{color:transparent;border:none;height:32px;width:64px;min-width:inherit;background:url(images/menu/go.png) no-repeat left top;margin-left:65px;margin-top:20px;text-shadow:none}
+#go INPUT[type="submit"]{background:-moz-linear-gradient(center top , #555555, #2C2C2C);color:#ff8a00;width:auto}
+#go INPUT[type="submit"]:hover{color:#ff8a00;background:-moz-linear-gradient(center top , #5f5f5f, #2C2C2C)}
+#go INPUT[type=submit]:active{color:#ff8a00;background:-moz-linear-gradient(center top , #555555, #2C2C2C);box-shadow:1px 1px 1px #000 inset,0px 1px 0px rgba(255,255,255,0.4)}
+
+
+/*=========================================carousel======================================================*/
+div.carousel {background: none repeat scroll 0 0 rgba(0, 0, 0, 0.25);border:1px solid rgba(0, 0, 0, 0.5);border-radius:0px;box-shadow:none;height:330px}
+
+/*=========================================picture page====================================================*/
+a.trigger {left:0}
+.panel{left:0}

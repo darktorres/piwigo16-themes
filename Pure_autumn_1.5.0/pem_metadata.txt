@@ -1,0 +1,4 @@
+File automatically created from SVN or Git repository.
+
+URL: https://github.com/flop25/Pure_autumn/ 
+Revision: 37283c1eafe14a22e20c5bcca77cbb8d6e7c75ab (Mon Dec 27 22:11:21 2021 +0100)

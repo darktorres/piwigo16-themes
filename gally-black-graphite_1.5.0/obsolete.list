@@ -1,0 +1,15 @@
+template/comment_list.tpl
+template/thumbnails.tpl
+template/picture_nav_buttons.tpl
+template/menubar_categories.tpl
+template/picture_content.tpl
+template/month_calendar.tpl
+icon/xcf/buttons_high.xcf
+icon/arrow_left.png
+icon/rating-stars.png
+icon/add_tag.png
+icon/arrow_up.png
+icon/arrow_down.png
+language/no_NO/
+language/no_NO/index.php
+language/no_NO/theme.lang.php

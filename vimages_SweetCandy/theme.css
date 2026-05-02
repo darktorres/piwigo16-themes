@@ -1,0 +1,190 @@
+	/* $Id: theme.css Vimages SweetCandy G0225 from yoga dark changed by vimages*/
+
+.Edito {
+	text-align: left;
+	padding: 5px;
+	background-color: #ee5fC7;
+	: ;
+}
+
+/* text color */
+BODY, H1, H3, DT,
+INPUT.rateButtonSelected /* <= why IE doesn't inherit this ? */ {
+	color: #C579D9;
+}
+
+H2, #menubar DT, .throw {
+	color: #FFBFDF;
+}
+
+#content .navigationBar {
+	color: #FFBFDF;
+}
+#content .pageNumberSelected {
+	color: #FFBFDF;
+}
+/* backgrounds */
+BODY {
+	background-color: #ffffff;
+	background-image: url(images/fond_roses.png);
+	background-repeat: repeat-x;
+}
+
+H3, #the_page, #imageToolBar A:hover, .row1  {
+	background-color: #ffffff;
+}
+
+#the_page{
+	background-image: url(images/fond_roses.png);
+	background-repeat: repeat-x;
+	background-color: #ffffff;
+}
+
+#imageHeaderBar{
+	background-color: #ee5fC7;
+}
+
+#menubar DL, #content, #imageToolBar, .header_notes, .content {
+	background-color: transparent;
+}
+
+#menubar DL{
+	background-color: transparent;
+	background-image: url(images/trans2.png);
+}
+
+
+#content{
+	background-image: url(images/fond_roses.png);
+	background-repeat: repeat-x;
+}
+
+#imageToolBar{
+	background-color: #ee5fC7;
+	background-image: url(images/trans2.png);
+}
+
+H2, #menubar DT, .throw  {
+	background-color: #ee5fC7;
+	background-image: url(images/damier_carre_trans.png);
+	background-repeat: repeat-x;
+	background-position: center;
+}
+
+#imageHeaderBar H2 {
+	background-image: none;
+	background-color: #ee5fC7;
+	border: none;
+}
+
+#imageHeaderBar {
+	background-color: #ee5fC7;
+	background-image: url(images/damier_carre_trans_fin.png);
+	background-repeat: repeat-x;
+	background-position: center;
+}
+
+/* borders */
+#menubar DL, #content, .content,
+#comments DIV.comment BLOCKQUOTE {
+	border: 1px solid #ffffff;
+}
+
+#imageHeaderBar {
+	border-top: 0px solid #f41025;
+}
+
+H2, #menubar DT, #imageToolBar {
+	border-bottom: 0px solid #f41025;
+}
+
+#theImage IMG {
+	border: 5px solid #FFFFFF;
+}
+
+#content UL.thumbnail IMG {
+	border: 1px solid #ffffff;
+}
+
+FIELDSET, INPUT, SELECT, TEXTAREA,
+#content DIV.comment  A.illustration IMG, #infos,{
+	border: 1px solid black;
+}
+
+#comments DIV.comment BLOCKQUOTE {
+	border: 1px solid #ffffff;
+}
+
+#content UL.thumbnails SPAN.wrap2 {
+	background-color: #F18BE0;
+	border: 1px solid #ffffff;
+	-moz-border-radius: 4px;	/* round corners with Geko */
+	border-radius: 4px 4px;	/* round corners with CSS3 compliant browsers */
+}
+
+#content UL.thumbnails SPAN.wrap2:hover {
+	background-color: #ee5fC7; /* thumbnails border color when mouse cursor is over it */
+	border: 1px solid red;
+}
+
+#content DIV.thumbnailCategory  {
+	background-color: #F18BE0;
+	border: 1x solid #ffffff;
+}
+
+#content UL.thumbnailCategories DIV.thumbnailCategory {
+	background-color: #F18BE0; /* thumbnails border color when mouse cursor is NOT over it */
+	border: 1px solid #ffffff;
+}
+
+#content UL.thumbnailCategories DIV.thumbnailCategory:hover {
+	background-color: #ee5fC7;
+	border: 1px solid red;
+
+}
+
+#content UL.thumbnailCategories DIV.thumbnailCategory:hover A {
+	background-color: #ee5fC7;
+	border: 0px solid red;
+}
+
+/* links */
+A, .rateButton {
+	color: #D7006C;
+}
+
+A:hover {
+	color: red;
+}
+
+/* others */
+.pleaseNote {
+	background: #9c9c9c;
+	color: #ffff99;
+	padding: 1ex;
+	font-weight: bold;
+}
+#the_page {
+	border: 1px solid #e0e0e0;
+	padding-top: 5px;
+	padding-bottom:30px;
+	text-align:center;
+	display:block;
+}
+
+/*calendar elements*/
+SPAN.calItemEmpty { color: silver; }
+
+SPAN.calItem, SPAN.calItemEmpty
+{
+	border: 1px solid gray;
+}
+
+/* nice looking month calendar*/
+TD.calDayCellEmpty, TD.calDayCellFull { border: 1px solid gray;}
+
+TD.calDayCellEmpty { color: silver; }
+
+.calBackDate { color: #000; }
+.calForeDate { color: #fff; }
+.virtual_cat { background: #3f3f3f !important; }

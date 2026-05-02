@@ -1,0 +1,20 @@
+td.imag{text-align:right;width:100px;height:25px;vertical-align:bottom;line-height:1px}
+td.imag img{margin:0 40px 40px 0}
+th{padding-left:10px;padding-right:10px}
+TABLE{margin-right:0px}
+#style{float:left;padding-left:20px}
+
+#content .ui-button {
+	margin-top: 10px;
+	opacity:0.5;
+}
+
+#content .ui-state-hover,
+#content .ui-state-active{opacity:1!important}
+
+.ui-tabs-vertical { width: 100%; }
+.ui-tabs-vertical .ui-tabs-nav { padding: .2em .1em .2em .2em; float: left; width: 10%; }
+.ui-tabs-vertical .ui-tabs-nav li { clear: left; width: 100%; border-bottom-width: 1px !important; border-right-width: 0 !important; margin: 0 -1px .2em 0; }
+.ui-tabs-vertical .ui-tabs-nav li a { display:block; }
+.ui-tabs-vertical .ui-tabs-nav li.ui-tabs-active { padding-bottom: 0; padding-right: .1em; border-right-width: 1px; border-right-width: 1px; }
+.ui-tabs-vertical .ui-tabs-panel { padding: 1em; float: right; width: 85%;}

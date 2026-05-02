@@ -1,0 +1,3 @@
+#the_page , input, select, textarea, file {
+	text-transform:lowercase;
+}

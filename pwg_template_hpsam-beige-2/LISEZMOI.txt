@@ -1,0 +1,52 @@
+Template hpsam-beige
+=============
+
+Description
+-----------
+
+C'est un thème à dominante beige et vert, et globalement la même présentation que celui 
+par "default".
+
+La description de la catégorie est déplacée au dessus des miniatures et 
+les liens de navigations de page en page sont au dessus et en dessous 
+des miniatures.
+
+Auteur
+------
+
+Sylvain LECONTE 
+
+J'ai crée ce thème pour mon site perso <http://1900anojours.free.fr/album/>
+
+Installation
+------------
+
+- Téléchargez la version compatible avec votre installation de PhpWebGallery
+- Décompressez (en utilisant 7-zip (gratuit) ou un autre utilitaire)
+- Lisez le fichier INSTALL de l'archive
+
+Compatibilité
+-------------
+
+           pwg_template_hpsam-beige
+          ------------------
+          | 1|2
+          +-----------------
+PWG 1.4.0 | x|
+PWG 1.4.1 | x|
+PWG 1.5.0 |  |x
+PWG 1.5.1 |  |x
+
+Changement
+----------
+
+2005-11-20  Version 2
+~~~~~~~~~~~~~~~~~~~~~
+
+ * Adaptation à PhpWebGallery 1.5
+
+2005-05-29  Version 1
+~~~~~~~~~~~~~~~~~~~~~
+
+ * première version
+ * compatible avec PhpWebGallery 1.4.1

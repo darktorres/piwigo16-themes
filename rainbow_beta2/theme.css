@@ -1,0 +1,781 @@
+/*----- VTHB_1, thème blanc/gris, thème à menus horizontaux, de base pour tout modif de couleur -----*/
+/*----- réalisé par Vimages pour PWG 1.7.0. public, libre, pour les utilisateurs de PWG -----*/
+/*----- Inspiré des thèmes … menus horizontaux, hk, gbo, hr... -----*/
+/*----- Merci beaucoup à leurs auteurs. -----*/
+
+
+/*--- Insertion du code rainbow, detail ci-dessous, ---*/
+/*--- ne pas modifier ces codes sous peine de les rendre incompatibles ---*/
+
+/*--- 1)Changements de couleur ---*/
+	 /*--- pour la couleur principale "A", dominante, le code est le suivant : ---*/
+      /*---rainbow-A---*//*---end-rainbow-A---*/
+
+	 /*--- pour la couleur secondaire "B", certains titres et liens, le code est le suivant : ---*/
+      /*---rainbow-B---*//*---end-rainbow-B---*/
+
+   /*--- pour la couleur complémentaire "C", pour les fonds (de menu) et texte en blanc d'origine, le code est le suivant : ---*/
+      /*---rainbow-C---*//*---end-rainbow-C---*/
+
+ 	 /*--- pour les fonds des catégories, les cadres des vignettes, sans focus, le code est le suivant : ---*/
+      /*---rainbow-BackA---*//*---end-rainbow-BackA---*/
+	 /*--- pour les fonds des catégories, les cadres des vignettes, avec focus, le code est le suivant : ---*/
+      /*---rainbow-BackAHover---*//*---end-rainbow-BackAHover---*/
+
+	 /*--- pour les bordures fines des vignettes, de catégories et de thumbnails, ---*/
+	 /*--- vous pouvez garder les tons gris ou choisir la couleur "A" en plus foncé pour BorTopLeft et en plus clair pour BorRightBot, le code est le suivant : ---*/
+      /*---rainbow-BorTopLeft---*//*---end-rainbow-BorTopLeft---*/
+      /*---rainbow-BorRightBot---*//*---end-rainbow-BorRightBot---*/
+
+ 	/*--- pour le texte de base, le code est le suivant : ---*/
+      /*---rainbow-txt---*//*---end-rainbow-txt---*/
+
+	 /*--- pour les autres liens a: et a:hover  le code est le suivant : ---*/
+      /*---rainbow-Link---*//*---end-rainbow-Link---*/
+      /*---rainbow-LinkHover---*//*---end-rainbow-LinkHover---*/
+     
+/*--- 2)Changements de tailles ---*/
+	 /*--- pour changer la hauteur de l'espace reservé à la banière, en haut du site, le code est le suivant : ---*/
+      /*---rainbow-BanHeight---*//*---end-rainbow-BanHeight---*/
+     
+   /*--- pour changer la nombre de colonnes de catégories, "33%" pour 3 colonnesou "48%"" pour 2 colonnes, le code est le suivant : ---*/
+      /*---rainbow-NbreColCat---*//*---end-rainbow-NbreColCat---*/
+      
+   /*--- pour changer la taille des cadres de diapositives (thumbnails), ---*/
+	 /*--- à calculer en fonction de la taille de base de vos vignettes. ---*/
+   /*--- le code est le suivant : ---*/
+      /*--- Diapo1 Entrer max thumbnail height + 4px, ---*/
+         /*---rainbow-Diapo1---*//*---end-rainbow-Diapo1---*/
+      /*--- Diapo2 Entrer max thumbnail height + 2px, ---*/
+	       /*---rainbow-Diapo2---*//*---end-rainbow-Diapo2---*/
+      /*--- Diapo3 Entrer max thumbnail height + 6px, ---*/
+				 /*---rainbow-Diapo3---*//*---end-rainbow-Diapo3---*/
+      /*--- Diapo4 Entrer max thumbnail height + 17px, ---*/
+		     /*---rainbow-Diapo4---*//*---end-rainbow-Diapo4---*/
+      
+/*--- Fin du code rainbow--------------------------------------------*/
+
+/*----- 1) base -----*/
+	@import url(menu.css);
+* {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+* {
+	outline: none;
+}
+body {
+	background-color:/*---rainbow-A---*/#4a4a4a;/*---end-rainbow-A---*/
+	font-size: 0.79em;
+	font-family: Arial, Helvetica, Verdana, sans-serif;
+}
+/*----- 2) common styles -----*/
+BODY {
+	color:/*---rainbow-txt---*/#696969;/*---end_rainbow-txt---*/
+}
+h2 {
+	color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+	background-color:/*---rainbow-A---*/#4a4a4a;/*---end-rainbow-A---*/
+}
+ul {
+	list-style: none;
+}
+ul li {
+	list-style: none;
+}
+#content H2 {
+  border-top: 1px solid silver;
+  border-right: 1px solid silver;
+  border-bottom: 1px solid silver;
+  border-left: 1px solid silver;
+}
+H3 {
+	color:/*---rainbow-B---*/#010101;/*---end-rainbow-B---*/
+}
+a, a:link {
+  color:/*---rainbow-B---*/#010101;/*---end-rainbow-B---*/
+	text-decoration: none;
+	border: 0;
+}
+a:hover {
+	color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+	text-decoration: none;
+	border: 0;
+}
+pre {
+	overflow: auto;
+	width: 100%;
+	height: auto;
+}
+.left {
+	float: left;
+}
+.right {
+	float: right;
+}
+#the_page {
+	background-color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+	border: 1px solid silver;
+}
+#comments H2, .titrePage h2 {
+	background-color:/*---rainbow-A---*/#4a4a4a;/*---end-rainbow-A---*/
+	color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+	border: 0;
+	padding: 2px;
+}
+.titrePage a {
+	color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+}
+.titrePage a:hover {
+	color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+
+}
+/*----- 3) the menus -----*/
+#menubar {
+	position: relative;
+	z-index: 2;
+	cursor: pointer;
+}
+/*----- 3a) horizontal menubar -----*/
+#menubar, BODY#theAdminPage #menubar {
+	float: none;
+	width: 98%;
+	margin: 4px auto;
+	display: block;
+}
+/*----- 3b) set menubar height (not for IE) -----*/
+#the_page > #menubar, BODY#theAdminPage #the_page > #menubar {
+	height: 1.9em;
+	padding: 0;
+}
+#menubar DL>DT {
+	padding: 0.2em 0.4em;
+}
+/*----- 3c) general UL formating -----*/
+#menubar UL, #menubar DL, #menubar UL#menuTagCloud {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	float: left;
+}
+#menubar DL {
+	display: inline;
+	padding: 0 15px;
+}
+BODY#theAdminPage #the_page > #menubar DL {
+	padding: 0 0.5em;
+}
+#menubar UL {
+	margin: 0;
+	padding: 0;
+	width: 18em;
+}
+#menubar ul li a {
+	padding-right: 2em;
+}
+#menubar P, #menubar P.totalImages, FORM#quickconnect {
+	clear: both;
+	margin: 0;
+	text-align: center;
+	padding: 0.2em;
+}
+/*----- 3d) titles and links -----*/
+#menubar A, #menubar DT {
+	display: block;
+}
+/*----- 3e) positioning -----*/
+#menubar LI {
+	position: relative;
+}
+#menubar DD {
+	position: absolute;
+	z-index: 500;
+}
+#menubar DD UL UL {
+	position: absolute;
+	top: 0px;
+	left: 100%;
+	z-index: 500;
+}
+#menubar LI SPAN, #menubar LI IMG {
+	position: absolute;
+	top: 0;
+}
+#menubar LI SPAN {
+	right: 7px;
+}
+#menubar LI IMG {
+	right: 3em;
+}
+/*----- 3f) hiding and revealing up to 6 menu levels -----*/
+DIV#menubar DD,
+DIV#menubar UL UL,
+DIV#menubar UL LI:hover UL UL,
+DIV#menubar UL UL LI:hover UL UL,
+DIV#menubar UL UL UL LI:hover UL UL,
+DIV#menubar UL UL UL UL LI:hover UL UL {
+	display: none;
+}
+DIV#menubar DL:hover DD,
+DIV#menubar UL LI:hover UL,
+DIV#menubar UL UL LI:hover UL,
+DIV#menubar UL UL UL LI:hover UL,
+DIV#menubar UL UL UL UL LI:hover UL,
+DIV#menubar UL UL UL UL UL LI:hover UL {
+	display: block;
+}
+/*----- 3g) styles -----*/
+/*----- 3g-1) Menubar -----*/
+#menubar {
+	background-color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+	color:/*---rainbow-B---*/#010101;/*---end-rainbow-B---*/
+	border: 1px solid silver;
+}
+#menubar a {
+	color:/*---rainbow-B---*/#010101;/*---end-rainbow-B---*/
+
+	display: block;
+	text-decoration: none;
+	border: 0;
+	cursor: pointer;
+}
+#menubar A:hover {
+  background-color:/*---rainbow-B---*/#010101;/*---end-rainbow-B---*/
+	color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+}
+#menubar P, #menubar P.totalImages {
+	background-color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+  color:/*---rainbow-txt---*/#696969;/*---end-rainbow-txt---*/
+  font-size: 0.8em;
+}
+#menubar LI SPAN {
+}
+/*----- 3g-2) DT -----*/
+/*----- menus racines -----*/
+#menubar dt {
+	color:/*---rainbow-B---*/#010101;/*---end-rainbow-B---*/
+	background-color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+}
+#menubar DT:hover {
+  background-color:/*---rainbow-B---*/#010101;/*---end-rainbow-B---*/
+  color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+}
+#menubar DT a {
+	display: block;
+	text-decoration: none;
+	border: 0;
+	cursor: pointer;
+}
+/*----- 3g-3)DD -----*/
+#menubar DD {
+	background-color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+  border-top: 1px solid silver;
+  border-right: 1px solid silver;
+  border-bottom: 1px solid silver;
+  border-left: 1px solid silver;
+}
+#menubar DD a {
+	color:/*---rainbow-B---*/#010101;/*---end-rainbow-B---*/
+	display: block;
+	text-decoration: none;
+	border: 0;
+	cursor: pointer;
+}
+#menubar DD a:hover {
+	background-color:/*---rainbow-A---*/#4a4a4a;/*---end-rainbow-A---*/
+	color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+}
+#menubar DD span {
+	display: block;
+	text-decoration: none;
+	border: 0;
+}
+#menubar DD LI {
+	padding: 0.5em;
+}
+#menubar DD:hover {
+	background-color:/*---rainbow-A---*/#4a4a4a;/*---end-rainbow-A---*/
+}
+/*----- 3g-4)UL --LI -----*/
+#menubar ul li {
+	color:/*---rainbow-B---*/#010101;/*---end-rainbow-B---*/
+	display: block;
+	text-decoration: none;
+	border: 0;
+	cursor: pointer;
+	background-color:/*---rainbow-BackA---*/#ced1d6;/*---end-rainbow-BackA---*/
+}
+#menubar li:hover, li a:hover {
+	background-color:/*---rainbow-A---*/#4a4a4a;/*---end-rainbow-A---*/
+	color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+}
+#menubar ul:hover, ul a:hover {
+	background-color:/*---rainbow-A---*/#4a4a4a;/*---end-rainbow-A---*/
+	color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+}
+/*----- 4) header -----*/
+#theHeader {
+	height:/*---rainbow-BanHeight---*/70px;/*---end-rainbow-BanHeight---*/
+	margin: 4px auto;
+}
+#theHeader h1 {
+	font-size: 2em;
+	margin: 0;
+	color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+	text-align: center;
+	position: absolute;
+	left: 30px;
+	top: 50px;
+}
+#theHeader p {
+	display: none;
+}
+/*----- 5) page -----*/
+#the_page {
+	width: 100%;
+	margin: 0 auto;
+	position: relative;
+	background-color: #ced1d6;
+	color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+	border: 1px solid silver;
+}
+#content {
+	color:/*---rainbow-txt---*/#696969;/*---end_rainbow-txt---*/
+  position: relative;
+	z-index: 1;
+	background-color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+	width: 98%;
+	border: 1px solid silver;
+	padding: 10px 5px 2px 5px;
+}
+#content div.titrePage {	
+	height: 30px;
+	padding: 4px 3px;
+}
+#content div.titrePage H2 { 
+	height: 30px;
+	border-top: 1px solid silver;
+	border-right: 1px solid silver;
+  border-bottom: 1px solid silver;
+	border-left: 1px solid silver;
+}
+/*----- 6) thumbnails catégories pages -----*/
+#content ul.thumbnailCategories li {
+	width:/*---rainbow-NbreColCat---*/ 33%;/*---end-rainbow-NbreColCat---*/
+/*----- largeur colonne catégories -----*/
+}
+#content div.thumbnailCategory {
+	padding: 2px;
+  border-top: 1px solid silver;
+  border-right: 1px solid silver;
+  border-bottom: 1px solid silver;
+  border-left: 1px solid silver;
+	background-color:/*---rainbow-BackA---*/#ced1d6;/*---end-rainbow-BackA---*/
+}
+#content div.thumbnailCategory:hover {
+	padding: 2px;
+  border-top: 1px solid silver;
+  border-right: 1px solid silver;
+  border-bottom: 1px solid silver;
+  border-left: 1px solid silver;
+	background-color:/*---rainbow-BackAHover---*/#8c94a1;/*---end-rainbow-BackAHover---*/
+}
+#content div.thumbnailCategory:hover a {
+	color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+	border: 0px;
+}
+#content DIV.thumbnailCategory DIV.description {
+	border: 0px;
+	padding: 2px;
+	height:/*---rainbow-Diapo1---*/154px;/*---end-rainbow-Diapo1---*/
+}
+#content DIV.thumbnailCategory DIV.description  p {
+	border: 0px;
+	text-align: left;
+	padding: 2px;
+	color:/*---rainbow-txt---*/#696969;/*---end-rainbow-txt---*/
+}
+#content DIV.thumbnailCategory DIV.description a:hover{
+	background-color:/*---rainbow-BackAHover---*/#8c94a1;/*---end-rainbow-BackAHover---*/
+}
+#content DIV.thumbnailCategory DIV.illustration {
+	border: 0px;
+	width:/*---rainbow-Diapo3---*/156px;/*---end-rainbow-Diapo3---*/
+	height:/*---rainbow-Diapo2---*/152px;/*---end-rainbow-Diapo2---*/
+}
+#content DIV.thumbnailCategory DIV.illustration img {
+	border-left: 2px solid /*---rainbow-BorTopLeft---*/#A0A0A0;/*---end-rainbow-BorTopLeft---*/
+	border-top: 2px solid /*---rainbow-BorTopLeft---*/#A0A0A0;/*---end-rainbow-BorTopLeft---*/
+	border-bottom: 2px solid /*---rainbow-BorRightBot---*/#D3D3D3;/*---end-rainbow-BorRightBot---*/
+	border-right: 2px solid /*---rainbow-BorRightBot---*/#D3D3D3;/*---end-rainbow-BorRightBot---*/
+}
+#content DIV.thumbnailCategory DIV.illustration img:hover {
+	border-left: 2px solid /*---rainbow-BorTopLeft---*/#A0A0A0;/*---end-rainbow-BorTopLeft---*/
+	border-top: 2px solid /*---rainbow-BorTopLeft---*/#A0A0A0;/*---end-rainbow-BorTopLeft---*/
+	border-bottom: 2px solid /*---rainbow-BorRightBot---*/#D3D3D3;/*---end-rainbow-BorRightBot---*/
+	border-right: 2px solid /*---rainbow-BorRightBot---*/#D3D3D3;/*---end-rainbow-BorRightBot---*/
+	background-color:/*---rainbow-BackAHover---*/#8c94a1;/*---end-rainbow-BackAHover---*/
+}
+#content DIV.thumbnailCategory DIV.illustration a:hover {
+	background-color:/*---rainbow-BackAHover---*/#8c94a1;/*---end-rainbow-BackAHover---*/
+}
+/*----- 7) thumbnails pictures pages -----*/
+#content UL.thumbnails {
+	padding-top: 10px;
+}
+#content UL.thumbnails SPAN,
+#content UL.thumbnails SPAN.wrap2 A,
+#content UL.thumbnails LABEL {
+	width:/*---rainbow-Diapo4---*/167px;/*---end-rainbow-Diapo4---*/
+
+}
+div.illustration  img {
+	border: 0px;
+}
+div.illustration  img:hover {
+	border: 0px;
+}
+#content UL.thumbnail IMG {
+	border: 0px;
+}
+#content UL Li a:hover  { background-color: transparent;
+/*----- couleur de fond des icones outils -----*/
+}
+#content UL.thumbnails SPAN.wrap2 {
+	height:/*---rainbow-Diapo4---*/167px;/*---end-rainbow-Diapo4---*/
+	overflow: hidden;
+	padding-left: 2px;
+	background-color:/*---rainbow-BackA---*/#ced1d6;/*---end-rainbow-BackA---*/
+}
+#content UL.thumbnails SPAN.wrap2:hover {
+	background-color:/*---rainbow-BackAHover---*/#8c94a1;/*---end-rainbow-BackAHover---*/
+}
+#content UL.thumbnails SPAN.wrap2 a:hover {
+	background-color:/*---rainbow-BackAHover---*/#8c94a1;/*---end-rainbow-BackAHover---*/
+}
+#content UL.thumbnails SPAN.wrap2 IMG {
+	border-left: 2px solid /*---rainbow-BorTopLeft---*/#A0A0A0;/*---end-rainbow-BorTopLeft---*/
+	border-top: 2px solid /*---rainbow-BorTopLeft---*/#A0A0A0;/*---end-rainbow-BorTopLeft---*/
+	border-bottom: 2px solid /*---rainbow-BorRightBot---*/#D3D3D3;/*---end-rainbow-BorRightBot---*/
+	border-right: 2px solid /*---rainbow-BorRightBot---*/#D3D3D3;/*---end-rainbow-BorRightBot---*/
+}
+#content ul.thumbnails span.thumbLegend {
+	padding: 0.5em 0;
+}
+#content DIV.comment BLOCKQUOTE {
+	margin-left: 160px;
+}
+.zero {
+	display: none
+}
+.nb-hits {
+	color: #a9a9a9;
+}
+.nb-comments {
+	color: #a9a9a9;
+}
+/*----- 8) picture page -----*/
+#thePicturePage#the_page {
+	background-color: white;
+}
+#imageToolBar {
+  background-color:transparent;
+  border-bottom: 0;
+}
+#imageHeaderBar {
+	width: 100%;
+	background-color:/*---rainbow-A---*/#4a4a4a;/*---end-rainbow-A---*/
+	border: 1px solid silver;
+}
+#theImage {
+	background-color:/*---rainbow-BackA---*/#ced1d6;/*---end-rainbow-BackA---*/
+}
+#theImage IMG { 
+	border: 5px solid black;
+}
+#imageHeaderBar H2 { 
+	border: 0px;
+	clear: both;
+	text-align: center;
+	padding: 0.5em 0 0 0;
+}
+#imageHeaderBar .browsePath a {
+  color:/*---rainbow-B---*/#010101;/*---end-rainbow-B---*/
+	text-decoration: none;
+}
+#imageHeaderBar .browsePath a:hover {
+	color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+}
+.infoTable {
+	background-color:/*---rainbow-BackAHover---*/#8c94a1;/*---end-rainbow-BackAHover---*/
+	margin: 10px auto;
+}
+#thumbPrev {
+	margin: 10px 0 0 10px;
+}
+#thumbNext {
+	margin: 10px 10px 0 0;
+}
+a#thumbPrev, a#thumbNext {
+	text-decoration: none;
+	border: 0px;
+}
+/*----- 9) tags -----*/
+/*----- 9b) menuTagCloud -----*/
+#menubar UL#menuTagCloud {
+	width: 21em;
+	background-color:/*---rainbow-BackA---*/#ced1d6;/*---end-rainbow-BackA---*/
+}
+#menubar UL#menuTagCloud A {
+/*----- padding-left: 2px; -----*/
+}
+#menubar UL#menuTagCloud LI {
+	float: left;
+	display: block;
+}
+UL#menuTagCloud A IMG {
+	right: 0em;
+	float: left;
+	vertical-align: middle;
+}
+#menubar UL#menuTagCloud li A {
+	padding-right: 0;
+}
+UL#menuTagCloud A {
+	left: 2px;
+	padding-right: 0;
+	border-width: 0;
+}
+#menubar UL#menuTagCloud A.tagLevel1, #menubar UL#menuTagCloud A.tagLevel2, #menubar UL#menuTagCloud A.tagLevel3, #menubar UL#menuTagCloud A.tagLevel4, #menubar UL#menuTagCloud A.tagLevel5, #menubar UL#menuTagCloud A.tagLevel6, #menubar UL#menuTagCloud A.tagLevel7, #menubar UL#menuTagCloud A.tagLevel8, #menubar UL#menuTagCloud A.tagLevel9, #menubar UL#menuTagCloud A.tagLevel10 {
+	padding-left: 10px;
+}
+/*----- 9c) Page des tags ----- */
+ul#fullTagCloud {
+	position: relative;
+	border: 1px solid silver;
+	border-width: 1px 0;
+	padding: 5px;
+	margin: 8px 0 20px 0;
+	overflow: hidden;
+	height: 100%;
+	font-size: 100%;
+	background:/*---rainbow-BackA---*/#ced1d6;/*---end-rainbow-BackA---*/
+}
+ul#fullTagCloud li {
+	display: block;
+	float: left;
+	margin: 4px;
+	padding: 1px 5px;
+	height: 18px;
+	line-height: 18px;
+	background:/*---rainbow-BackA---*/#ced1d6;/*---end-rainbow-BackA---*/
+}
+ul#fullTagCloud li a:link, ul#fullTagCloud li a:visited {
+	color: #005D99;
+	text-decoration: none;
+}
+ul#fullTagCloud li a:hover {
+	text-decoration: underline;
+	border: 0;
+}
+ul#fullTagCloud li a:focus, ul#fullTagCloud li a:active {
+	color: #808080;
+}
+.tagLevel5 {
+	font-size: 160%;
+}
+.tagLevel4 {
+	font-size: 140%;
+}
+.tagLevel3 {
+	font-size: 120%;
+}
+.tagLevel2 {
+	font-size: 100%;
+}
+.tagLevel1 {
+	font-size: 80%;
+}
+/*-----
+.tagLevel1 {
+	font-size: 80%;
+}
+.tagLevel2 {
+	font-size: 90%;
+}
+.tagLevel3 {
+	font-size: 100%;
+}
+.tagLevel4 {
+	font-size: 110%;
+}
+.tagLevel5 {
+	font-size: 120%;
+}
+.tagLevel6 {
+	font-size: 130%;
+}
+.tagLevel7 {
+	font-size: 140%;
+}
+.tagLevel8 {
+	font-size: 150%;
+}
+.tagLevel9 {
+	font-size: 160%;
+}
+.tagLevel10 {
+	font-size: 170%;
+}
+-----*/
+/*----- 10) comments -----*/
+#comments {
+	width: 860px;
+	margin: 20px auto;
+}
+#comments DIV.comment BLOCKQUOTE {
+	border: 1px solid #5f5f5f;
+	border-left: 2px solid #61707E;
+}
+FIELDSET, INPUT, SELECT, TEXTAREA, TABLE.table2, #infos, #content DIV.comment  A.illustration IMG {
+	border: 1px solid silver;
+	color:/*---rainbow-txt---*/#696969;/*---end_rainbow-txt---*/
+}
+textarea {
+	width: 80%;
+}
+/*----- 11) calendar -----*/
+UL.categoryActions, DIV.calendarViews {
+	padding-top: 5px;
+	padding-right: 6px;
+}
+/*----- 11b) calendar elements -----*/
+SPAN.calItemEmpty {
+	color: red;
+}
+SPAN.calItem, SPAN.calItemEmpty {
+	border: 1px solid #61707E;
+}
+TD.calDayCellEmpty, TD.calDayCellFull {
+	border: 1px solid #606060;
+}
+TD.calDayCellEmpty {
+	color: #657583;
+}
+.calBackDate {
+	color: #ffffff;
+}
+.calForeDate {
+	color: #000000;
+}
+/*----- 12) footer -----*/
+#copyright {
+	clear: both;
+	margin: 0 auto;
+	padding: 10px 0;
+	text-align: center;
+	font-weight: bold;
+	height: 40px;
+	color: #464c56;
+}
+#copyright a:link, #copyright a:visited {
+	text-decoration: none;
+	color: steelblue;
+}
+#copyright a:hover {
+	text-decoration: none;
+	color: #cd5c5c;
+	border: 0;
+}
+/*----- 13) others -----*/
+.pleaseNote {
+	margin: 20px auto;
+	width: 700px;
+	background: #eee;
+	color: #fea246;
+	border: 1px solid silver;
+	padding: 1ex;
+	font-weight: bold;
+}
+.header_notes {
+	background-position: left center;
+	padding: 5px 0px;
+}
+li.categoryLi {
+	float: left;
+	margin: 2px;
+	width: 46%;
+}
+input.rateButton {
+	color: #faffb3;
+}
+input.rateButtonSelected {
+	color: #faffb3;
+}
+INPUT.rateButton:hover {
+	color: #cd5c5c;
+}
+.tabsheet li {
+	color: white;
+}
+.tabsheet li a {
+  color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+}
+.tabsheet li a:hover {
+  color:/*---rainbow-C---*/white;/*---end-rainbow-C---*/
+}
+.tabsheet li {
+	background-color: #708090;
+}
+.selected_tab {
+	background-color: #9e9c96;
+}
+ul.tabsheet {
+	border-color: #807d76;
+}
+.tabsheet li {
+	border: 1px solid black;
+}
+.tabsheet li:hover {
+	border-color: #484848;
+}
+/*----- 14) quickconnect (still to be fixed for IE) -----*/
+FORM#quickconnect FIELDSET {
+	width: 220px;
+}
+FORM#quickconnect LABEL {
+	clear: left;
+  text-align: left;
+}
+FORM#quickconnect LABEL INPUT {
+	font-size: 1em;
+}
+FORM#quickconnect P, FORM#quickconnect A {
+	border: none;
+	padding: 0;
+}
+FORM#quickconnect ul.actions {
+	width: auto;
+}
+FORM#quickconnect ul.actions li {
+	display: inline;
+	float: right;
+}
+/*----- 15) Admin page -----*/
+#content, BODY#theAdminPage #content {
+	margin: 0 auto;
+	background-color: white;
+}
+.row1 {
+	background-color: #61707E;
+	color:white;
+}
+.row2 {
+	background-color: #657583;
+	color:white;
+}
+.throw {
+	background-color: #5E6B7D;
+	color:white;
+}

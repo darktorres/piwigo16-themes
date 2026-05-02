@@ -1,0 +1,13 @@
+template/dialogs.tpl
+template/upload.tpl
+js/simpleTip.packed.js
+js/gallyjs-tpp.packed.js
+js/gallyjs-ttm.packed.js
+js/gallyjs-tcp.packed.js
+js/gallyjs-tpp.min.js
+js/simpleTip.min.js
+js/gallyjs-ttm.min.js
+js/gallyjs-tcp.min.js
+language/no_NO/
+language/no_NO/index.php
+language/no_NO/theme.lang.php

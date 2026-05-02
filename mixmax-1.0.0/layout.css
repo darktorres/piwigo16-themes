@@ -1,0 +1,10 @@
+/* template css */
+
+/* common css */
+@import "global-layout.css";
+@import "default-layout.css";
+@import "template-common/layout.css";
+/* Override properties with import local file */
+@import "local-layout.css";
+
+

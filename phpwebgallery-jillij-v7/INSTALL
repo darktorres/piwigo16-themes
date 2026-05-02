@@ -1,0 +1,177 @@
+Copy directory "jillij" in the "template" directory of your PhpWebGallery installation.
+
+go to include\functions_html.inc.php (line 337) and replace 
+-------------------------------------------------
+ 
+function get_html_menu_category($categories)
+{
+  global $page, $lang;
+
+  $ref_level = 0;
+  $level = 0;
+  $menu = '';
+  
+  foreach ($categories as $category)
+  {
+    $level = substr_count($category['global_rank'], '.') + 1;
+    if ($level > $ref_level)
+    {
+      $menu.= "\n<ul>";
+    }
+    else if ($level == $ref_level)
+    {
+      $menu.= "\n</li>";
+    }
+    else if ($level < $ref_level)
+    {
+      // we may have to close more than one level at the same time...
+      $menu.= "\n</li>";
+      $menu.= str_repeat("\n</ul></li>",($ref_level-$level));
+    }
+    $ref_level = $level;
+
+    $menu.= "\n\n".'<li';
+    if (isset($page['cat'])
+        and is_numeric($page['cat'])
+        and $category['id'] == $page['cat'])
+    {
+      $menu.= ' class="selected"';
+    }
+    $menu.= '>';
+  
+    $url = add_session_id(PHPWG_ROOT_PATH.'category.php?cat='.$category['id']);
+    $menu.= "\n".'<a href="'.$url.'">'.$category['name'].'</a>';
+
+    if ($category['nb_images'] > 0)
+    {
+      $menu.= "\n".'<span class="menuInfoCat"';
+      $menu.= ' title="'.$category['nb_images'];
+      $menu.= ' '.$lang['images_available'].'">';
+      $menu.= '['.$category['nb_images'].']';
+      $menu.= '</span>';
+      $menu.= get_icon($category['date_last']);
+    }
+  }
+
+  $menu.= str_repeat("\n</li></ul>",($level));
+  
+  return $menu;
+}
+
+
+-------------------------------------------------
+
+with
+-------------------------------------------------
+
+function get_html_menu_category($categories)
+  {
+    global $page, $lang;
+
+    $ref_level = 0;
+    $level = 0;
+    $start=1;
+    $menu = '
+               <ul id="subList">';
+
+    foreach ($categories as $k => $category)
+    {
+      $level = substr_count($category['global_rank'], '.');
+      if ($level > $ref_level)
+      {
+        $menu.= '
+               <ul id="subList">';
+      }
+      else if ($level < $ref_level)
+      {
+        // we may have to close more than one level at the same time...
+        $menu.= str_repeat("\n</li></ul>",($ref_level-$level));
+        $ref_level = $level;
+      }
+      if ($level == $ref_level)
+  	{
+
+  	  if ($start ==0)
+  	  {
+  	  	 $menu.= '</li>';
+  	  }
+  	  else
+  	  {
+  	  	 $start = 0;
+  	  }
+      }
+      $ref_level = $level;
+
+  	if (isset($categories[$k+1]['global_rank']))
+  		{
+  		$nextLevel = substr_count($categories[$k+1]['global_rank'], '.');
+  		if ($ref_level < $nextLevel)
+  		{
+  			$menu.= '
+
+             		  <li id="submenu">';
+          }
+          else
+          	{
+   			$menu.= '
+
+             		  <li>';
+             	}
+          }
+          else
+  		{
+      	$menu.= '
+
+      	       <li>';
+  		}
+
+      $url = add_session_id(PHPWG_ROOT_PATH.'category.php?cat='.$category['id']);
+
+      $class = '';
+      if (isset($page['cat'])
+          and is_numeric($page['cat'])
+          and $category['id'] == $page['cat'])
+      {
+        $class = 'menuCategorySelected';
+      }
+      else
+      {
+        $class = 'menuCategoryNotSelected';
+      }
+
+      $menu.= '
+             <a href="'.$url.'"
+                title="'.$lang['hint_category'].'"
+                class="'.$class.'">
+               '.$category['name'];
+
+      if ($category['nb_images'] > 0)
+      {
+        $menu.= ' ['.$category['nb_images'].']'.get_icon($category['date_last']);
+      }
+
+      $menu.= '</a>';
+    }
+
+    $menu.= str_repeat("\n</li></ul>",($level+1));
+    return $menu;
+}
+    
+------------------------------------------------- 
+go to include\script.js (line 39) and replace 
+-------------------------------------------------
+ 
+	'alwaysRaised=yes,dependent=yes,toolbar=no,height=420,width=500,menubar=no,resizable=yes,scrollbars=yes,status=no'
+
+-------------------------------------------------
+
+with
+-------------------------------------------------
+
+	'alwaysRaised=yes,dependent=yes,toolbar=no,height=420,width=800,menubar=no,resizable=yes,scrollbars=yes,status=no'
+    
+------------------------------------------------- 
+
+Once present in the templates directory, users will be able to choose the new template from their customization screen.
+
+It is better to set the number of picture per line to 4 or less to avoid sticking out from the frame.

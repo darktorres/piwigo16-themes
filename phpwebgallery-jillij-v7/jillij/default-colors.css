@@ -1,0 +1,203 @@
+BODY {
+    color:#333; 
+    background: #ffffff;
+}
+
+H1 {
+    color: #ffffff;
+    background: transparent;
+}
+
+H1 a {
+    color: #ffffff;
+}
+
+H1 a:hover{
+    color: #ffffff;
+}
+
+#theHeader p {
+    color: #ffffff;
+}
+
+H2 {
+    color: #696969;
+    background: #ffffff;
+}
+
+H3 {
+    color: #696969;
+    background: #ffffff;
+}
+
+A {
+    color:#06c;
+    background: transparent;
+}
+
+A:hover {
+    color:#333;
+}
+
+
+.pleaseNote {
+    background: #9c9c9c;
+    color: #ffff99;
+    padding: 1ex;
+    font-weight: bold;
+}
+
+#imageHeaderBar {
+    background: #ffffff;
+}
+#imageToolBar {
+    background: #ffffff;
+    border: 1px solid #ffffff;
+}
+#imageToolBar * {
+    background: inherit;
+}
+
+#imageToolBar A, #imageToolBar A:hover {
+    border-bottom: none;
+}
+#imageToolBar A:hover {
+    background: #ffffff;
+}
+
+#theImage IMG {
+    border: 0px solid #ffffff;
+}
+A.navThumb, A.navThumb:hover {
+    border-bottom: none;
+}
+
+
+#content {
+    border: 0px solid #ffffff;
+    background:#ffffff;
+}
+
+#content H3 {
+    text-align: center;
+}
+
+#content UL.thumbnail IMG {
+    border: 0px solid #ffffff;
+}
+
+/* So that non-links are slightly greyed out */
+#content .navigationBar {
+    color: #696969;
+}
+#content .pageNumberSelected {
+    color: #000000;
+}
+
+
+/* define the consecutive colors of the sidemenu*/
+#menu ul li a{
+	background: #000000;
+}
+
+#menu ul li a:hover {
+	background: #333333;
+}
+
+#menu ul li ul li a{
+	background: #333333;
+	filter:alpha(opacity=90); /* for IE */
+		-moz-opacity:0.9; /* for mozilla */
+		opacity: 0.9; /* for safari */
+		khtml-opacity: 0.9 /* for konquerer and older safari */	
+}
+
+#menu ul li ul li a:hover {
+	background: #666666;
+}
+
+#menu ul li ul ul li a{
+	background: #666666;
+}
+
+#menu ul li ul ul li a:hover {
+	background: #999999;
+}
+
+
+#comments BLOCKQUOTE {
+    background: #eeeeee;
+    border-left: 2px solid #696969;
+}
+
+/* Tables & forms */
+.throw {
+	background-color:white;
+}
+input, select, textarea {
+	color:black;
+	background-color: white;
+        border: 1px solid gray;
+}
+
+#errors { /* Errors display */
+  color: red;
+  background-color: #ffe1e1;
+  font-weight: bold;
+  text-align: left;
+  margin: 5px;
+  border: 1px solid red;
+  background-image: url(admin/images/errors.png);
+  background-repeat: no-repeat;
+  background-position: top right;
+  padding: 10px 50px 10px 10px;
+}
+
+#errors ul li
+{
+  font-weight: normal;
+}
+
+/**
+ * Informations box in administration
+ */
+#infos {
+  text-align: left;
+  background-color: palegreen;
+  background-image: url(admin/images/infos.png);
+  background-repeat: no-repeat;
+  background-position: top right;
+  color: darkgreen;
+  font-weight: bold;
+  margin: 5px;
+  border:1px solid gray;
+  padding: 10px 50px 10px 10px;
+}
+
+LEGEND {
+  font-style: italic;
+}
+
+FIELDSET {
+  border: 1px solid gray;
+}
+
+#thumbnailback a {
+	display: block;
+	padding: 9px 9px 9px 9px;
+	background: #FFFFFF;
+}
+
+#thumbnailback a:hover {
+	background: #CCCCCC;
+}
+
+#thumbnailbackpict a {
+	display: block;
+	padding: 9px 9px 9px 9px;
+	background: #FFFFFF;
+}
+
+#thumbnailbackpict a:hover {
+	background: #CCCCCC;
+}

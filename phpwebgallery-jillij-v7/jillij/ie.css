@@ -1,0 +1,56 @@
+/* Fix IE6's inability to expand clickable area */
+#menu li:hover a {
+	position: relative;
+}
+
+#menu li {
+	position: static;
+	width: 1%;
+}
+
+#menu li:hover {
+	position: relative;
+	z-index: 10000;
+}
+
+#menu li li {
+	float: left;
+}
+
+#menuList {
+	height: 1%;
+}
+
+#menu {
+	padding-left: 1px;
+}
+
+/* IE can't handle display, so fail-over to visibility */
+#menu ul li ul {
+	display: block;
+	visibility: hidden;
+}
+
+/* simulate child selector for IE */
+div#menu li:hover ul,
+#menu li:hover li:hover ul,
+#menu li:hover li:hover li:hover ul,
+#menu li:hover li:hover li:hover li hover ul {
+	visibility: visible;
+	z-index: 10000;
+}
+
+div#menu li:hover li ul,
+#menu li:hover li:hover li ul,
+#menu li:hover li:hover li:hover li ul,
+#menu li:hover li:hover li:hover li hover li ul {
+	visibility: hidden;
+}
+
+#theHeader {
+    	padding: 8px 0 0 0;
+}
+
+#smallHeader {
+    	padding: 8px 0 0 0;
+}

@@ -1,0 +1,42 @@
+#slide #the_page {
+	max-width:none;
+	width:auto;
+	margin:0 10px;
+}
+
+#slide #content {
+	display: block;
+	width:100%;
+	max-width:none;
+	background:none;
+	border:none;
+	padding:5px 0;
+}
+
+#slide #footer {
+	padding: 0;
+	height:16px;
+}
+
+#slide .imgSlideZone {
+	overflow-x:scroll;
+	width:100%;
+	white-space:nowrap;
+	height:auto;
+}
+
+#slide img {
+	vertical-align:middle;
+}
+
+#slide  .slide_img_frame {
+	border:1px solid #fff;
+}
+
+#slide .imgSlideZoneWhite .slide_img_frame {
+	border:1px solid #000;
+}
+
+#slide .imgSlideImg {
+	margin: 0 5px 5px 0;
+}

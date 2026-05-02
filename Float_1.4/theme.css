@@ -1,0 +1,98 @@
+BODY{background:#FFA200;color:#FFF}
+A, INPUT.rateButton{color:#6F6F6F}
+H2 {background:none;padding:8px 0 0 10px}
+
+/*======================================================Header======================================================*/
+#header_bgDef{background-image:none;background-color:transparent}
+#header-content{margin-right:auto}
+#theHeader{left:20px;text-align:left;padding-top: 20px}
+#theHeader h1{text-align:left;color:#6F6F6F;font-size:2.5em}
+#headertransi{background:none}
+#headertransiH{background-image:none}
+#headertransiB{background-image:none}
+#bg_th_left{background-image:none}
+#logo{background:none}
+
+/*======================================================Content======================================================*/
+.content .titrePage{background:none repeat scroll 0% 0% #6F6F6F;border-radius:5px 5px 5px 5px;margin-bottom:20px;border: 1px solid #3F3F3F}
+.content .titrePage a{color: #FFF}
+.content .titrePage a:hover{color:#C2C2C2}
+.categoryActions{top:5px}
+#page_content{background:none;max-width:none;min-width:900px}
+#page_content1{background:none}
+#page_content2{background:none}
+.switchBox {color:#FFA200}
+.thumbContent{width:98%;border-radius:5px 5px 5px 5px;background:#6F6F6F;border:1px solid #3F3F3F;padding:1%;margin-top:10px}
+
+/*======================================================Thumbnail/categorie page======================================================*/
+.thumbnail .description, .thumbnailCategory DIV.description{height:100%}
+.thumbnail:hover .description, .thumbnailCategory:hover DIV.description{background:url("images/pattern.png");-moz-transition:bottom 1s ease 0s, width 1s ease 0s, opacity 2s ease 0s}
+.thumbnailCategories LI{width:auto;display:inline-block;float:none}
+.illustration{margin:0}
+.thumbs{margin: 10px 0}
+.text{background:none repeat scroll 0px 0px rgba(0, 0, 0, 0.9)}
+.text img{height:20px;width:20px!important}
+.description H2{text-align:center;font-size:250%;color: #FFF;margin:20px 0;padding:5px}
+.description P{font-size:120%;padding:5px}
+#bg_th_right{background-image:none}
+#imageHeaderBar{background:#6F6F6F;border-radius:5px 5px 5px 5px;margin-bottom: 20px;border:1px solid #3F3F3F;margin-top:50px;font-size:120%;padding:10px 0 0;height:26px}
+#imageHeaderBar a{color:#fff}
+#imageHeaderBar a:hover{color:#c2c2c2}
+.even, .odd, .thumbs{list-style: none outside none}
+
+/*======================================================Menu======================================================*/
+#menubar{background:#000;height:35px}
+.dd_wrapper,.cl_wrapper,.cc_wrapper,#menubar dt,#menubar dt a{line-height:35px}
+.dd_wrapper:hover,.cl_wrapper:hover,.cc_wrapper:hover,.activate,#menubar dt:hover,#menubar dt a:hover{z-index:100;height:29px;background:#4f4f4f;color:#c2c2c2;padding:0 16px 6px;text-shadow:none}
+#menubar dt a:hover{z-index:100;height:29px;background:#4f4f4f;color:#c2c2c2;padding:0 0;text-shadow:none}
+span#menu_start{background:none}
+span#menu_start a{background:url(images/menu/home_w.png) no-repeat left top}
+ul#topnav #loger ul li a:hover,ul#topnav .sub ul li a:hover,ul#topnav .sub #menuTagCloud div a:hover,ul#topnav .liSub dt a:hover{color:#c2c2c2}
+#topnav .liSub{background:none}
+ul#topnav li .sub, ul#topnav li #loger{top:35px;border-radius:0;box-shadow:5px 5px 20px #000;background:rgba(0, 0, 0, 0.95)}
+ul#topnav .sub ul li,ul#topnav #loger ul li,ul#topnav .sub #menuTagCloud div{border:1px solid #2c2c2c}
+ul#topnav .sub ul li a,ul#topnav #loger ul li a{background:none}
+ul#topnav .sub ul li a:hover,ul#topnav .sub #menuTagCloud div a:hover{color:#c2c2c2;background:url(images/menu/navlist_arrow_hover.png) no-repeat 0 5px}
+ul#topnav .sub ul li.selected a{background:url(images/menu/navlist_arrow_select.png) no-repeat 0 5px}
+.sub p{color:#c2c2c2}
+#quicksearch input[type=text]{background:#3F3F3F}
+#quicksearch input[type=submit]{background:url(images/menu/search.png) no-repeat}
+#log{color:#c2c2c2}
+#log INPUT[type=password],#log INPUT[type="text"]{background:#fff}
+#log INPUT[type=text]:hover{background-position:left bottom}
+#go INPUT[type=submit]{color:transparent;border:none;height:32px;width:64px;min-width:inherit;margin-left:65px;margin-top:20px;text-shadow:none}
+#go INPUT[type="submit"]{background:-moz-linear-gradient(center top , #555555, #2C2C2C);color:#c2c2c2;width:auto}
+#go INPUT[type="submit"]:hover{color:#c2c2c2;background:-moz-linear-gradient(center top , #5f5f5f, #2C2C2C)}
+#go INPUT[type=submit]:active{color:#c2c2c2;background:-moz-linear-gradient(center top , #555555, #2C2C2C);box-shadow:1px 1px 1px #000 inset,0px 1px 0px rgba(255,255,255,0.4)}
+
+/*======================================================Panel======================================================*/
+.panel .switchBox{top:60px}
+.panel .switchBox a{color: #FFA200}
+
+/*======================================================Vanilla======================================================*/
+
+/*.box {
+  margin: 5px;
+  padding: 5px;
+  background: #D8D5D2;
+  font-size: 11px;
+  line-height: 1.4em;
+  float: left;
+  -webkit-border-radius: 5px;
+     -moz-border-radius: 5px;
+          border-radius: 5px;
+}*/
+
+.box img{
+  display: block;
+  width: 100%;
+}
+
+.rtl .box {
+  float: right;
+  text-align: right; 
+  direction: rtl;
+}
+
+#container,#containerThumb { margin: 0 auto; }
+

@@ -1,0 +1,12 @@
+/* Fix for IE5 or IE6 */
+
+#thePage { height: 100%;}
+#content, #menubar dl { overflow: hidden;}
+
+.thumbnailCategory	{ position: relative;}
+.thumbnailCategories .illustration { margin: 10px 5px}
+.thumbnailCategories .description { width: 180px; padding: 0;}
+
+.thumbnails li	{ overflow: hidden;}
+
+#linkThumbs	{ position: absolute; top: 0; left: 400px; width: 224px; height: 600px; background-image: url(transparent.gif); }

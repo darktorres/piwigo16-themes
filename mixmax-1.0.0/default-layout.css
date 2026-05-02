@@ -1,0 +1,617 @@
+/* $Id: default-layout.css 1900 2007-03-12 22:33:53Z rub $ */
+@import "admin/default-layout.css";
+
+/* Set the width of the menubar for the category page */
+BODY#theCategoryPage #menubar {
+  width: 18em;
+}
+BODY#theCategoryPage #content {
+  margin-left: 20em;	/* = #menubar width + 2em */
+}
+
+BODY#theProfilePage #content,
+BODY#theTagsPage #content,
+BODY#theSearchPage #content,
+BODY#theCommentsPage #content,
+BODY#theNotificationPage #content  {
+	margin-left: 1em !important;
+	margin-right: 1em !important;
+}
+
+
+/* NEW IDENTIFICATION BLOCK ##################################################*/
+
+#mbIdentification {
+	position: absolute;
+	right:0;
+	top:0;
+	display:block;
+	margin: 0;
+	padding: 0 2px 5px 0px;
+	list-style: none;
+	text-align: right;
+	}
+
+/* logged out values */
+
+#mbIdentification FORM { display:block; text-align:right; }
+#mbIdentification FORM IMG {vertical-align: baseline;}
+#mbIdentification FORM A {display: inline ;}
+#mbIdentification label {margin-right: 1px; font-size: smaller;}
+#mbIdentification label.lined { vertical-align: middle; }
+#mbIdentification input.submit {
+	height: 16px;
+	font-size: 12px;
+	margin-top:3px;
+	text-align: right;
+}
+#mbIdentification .button{margin: 0px auto; padding: 0px auto;}
+/** END logged out values */
+
+
+
+/* MENUBAR (which has less content now ) #####################################*/
+#menubar UL,
+#menubar HR,
+#menubar FORM,
+#menubar P, /* ooh, careful... */
+#menubar .totalImages {
+  font-size: 95%;
+	text-align: right;
+}
+
+#menubar .totalImages {
+	line-height: 1.5em;
+	padding-right: 1em;
+}
+
+#menubar {
+    float: left;
+    margin: 0 0 10px 1em;
+	  padding: 0;
+    /* Fix against the "double margin of a floated item" IE bug */
+    /* Damned: that screws up top_navbar in opera 7.54/Linux! */
+    display: inline;
+    text-align: left; /* follow-up of the "be nice to IE5" rule */
+}
+
+#menubar DL, #menubar DT, #menubar DD {
+  display: block; margin:0;
+}
+
+
+#menubar DT {
+  padding: 5px;
+  font-weight: bold; /* default for h2 */
+  font-size: 120%;
+
+}
+
+
+#menubar UL {
+    list-style-type: square;
+    list-style-position: inside;
+    padding: 0 0 0 2px;
+}
+
+#menubar DD UL LI {
+	line-height : 1em;
+	margin: 5px;
+	font-size: 1.1em; /* this is to counter inheritance of UL :font-size:95% */
+}
+
+#menubar LI.selected {
+	margin-left: -2px;  /* - left padding of UL */
+	margin-right: 2em;
+	padding: 3px 0 3px 7px; /* left = left padding of UL + left margin of LI */
+}
+
+#menubar LI.selected A {
+  font-weight: bold;
+}
+
+#menubar LI.selected LI A {   /* subcats of selected cat */
+  font-weight: normal;
+}
+
+#menubar .menuInfoCat, #menubar .menuInfoCatByChild {
+  font-size: 100%;
+  font-style: normal;
+}
+
+#menubar HR {
+    display: block;
+    margin: 10px auto;
+    width: 90%;
+}
+
+
+#menubar #menuTagCloud {
+  text-align: center;
+  margin: 5px 0;
+}
+
+#menubar #menuTagCloud LI
+{
+  display: inline;	/* FF doesn't see the inline-block below */
+  white-space: nowrap;	/* No line break in the LI but Opera set nowrap to */
+  display: inline-block;/* the whole UL, inline-block fix it.              */
+  /* IE wants inline in fix-ie5-ie6.css */
+}
+
+/* TOP MENU BAR ##############################################################*/
+#hmenu UL LI {
+	display:inline;
+	padding : 3px 15px 3px 18px; /* I use px to be independant of font resolution */
+	line-height : 15px;
+}
+
+#hmenu UL {
+	padding: 0px 10px;
+	white-space: nowrap;
+}
+
+
+#hmenu UL LI INPUT {               /* quicksearch */
+	display:inline;
+	width: 10em;
+	vertical-align: middle;
+}
+
+
+/* Old "Specials" Menu switched as a line ####################################*/
+/* DELETE THIS LINE IF WANTED
+#content  UL.imenu {
+	list-style: none;
+	padding: 0 ;
+	margin: 0;
+	overflow: hidden;
+	padding-bottom: 0.6em;
+}
+
+
+#content UL.imenu LI {
+	display:inline;
+	padding : 0.3em;
+	padding-left: 1.2em;
+	line-height : 1.3em;
+}
+
+
+/* NEW THUMBNAIL LAYOUT ######################################################*/
+.thumb {
+	float: left;
+	padding-top:5px;
+	margin: 5px;
+	text-align:center;
+	line-height: 131px; /* thumb max height + 3px */
+	width: 138px; /* thumb max width + 10px */
+}
+
+.thumb IMG {vertical-align: middle; text-align: center;}
+.thumb p {line-height:1.3em; margin-bottom:0; vertical-align :top; }
+
+.thumb + p { clear:both;}  /* cat description or navbar */
+.thumb .techinfo { padding:0; white-space: nowrap; }
+
+
+
+.value .techinfo {display:none} /* hide standard deviation note */
+
+
+/* Navigation, actions, etc */
+
+.navigationBar {
+    margin: 10px 0;
+    text-align: center;
+}
+
+#content DIV.additional_info {
+  font-size: 110%;
+	padding: 5px 3em;
+	text-align: left;
+}
+
+UL.categoryActions {
+  margin: 2px 5px 0 2px;
+  width: auto;
+  padding: 0;
+  text-indent: 0;
+  list-style: none;
+  text-align: center;
+}
+
+#content DIV.titrePage UL.categoryActions {
+  float: right;
+  text-align: center;
+}
+
+.categoryActions SELECT {
+	vertical-align: middle;
+}
+
+#content .categoryActions li {
+	height:1em;
+	margin-right: 5px;
+	margin-top: 5px;
+	vertical-align: top;
+  display: inline;
+}
+
+#content .titrePage .categoryActions li A IMG { margin-top: 5px !important; vertical-align:middle;}
+
+html:not([lang*=""]) .categoryActions  {
+	margin-top: 5px;
+}
+
+#content UL.categoryActions A IMG, UL.categoryActions A {
+  border: none;
+ /* margin-bottom: -5px;*/
+}
+
+
+/* CATEGORY THUMBNAILS #######################################################*/
+#content UL.thumbnailCategories {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  overflow: hidden;
+  width: 100%;
+}
+
+#content UL.thumbnailCategories LI {
+  margin:0;
+  padding:0;
+  float:left;
+}
+
+#content DIV.thumbnailCategory {
+  display:block;
+  padding: 2px 0px 0px 2px;
+  margin: 5px;
+  border-width: 1px;
+	border-style: solid;
+}
+
+#content DIV.thumbnailCategory DIV.description {
+  font-size: 90%;
+  overflow: auto;
+  clear:right;
+  /*width: inherit;*/
+}
+
+#content DIV.thumbnailCategory DIV.description H3 {
+  font-size: 120%;
+	margin: 2px 0 5px 15%;
+	padding: 2px 5px;
+}
+
+#content DIV.thumbnailCategory DIV.description P { margin-left: 15%; }
+#content DIV.thumbnailCategory DIV.description P + P {
+  margin: 0;
+}
+
+#content DIV.thumbnailCategory DIV.illustration {
+  text-align: left;
+  margin: 2px 0 0 2px;
+  float: left;
+	background-color: transparent !important;
+	overflow: visible;
+}
+
+
+/* CALENDAR ##################################################################*/
+#content DIV.calendarViews {
+  display: block;
+  float: right;
+  margin: 2px 0 0;
+}
+
+#content DIV.calendarBar { margin: 8px 4px; }
+
+SPAN.calItem, SPAN.calItemEmpty {
+  font-weight: bold;
+  margin: 0 1px;
+  padding: 1px;
+}
+
+SPAN.calItem A { border:0 }
+
+#content DIV.calendarCalBar {
+  margin: 10px 10px;
+  text-align: left;
+}
+
+SPAN.calCalHead {
+  font-weight: bold;
+  font-size: 110%;
+  margin: 0 2px;
+}
+
+SPAN.calCal { margin: 0 2px; }
+
+/* nice looking month calendar*/
+TABLE.calMonth {
+  border: none;
+  border-collapse: collapse;
+  margin-bottom: 10px;	/*<-IE ignores this */
+}
+
+TD.calDayCellFull, TD.calDayCellEmpty, TD.calDayCellBlank {
+  text-align:left;
+  vertical-align: top;
+  font: bold 18px inherit;
+}
+
+TD.calDayHead { font: bold 12px inherit; }
+
+DIV.calImg {
+  overflow: hidden;
+  vertical-align: bottom;
+  z-index: 1;
+  position: relative; /*<- this required by IE*/
+}
+
+.calImg img {
+  position: relative;
+  border: 0;
+}
+
+.calBackDate {
+  padding-left: 4px;
+  padding-top: 0px;
+  z-index: 2;
+  position: absolute;
+  text-align: left;
+  vertical-align: top;
+}
+
+.calForeDate {
+  padding-left: 5px;
+  padding-top: 1px;
+  z-index: 3;
+  position: absolute;
+  text-align: left;
+  vertical-align: top;
+}
+
+
+/* PICTURE ###################################################################*/
+#thePicturePage #theImage {
+  margin: 0px;
+  padding: 3px 0px 15px 0px;
+}
+
+#theImage {
+    clear: both;
+}
+
+#theImage>IMG {
+    display: block;
+    margin: 0 auto;
+}
+
+#theImage IMG {
+  border-width: 2px;
+  border-style: solid;
+  padding:2px;
+}
+
+.navThumb IMG, .navThumb:hover IMG{
+  padding: 2px;
+  border-width: 2px;
+  border-style: solid;
+}
+
+.navThumb IMG{ opacity: 0.8; }
+.navThumb:hover IMG{ opacity: 1;}
+
+#thumbPrev {
+    float: left;
+}
+
+#thumbNext {
+    float: right;
+}
+
+#linkPrev {
+    margin-right: 10px;
+    margin-left: 5px;
+}
+
+#linkNext {
+    margin-right: 5px;
+    margin-left: 10px;
+}
+
+/** */
+.rateButton, .rateButtonSelected, .rateButtonStarFull, .rateButtonStarEmpty  {
+  padding:0;
+  border:0;
+}
+
+.rateButton, .rateButtonSelected {
+	margin-bottom:-2px;
+}
+
+.value FORM { margin-bottom : 5px;}
+.rateButton, .rateButtonStarFull, .rateButtonStarEmpty {
+  cursor: pointer;
+}
+
+.rateButtonSelected {
+  font-weight:bold;
+  font-size:120%;
+}
+
+.rateButtonStarFull {
+  background: url('icon/drink.png') no-repeat center;
+  width: 16px;
+  margin-bottom:0;
+}
+
+.rateButtonStarEmpty {
+  background: url('icon/drink_empty.png') no-repeat center;
+  width: 16px;
+  margin-bottom:0;
+}
+
+#thePicturePage #theHeader {
+	/* this is to ensure imageheaderbar and randombuttons will be aligned */
+	clear:both;
+	border: 1px solid transparent !important; }
+
+#imageHeaderBar {
+ 	float: left;
+	text-align: left;
+	margin: 5px 0 0 0;
+	padding:0 5px 0 25px;
+ 	display:inline;
+}
+
+DIV.randomButtons {
+	margin: 5px 0 0 75%;
+	padding: 3px 5px 0 0;
+}
+
+DIV.navButtons {
+	text-align: center;
+	margin: 5px 40%;
+	padding: 3px 5px 0px ;
+	clear:both;
+}
+
+
+#theImage .showlegend, DIV.infoDiv {
+	margin: 5px 10%;
+	min-width:400px;
+	text-align: left;
+	padding: 5px;
+}
+
+TABLE.infoTable .value {
+    text-align: left;
+}
+
+TABLE.infoTable .label {
+    font-weight: bold;
+    text-align: right;
+    padding-right: 5px;
+}
+
+TABLE.infoTable TD.value UL {
+  margin: 0;
+  padding: 0 0 0 12px;
+  list-style-type: square;
+}
+
+DIV.infoDiv h4 {
+	text-align: center;
+}
+
+DIV.infoDiv .value {
+    white-space: nowrap;
+}
+
+DIV.infoDiv .label {
+    font-weight: bold;
+    padding-right: 5px;
+}
+
+/* COMMENTS ##################################################################*/
+/* (picture.php, comments.php, admin>images>waiting) */
+
+#comments {
+  text-align: left;
+  clear:both;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin-top: 5px;
+}
+
+.comment {
+  margin: 1em 0;
+  padding: 0;
+  overflow: hidden; /* these 2 lines keep the floating child in the DIV */
+  width: 100%;	    /* don't ask why. It's a very usefull trick         */
+}
+
+#comments H2 {   /* picture.php */
+  margin: 0.5em -5px;
+}
+
+#comments .author {
+  font-weight: bold;
+}
+
+
+DIV.comment BLOCKQUOTE {
+	margin: 0 1em 0.5em;
+  padding: 0.5em;
+  overflow: visible;	/* no solution for IE6 */
+  min-height: 2.75em;	/* fix a Gecko bug whith scrollbar and 1 line only */
+}
+
+#comments .commentInfo {
+	margin: 1em 1em 0;
+	padding-right: 5px;
+	padding-left: 5px;
+}
+
+#comments .userCommentDelete {
+	display: block;
+	float:right;
+	margin-right: 1em;
+}
+
+DIV.comment A.illustration {
+  display: block;
+  float: left;
+  margin: 0.5em 1em 0 0.5em;
+}
+
+
+#addComment TEXTAREA, #addComment INPUT, #addComment .submit  {
+	vertical-align: middle;
+	margin-left: 2px;
+}
+
+#addComment FIELDSET LEGEND + LABEL + LABEL { float:left; }
+
+#addComment .submit { display:inline; }
+#addComment LABEL {
+	display:block;
+}
+
+FORM#addComment FIELDSET INPUT[type="hidden"] {
+  display: none;
+}
+
+/* POPUPHELP #################################################################*/
+BODY#thePopuphelpPage #hmenu,
+BODY#thePopuphelpPage #mbIdentification,
+BODY#thePopuphelpPage #copyright {
+  display: none;
+}
+
+BODY#thePopuphelpPage #theHeader P {
+  display: none;
+}
+
+BODY#thePopuphelpPage #content P {
+  text-align: justify;
+  padding: 0.5em;
+}
+
+BODY#thePopuphelpPage #content OL LI,
+BODY#thePopuphelpPage #content UL LI
+{
+  margin-bottom: 0.5em;
+}
+
+BODY#thePopuphelpPage P#pageBottomActions A {
+  border: none;
+}
+/* END POPUPHELP */
+/* EOF */

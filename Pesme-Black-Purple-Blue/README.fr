@@ -1,0 +1,16 @@
+Thème  hk-darkblue-left pour le template yoga de PhpWebGallery
+
+Auteur : chrisaga
+
+Version : 1.0
+
+Couleurs : sombres, principalement gris, noir, bleu-nuit et bleu-gris.
+	La page d'accueil et celle des miniatures est sobre.
+	Les miniatures sont présentées sous forme de planche de diapo.
+	La page des images est en gris et noir pour ne pas perturber la vision
+	Les formulaires et la section admin sont plus colorées
+
+Menu : menu classique à gauche
+
+Icones : utilisation des icones standard
+

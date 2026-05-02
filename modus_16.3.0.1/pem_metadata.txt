@@ -1,0 +1,4 @@
+File automatically created from SVN or Git repository.
+
+URL: https://github.com/Piwigo/piwigo-modus 
+Revision: d504370bb559f923146b0076008cb9785dddb0b7 (Mon Mar 23 12:08:53 2026 +0100)

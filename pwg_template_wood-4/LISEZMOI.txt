@@ -1,0 +1,64 @@
+Template Wood
+=============
+
+Description
+-----------
+
+C'est un thème sur le bois et globalement la même présentation que celui
+par "default".
+
+La description de la catégorie est déplacée au dessus des miniatures et
+les liens de navigations de page en page sont au dessus et en dessous
+des miniatures.
+
+Auteur
+------
+
+Sylvain LECONTE <http://lecontesy.free.fr/cv/>.
+
+J'ai crée ce thème pour la partie album de <http://sufvercors.free.fr>.
+
+Installation
+------------
+
+- Téléchargez la version compatible avec votre installation de PhpWebGallery
+- Décompressez (en utilisant 7-zip (gratuit) ou un autre utilitaire)
+- Lisez le fichier INSTALL de l'archive
+
+Compatibilité
+-------------
+
+           pwg_template_wood
+          ------------------
+          | 1|2|3|4
+          +------|----------
+PWG 1.4.0 | x x x| 
+PWG 1.4.1 | x x x| 
+PWG 1.5.0 |      |x 
+PWG 1.5.1 |      |x
+
+Changement
+----------
+
+2005-11-18  Version 4
+
+~~~~~~~~~~~~~~~~~~~~~
+
+ * adaptation du template pour la version 1.5.0
+
+2005-05-22  Version 3
+~~~~~~~~~~~~~~~~~~~~~
+
+ * déplacement de la description de la catégorie au dessus des miniatures
+ * ajout des liens de navigations entre la description et les miniatures
+
+2005-05-16  Version 2
+~~~~~~~~~~~~~~~~~~~~~
+
+ * Correction d'un bug avec le chemin de "arrow_select.gif" dans "admim/infos_images.tpl"
+
+2005-05-01  Version 1
+~~~~~~~~~~~~~~~~~~~~~
+
+ * première version
+ * compatible avec PhpWebGallery 1.4.0

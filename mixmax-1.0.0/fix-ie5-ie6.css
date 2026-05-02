@@ -1,0 +1,58 @@
+/* $Id: fix-ie5-ie6.css 1900 2007-03-12 22:33:53Z rub $ */
+/* Issues in IE from 5 to 6 only not to be used with IE7                      */
+
+/* to avoid vanishing objects in IE6 */
+H1, #theHeader {
+  width: 100%;	/* <- useless but seems to make IE6 happy */
+}
+#content {
+  height: 1em;	/* for IE6 it's like min-height */
+}
+
+/* fix category thumbnails on main page */
+#content UL.thumbnailCategories {
+  width: 99%;	/* buggy IE box model */
+}
+
+/* fix tag clouds : IE doesn't like anything but inline */
+#menubar #menuTagCloud LI
+{
+  display: inline;
+}
+
+
+INPUT.checkbox, INPUT.radio {
+	background-color : transparent !important;
+	border: none !important;
+	height: 1em;;
+	padding-bottom:0 !important;
+}
+
+.checkbox { border: none !important; }
+
+#mbIdentification INPUT.submit { height: 20px !important;}
+
+.thumb p { margin-top: 2px; ;}
+
+/* remove background since it is generated twice in IE7 */
+#hmenu UL {padding : 2px !important;}
+
+#qsearchInput {margin: 0 !important;}
+
+#menubar DD UL { margin-left: 5px;}
+
+#thePicturePage #theHeader { border: none !important;}
+/*#thePicturePage .separation { visibility: hidden;}
+	*/
+ul.tabsheet {
+	width: 99%;
+	margin-left:0;
+	}
+
+.thumb p { margin-top: 2px; ;}
+
+/* remove background since it is generated twice in IE7 */
+#qs {background: none !important;}
+
+/* For IE, we use the background method because of margins between marker and text */
+#menubar DD UL { /*border: 1px solid red; */margin-left: 5px;}

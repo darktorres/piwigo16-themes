@@ -1,0 +1,62 @@
+Thème Hpsam-Wood
+================
+
+Description
+-----------
+
+C'est un thème sur le bois pour le template yoga.
+
+Auteur
+------
+
+Sylvain LECONTE 
+Site web : http://leconte-sylvain.hpsam.info/
+
+J'ai crée ce thème pour la partie album de http://sufvercors.free.fr.
+
+Installation
+------------
+
+- Téléchargez la version compatible avec votre installation de PhpWebGallery
+- Décompressez le zip
+- Copier le répertoire "wood" dans le répertoire "template/yoga" de votre installation de PhpWebGallery
+- Une fois présent dans le répertoire du template yoga, les utilisateurs pourront le choisir
+
+Compatibilité
+-------------
+
+           pwg_theme_hpsam_wood
+          ------------------
+          | 1|2|3|4|5|
+          +------|----------
+PWG 1.4.0 | x|x|x| 
+PWG 1.4.1 | x|x|x| 
+PWG 1.5.0 |      |x|
+PWG 1.5.1 |      |x|
+PWG 1.6.0 |        |x|
+PWG 1.6.1 |        |x|
+
+Changement
+----------
+
+2006-07-24  Version 5
+~~~~~~~~~~~~~~~~~~~~~
+ * adaptation du template pour la version 1.6
+ 
+2005-11-18  Version 4
+~~~~~~~~~~~~~~~~~~~~~
+ * adaptation du template pour la version 1.5.0
+
+2005-05-22  Version 3
+~~~~~~~~~~~~~~~~~~~~~
+ * déplacement de la description de la catégorie au dessus des miniatures
+ * ajout des liens de navigations entre la description et les miniatures
+
+2005-05-16  Version 2
+~~~~~~~~~~~~~~~~~~~~~
+ * Correction d'un bug avec le chemin de "arrow_select.gif" dans "admim/infos_images.tpl"
+
+2005-05-01  Version 1
+~~~~~~~~~~~~~~~~~~~~~
+ * première version
+ * compatible avec PhpWebGallery 1.4.0

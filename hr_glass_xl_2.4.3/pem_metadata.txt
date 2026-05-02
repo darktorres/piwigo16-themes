@@ -1,0 +1,4 @@
+File automatically created from SVN or Git repository.
+
+URL: https://github.com/flop25/hr_glass_xl/ 
+Revision: 42703142ce8137314661b7a3dec355d850f6107a (Tue Jan 25 20:01:47 2022 +0100)

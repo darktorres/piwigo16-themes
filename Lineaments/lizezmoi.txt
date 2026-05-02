@@ -1,0 +1,5 @@
+le répertoire linéaments est à placer dans 
+"votre install de piwigo"/template/yoga/theme/
+
+le fichier local-layout.css est à placer dans 
+"votre install de piwigo"/template/yoga

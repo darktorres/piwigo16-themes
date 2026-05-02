@@ -1,0 +1,4 @@
+File automatically created from SVN or Git repository.
+
+URL: https://github.com/flop25/Pure_default 
+Revision: 36389baf7753ffc660aa37e9f119e551e16bebd3 (Tue Dec 28 16:21:19 2021 +0100)

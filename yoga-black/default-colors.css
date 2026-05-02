@@ -1,0 +1,166 @@
+BODY {
+	color:#e3e2e2; /* dimgray */
+    /*color:#111111;*/
+    background: #000000;
+}
+
+H1 {
+    color: #e3e2e2; /*titre PhpWebGallery demonstration site*/
+    background: transparent;
+}
+
+H2 {
+    color: #e3e2e2; /*Accueil*/
+    background: #424242;
+}
+
+H3 {
+    color: #ff0000;
+    background: #000000;
+}
+
+A {
+    color: #e3e2e2; /*textes du menu droit + Catégories+titre des galleries + lien pwg*/
+    background: transparent;
+}
+
+A:hover {
+    color: #e2ee5c;
+}
+
+
+.pleaseNote {
+    background: #424242;
+    color: #e2ee5c;
+    padding: 1ex;
+    font-weight: bold;
+}
+
+#imageHeaderBar {
+    background: #424242; /*barre de titre de l'image - affichage image*/
+}
+#imageToolBar {
+    background: #424242; /*barre des outils - affichage image*/
+    border: 1px solid #424242;
+}
+#imageToolBar * {
+    background: inherit;
+}
+
+#imageToolBar A, #imageToolBar A:hover {
+    border-bottom: none;
+}
+#imageToolBar A:hover {
+    background: #666666; /*barre des outils - affichage image - surlignage de l'outil*/
+}
+
+#theImage IMG {
+    border: 3px solid #424242; /*entourage intérieur de l'image*/
+}
+A.navThumb, A.navThumb:hover {
+    border-bottom: none;
+}
+
+
+#content {
+    border: 1px solid #424242; /*entourage du cadre des vignettes*/
+    background:#000000;
+}
+
+#content H3 {
+    text-align: center;
+}
+
+#content UL.thumbnail IMG {
+    border: 1px solid #ff0000;
+}
+
+/* So that non-links are slightly greyed out */
+#content .navigationBar {
+    color: #e3e2e2;
+}
+#content .pageNumberSelected {
+    color: #666666;
+}
+
+
+#menubar DL {
+    border: 1px solid #424242;
+    background: #000000; /*cadre menu gauche*/
+}
+
+#menubar DT {
+    color: #cccccc;
+    background: #424242; /*titres menu gauche*/
+}
+
+#menubar DD {
+    background:#000000; /*fond liens menu gauche*/
+}
+
+/* User comments */
+#content DIV.comment {
+  border: 1px solid gray;
+}
+
+#content DIV.comment  A.illustration IMG {
+  border: 1px solid gray;
+}
+
+#comments DIV.comment BLOCKQUOTE {
+    border: 1px solid #666666;
+    border-left: 2px solid #666666;
+    background-color: #424242;
+}
+
+/* Tables & forms */
+.throw {
+	background-color: #424242;
+}
+input, select, textarea {
+	color:white;
+	background-color: #666666;
+        border: 1px solid #424242;
+}
+
+.errors { /* Errors display */
+  color: red;
+  background-color: #ffe1e1;
+  font-weight: bold;
+  text-align: left;
+  margin: 5px;
+  border: 1px solid red;
+  background-image: url(admin/images/errors.png);
+  background-repeat: no-repeat;
+  background-position: top right;
+  padding: 10px 50px 10px 10px;
+}
+
+.errors ul li
+{
+  font-weight: normal;
+}
+
+/**
+ * Informations box in administration
+ */
+.infos {
+  text-align: left;
+  background-color: red;
+  background-image: url(admin/images/infos.png);
+  background-repeat: no-repeat;
+  background-position: top right;
+  color: darkgreen;
+  font-weight: bold;
+  margin: 5px;
+  border:1px solid gray;
+  padding: 10px 50px 10px 10px;
+}
+
+LEGEND {
+  font-style: italic;
+}
+
+FIELDSET {
+  border: 1px solid gray;
+}

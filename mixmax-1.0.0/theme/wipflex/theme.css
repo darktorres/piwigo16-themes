@@ -1,0 +1,350 @@
+/**
+ * WIPFLEX Theme for MIXMAX Template
+ * For Phpwebgallery 1.7
+ * Author: Mathias MICHEL
+ *
+ **/
+
+/**
+ * Color scheme (Remember #6699cc = #69c)
+ * - background, hover links : #200;
+ * - shiny borders, links : #d70;
+ * - borders, title backgrounds :#633;
+ * - fields background : #999;
+ * - between backgrounds and borders : #422;
+ * */
+
+/* LAYOUT TO REVERT MENU */
+#content {
+	margin: 2em 20em 10px 1em !important;
+}
+
+BODY#theAdminPage #content {
+  margin-right: 14.5em !important;	/* = #menubar width + 2em */
+  margin-left: 1em;
+}
+
+
+#menubar {
+    position: absolute;
+    right: 0;
+    margin: 2em 1em 10px 0;
+}
+
+/* END OF REVERT MENU */
+
+BODY, INPUT[type="submit"], INPUT[type="reset"] { font-family: Georgia, Garamond, serif;}
+
+BODY, #the_page  { background-color: #200; }
+
+BODY {
+	color: #633;
+}
+
+
+/* LINKS handling */
+A:hover { color: #633; }
+A { color: #d70;}
+
+H2, #menubar DT, .throw, #imageHeaderBar,
+.titrePage, #hmenu UL , .tabsheet li
+{ background-color: #633; color : #200; }
+
+H2 A, #menubar DT A, .throw A, #imageHeaderBar A,
+.titrePage A, #hmenu UL  A, .tabsheet li A
+{ border-bottom: 1px dashed #200;}
+
+H2 A:hover, #menubar DT A:hover, .throw A:hover, #imageHeaderBar A:hover,
+.titrePage A:hover, #hmenu UL  A:hover, .tabsheet li A:hover
+{ color : #200; }
+
+#copyright A, .navigationBar A
+{ border-bottom: 1px dashed #d70;}
+
+
+/* FORMS #####################################################################*/
+
+FIELDSET, INPUT, SELECT, TEXTAREA {
+  border: 1px solid #633;
+}
+
+INPUT, SELECT, TEXTAREA { background-color: #999; }
+
+input[type="text"], select, textarea
+{
+  color: #633;
+}
+
+input.submit[type="reset"],
+input.submit {
+  background-color: #633; /* !important;*/
+	color: #200; /* !important;*/
+  border-color: #d70;
+}
+
+* { outline: none; }
+
+/* GLOBALS ###################################################################*/
+
+H1 { font-weight: bold; letter-spacing: 0.2em; }
+
+
+/* ALL PAGES, ADMIN INCLUDED */
+.navigationBar {  color: #d70; }
+.navigationBar A { font-style: italic;}
+.pageNumberSelected { font-weight:bold; font-size:larger; }
+
+.illustration A { border: 0px;} /* thumbnails as icons */
+
+/* heading alerts */
+.pleaseNote {
+  color: #200;
+  font-weight: bold;
+	background-color: #d70;
+  padding: 1em;
+}
+
+.pleaseNote + .pleaseNote { padding-top:0 }
+
+.header_msgs {
+	border-color: #d70;
+ 	background-color: #999;
+}
+.header_notes {
+	background-color: #999;
+}
+
+/****** SPECIFIC ***********/
+/* identification layout */
+#mbIdentification { padding-top: 2px;}
+
+#mbIdentification FORM BR { display: none !important; }
+#mbIdentification {width: 90%;margin:0; vertical-align: top}
+#mbIdentification INPUT, #mbIdentification A  {margin:0; vertical-align: middle;}
+
+/* logged in values */
+#mbIdentification > A:before { content: "\2248\A0";}
+#mbIdentification #welcome {
+	font-weight: bold;
+}
+/* logged out values */
+#mbIdentification LABEL + A {display:inline; float:right; margin-left: 5px;}
+#mbIdentification label {margin-right: 1px; font-size: smaller;  }
+#mbIdentification input[type=submit] { height: 1.3em; font-size: 0.9em; margin-top: 0;}
+#mbIdentification .button{margin: 0px auto; padding: 0px auto;}
+/** END logged out values */
+
+
+
+
+#menubar DT {
+  text-align: right;
+  padding-right: 15px;
+}
+
+#hmenu {
+	white-space: nowrap;
+	text-align: center !important;
+ 	margin: 1em auto 2em;
+}
+
+#hmenu UL {
+	display:inline;
+	padding: 8px 10px;
+	white-space: nowrap;
+	font-weight : bold;
+	clear:both;
+}
+
+#hmenu UL LI {
+	text-align: center;
+}
+
+#quicksearch { display:inline;}
+#qsearchInput {
+	border: 2px solid #d70;
+	background-color: #200;
+	color: #633;
+	font-style: italic;}
+
+
+#menubar DD { border: 1px solid #633;}
+#menubar DT, #menubar DT A {
+  color: #d70;
+  font-weight: bold;
+}
+
+#menubar DT A:hover {
+  color: #200;
+  font-weight: bold;
+}
+
+#menubar DD, #menubar DD A {
+	color: #633;
+}
+
+#menubar .icon { vertical-align: bottom;}
+#menubar .selected UL LI A {font-weight: bold;}
+#menubar .selected > A { color: #d70; }
+
+.totalImages SPAN {
+	border: 1px dashed #633;
+	font-weight: bold;
+	padding: 2px;
+}
+
+#content, DIV.content {
+  border: 1px solid #633;
+  padding: 0px;
+
+}
+
+.titrePage #cal_title {
+	border-top: 1px dotted #200;
+}
+
+.titrePage .categoryActions SELECT, .calendarViews SELECT {
+	background-color: #200;
+	color: #633;
+	border:1px inset #d70;
+}
+
+
+/* Categories */
+div.thumbnailCategory:hover { background-color: #422; }
+
+div.thumbnailCategory, div.thumbnailCategory .description  {padding-top:0 !important;}
+div.thumbnailCategory .description p {  /* images count */
+  font-style: italic;
+}
+div.thumbnailCategory .description p + p { /* text description */
+  font-style: normal;
+}
+div.thumbnailCategory .description h3 { /* category name */
+	border-bottom: 1px dashed #633;
+	border-left: 1px dashed #633;
+	margin: 0 !important;
+	padding: 2px;
+}
+
+
+#content > DIV.additional_info {
+	font-style: italic;
+  background-color: #999;
+	border-top: 1px dashed #d70;
+}
+
+/* CALENDAR */
+.calForeDate {color: #d70;}
+TD.calDayCellEmpty,
+SPAN.calItemEmpty { color: #633; }
+.calBackDate { color: #000; }
+
+SPAN.calItem, SPAN.calItemEmpty { border: 1px solid #633; }
+TD.calDayCellEmpty, TD.calDayCellFull { border: 1px solid #633;}
+
+
+/* THUMBNAILS */
+.thumb {
+ 	border: 1px solid #d70;
+}
+
+.thumb:hover { border: 1px dotted #633; background-color: #422;}
+.thumb p { margin-top: 5px; padding-top: 2px; border-top: 1px dashed #d70; }
+.thumb p + p { border: none; line-height:0.9em; margin-bottom:5px;}
+
+
+/******* PICTURE ************************/
+/* BARS LAYOUT */
+.navButtons, #imageHeaderBar, .randomButtons {
+ 	margin-left: 0 !important;
+ 	margin-right: 0 !important;
+}
+
+.randomButtons {
+	text-align: right;
+	padding-right: 30px !important;
+	font-size: large ; /* same size as #imageHeaderBar .title  */
+}
+
+.navButtons {
+ margin-top:0 !important;
+}
+
+/* BAR DESIGN */
+#imageHeaderBar { margin-top:0;}
+#imageHeaderBar .title {
+	font-size : large;
+	font-weight: bold;
+}
+
+DIV.navButtons A, DIV.randomButtons A {	padding: 0 2px; }
+
+.navButtons, .randomButtons { /* like #imageHeaderBar */
+  background-color: #633;
+}
+
+
+.showlegend {
+	border-left: 2px solid #633;
+}
+
+.comment { border-top: 1px solid #633;}
+.comment BLOCKQUOTE {
+	margin-top: 5px !important;
+	background-color: #999;
+	border: 1px solid #633;
+}
+
+.navThumb IMG{ background-color: #633 !important; border-color: #d70;}
+.navThumb:hover IMG{ background-color: #d70 !important; border-color: #633;}
+
+
+/* ###########################################################################*/
+
+/* ADMIN SPECIAL */
+
+#theAdminPage .titrePage {
+	background-color : transparent;
+	border-bottom: 2px solid #633;
+	padding-bottom:0;
+	}
+
+  #theAdminPage .titrePage H2 { margin-bottom:0;}
+.tabsheet { margin-top: 10px!important; padding-right: 0 !important;margin-right:0 !important;}
+
+.tabsheet li {
+	border: 2px solid #633 !important;
+	margin-bottom: -2px !important;
+	padding-bottom: 4px !important;
+}
+
+.tabsheet li.selected_tab {
+	background-color: #d70;
+}
+
+.tabsheet li.selected_tab A {
+	color: #200;
+}
+
+#theAdminPage H3 {
+	border-bottom: 2px solid #d70;
+	padding-bottom: 2px;
+}
+
+#theAdminPage .titrePage  H3 {
+	color: #633;
+}
+
+
+.bottomButtons { border-top: 1px solid #633; padding-top: 5px;}
+
+#theAdminPage .doubleSelect H3 { background-color: transparent;}
+
+.virtual_cat { background-color: #422;}
+
+#theAdminPage .thumb p { /* checkboxes in caddie */
+	border: none;
+}
+
+.row1  { background-color: #422; }

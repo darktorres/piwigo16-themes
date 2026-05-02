@@ -1,0 +1,31 @@
+/* $Id: fix-ie7.css 1912 2007-03-16 06:30:07Z rub $ */
+/* fix IE with another layout for thumbnails */
+
+.tabsheet li {
+  border-radius: 12px 12px 0px 0px;	/* round corners with CSS3 compliant browsers */
+}
+
+INPUT[type="checkbox"], INPUT[type="radio"] {
+	background-color : transparent !important;
+	border: none !important;
+	height: 1em;;
+	padding-bottom:0 !important;
+}
+#mbIdentification INPUT.submit { height: 20px !important;}
+
+.thumb p { margin-top: 2px; ;}
+
+/* remove background since it is generated twice in IE7 */
+#hmenu UL {padding : 2px !important;}
+
+#qsearchInput {margin: 0 !important;}
+
+#menubar DD UL { margin-left: 5px;}
+
+#thePicturePage .infoDiv { border: 1px solid transparent;}
+
+ul.tabsheet {
+	width: 99%;
+	margin-left:0;
+	}
+

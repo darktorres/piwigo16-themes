@@ -1,0 +1,5 @@
+ 78  28   0	Sombre		 4e1c00
+255 213  87	Jaune		 ffd557
+218 124  37	Orange		 da7c25
+255 145  43	Orange clair ff912b
+162  41   0 Rouille		 a22900

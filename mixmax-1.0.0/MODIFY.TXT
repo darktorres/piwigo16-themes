@@ -1,0 +1,118 @@
+ADD/MODIFY in template-common/default-layout.css :
+#content DIV.comment BLOCKQUOTE {
+  margin-left: 200px;		/*maximum thumbnail width + ~50px */
+}
+#content DIV.comment .commentInfo {
+	margin-left: 180px;   /*maximum thumbnail width + ~30px */
+}
+
+TPL from yoga:
+comments.tpl : added horizontal menu, change commentHeader to commentInfo to
+							 ensure consistency between picture page and comment page
+							 remove style from comment buttons (delete and validate)
+header.tpl: removed default-colors.css
+	added identification blocks
+	LANG: $lang['remember_me'] devient 'auto ?'
+index.tpl:
+	added hmenu block from menubar
+	added id cal_title to h2 for calendar type.
+	Turning buttons into select, adding blank li after SELECT to maintain its vertical margin
+	Moving recent elements filtering
+	LANG: creation de :
+				$lang['navigate_with_order'] ="Naviguer par catégorie avec un tri:"
+				$lang['content_from_here'] ="Voir tout le contenu à partir d'ici:"
+				modification de :
+				$lang['mode_created_hint'] = 'En calendrier par date de création';
+				$lang['mode_flat_hint'] = 'D'un seul bloc';
+				$lang['mode_normal_hint'] = 'En vue normale';
+				$lang['mode_posted_hint'] = 'En calendrier par date d\'ajout';
+				$lang['start_filter_hint'] = 'Seulement les éléments récents';
+				$lang['stop_filter_hint'] = 'Tous les éléments';
+				
+
+menubar.tpl: removed specials, Menu and identification
+picture.tpl:
+ 	changed toolbar layout
+  add a class to the <p> of description
+  reorder the tableInfo layout
+  modification de $lang['%.2f (rated %d times, standard deviation = %.2f)'] =
+	 '%.2f <span class="techinfo">(rated %d times, standard deviation = %.2f)</span>'
+	add div in <blockquote> comment
+	removed style for delete comment button, removed enclosing <p>, put it in commentinfo (same struct as comments.tpl)
+	Comment the javascript call to get numbers instead of nice rate buttons.
+	<!-- BEGIN favorite -->
+  <a href="{favorite.U_FAVORITE}" title="{favorite.FAVORITE_HINT}"><img src="{favorite.FAVORITE_IMG}" class="button" alt="{favorite.FAVORITE_ALT}"></a>
+<!-- END favorite -->
+picture_content.tpl: add a class to the <p> of HD
+
+search.tpl : added horizontal menu
+thumbnails.tpl : redone all.
+upgrade.tpl: added BODY {background-color: #ffc;} for fun.
+
+
+
+admin/cat_list.tpl : added div titrePage.
+admin/element_set_global.tpl : added div titrePage.
+		change the way thumbnails are shown
+admin/element_set_unit.tpl : added div titrePage.
+admin/group_perm.tpl : added div titrePage.
+admin/intro.tpl : added div titrePage.
+admin/picture_modify.tpl : added div titrePage.
+admin/configuration.tpl : added missing labels
+admin/notification_by_mail : deep refactoring for display (use syntax from config).
+admin/permalinks.tpl : CRLF before checkbox.
+admin/rating.tpl : added div titrePage.
+admin/user_perm.tpl : added div titrePage.
+admin/plugins.tpl : remove .table2 class
+
+CSS
+
+admin/default-layout.css : added "!important" to the color of .pwgmenu a
+	added id field of nbm.tpl for .property.
+	added h4 indent
+	remove border color to .table2
+	applying #content margin to .content
+
+default-layout.css: contains most stuff imported from yoga template
+FORM.properties SPAN.property {
+  line-height: 1em;
+}
+for multi-line labels (eg tips in nbm)
+
+
+======================
+ADMIN HEADERS
+
+advanced_feature.tpl      titrePage > h2
+cat_list.tpl              h2 + h3
+cat_modify.tpl            titrePage > H2 ++ h3
+cat_move.tpl              titrePage > h2
+cat_options.tpl           titrePage > H2 + TABSHEET
+cat_perm.tpl              titrePage > H2 ++ h3
+comments.tpl              titrePage > H2 + TABSHEET ++ h3
+configuration.tpl         titrePage > H2 + TABSHEET
+double_select.tpl         //
+element_set_global.tpl    h2 + h3
+element_set_unit.tpl 			h2 + h3
+group_list.tpl            titrePage > h2
+group_perm.tpl            h2
+history.tpl 							titrePage > H2 + TABSHEET
+intro.tpl 								h2
+maintenance.tpl        		titrePage > h2
+notification_by_mail.tpl	titrePage > H2 + TABSHEET
+permalinks.tpl         		titrePage > h2
+picture_modify.tpl 				titrePage > h2
+plugin.tpl             		titrePage > h2 ++ {PLUGIN_ADMIN_CONTENT}
+Plugins.tpl 							titrePage > h2
+profile.tpl            		titrePage > h2 ++ {PROFILE_CONTENT}
+rating.tpl             		h2
+site_manager.tpl       		titrePage > h2
+site_update.tpl        		titrePage > h2 ++ h3
+stats.tpl              		titrePage > H2 + TABSHEET
+tabsheet.tpl           		//UL
+tags.tpl               		titrePage > h2
+thumbnail.tpl          		titrePage > h2
+upload.tpl             		titrePage > H2 + TABSHEET ++ h3
+user_list.tpl          		titrePage > h2
+user_perm.tpl          		h2
+ws_checker.tpl            titrePage > h2

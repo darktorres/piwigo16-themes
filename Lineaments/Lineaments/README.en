@@ -1,0 +1,23 @@
+MontBlanc Theme for the yoga template of PhpWebGallery
+based on hk-3 theme by chrisaga
+
+Author : Saïmon / saimon.org
+
+Version : 1.0.2
+
+Menu : drop-down menu horizontal
+
+Icons : use of Tango icons, under Creative Commons Attribution-ShareAlike 2.5 licence 
+http://tango-project.org/
+
+Note: the theme is for PWG 1.7
+A second header image is available in "img" directory
+
+To add a menu on the top of the page, add the following code at the end of header.tpl:
+<div id="menu">
+	<ul>
+	<li><a href="#">Link 1</a></li>
+	<li><a href="#">Link 2</a></li>
+	<li><a href="#">Link 3</a></li>
+	</ul>
+</div>

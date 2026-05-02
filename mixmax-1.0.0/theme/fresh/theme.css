@@ -1,0 +1,525 @@
+/**
+ * FRESH Theme for MIXMAX Template
+ * For Phpwebgallery 1.7
+ * Author: Mathias MICHEL
+ *
+ **/
+
+/**
+ * Color scheme (Remember #6699cc = #69c)
+ * - dark blue : #369;
+ * - blue : #69c;
+ * - clear blue: #6cf;
+ * - lime green: #cf0;
+ * - orange: #e90;
+ * - pale green :   #E6F5C0
+ * */
+
+
+/******************************************************************************/
+/* NEW Thumbnails layout */
+.thumb {
+ 	border: 1px solid #ec4;
+}
+.thumb:hover { border: 1px dotted #6cf; background-color: #cf0;}
+
+.thumbLegend .techinfo { margin-top: 0;}
+
+
+BODY, H3, DT, H2, A, legend, .titrePage  { color: #6cf; }
+
+h1 { /* customize header */
+	font-weight: bold;
+	letter-spacing: 0.2em;
+	color: #369;
+}
+
+BODY, #the_page { background-color: #E6F5C0; }
+
+#content {
+  border: 1px solid #6cf;
+  padding: 0px;
+  background-color: #f5f5f5;
+}
+
+/*A, legend { color: #6cf; }*/
+A:hover { color: #c60; }
+
+A, A:hover { border: 0px; text-decoration: none; }
+
+
+
+/* Comment if background image should underlap identification block */
+#theHeader { margin-right: 150px;}
+
+
+/* Menubar */
+#menubar {
+  text-decoration: none;
+  border: 1px solid #6cf;
+}
+
+#menubar DL {
+	background: #ffc;
+}
+
+#menubar DL { border-top: 1px solid #6cf;}
+#menubar DL:first-child {border-top: none;}
+
+#menubar DT {
+  background: #ffc url(images/lux-g.png) no-repeat center left ;
+  margin-left: 0.5em;
+  text-align: center;
+  border: 0px;
+}
+
+#menubar DD {
+	background: #f5f5f5 url(images/lux-b.png) repeat-x top;
+	border-bottom: 1px solid #f5f5f5;
+	padding-top: 0.5em;
+}
+
+#menubar DD UL LI {
+	list-style-image : url("images/luxd-g.png");
+	font-variant: Small-caps;
+}
+
+#menubar DT, #menubar DT A {
+  color: #6cf;
+  font-weight: bold;
+}
+
+#menubar DT A:hover {
+  color: #e90;
+  font-weight: bold;
+}
+
+
+#menubar DD, #menubar DD A {
+	color: #369;
+}
+
+#menubar DD A:hover { color: #e90;}
+
+#menubar .selected > A { color: #6cf; /*font-weight: bold;*/ }
+#menubar .selected { Background-color: #cf0; }
+
+.totalImages {
+	color: #cf0;
+	background: #6cf;
+	margin-left: 40% !important;
+}
+
+#menubar IMG.icon {
+	width : 14px !important;
+	height: 14px !important;
+	vertical-align: middle;
+	}
+
+
+/*#####################################################*/
+
+#mbIdentification, #mbIdentification A {
+	color : #6cf;
+}
+#mbIdentification A:hover {
+	color : #ec4;
+}
+
+#mbIdentification #welcome {
+	font-weight: bold;
+}
+#mbIdentification INPUT[type="checkbox"],
+#mbIdentification INPUT[type="text"],
+#mbIdentification INPUT[type="password"] {
+	color : #69c;
+	background-color: #ffc;
+}
+
+/* layout specific */
+#mbIdentification A {
+	display:block;
+}
+
+
+/*#####################################################*/
+#hmenu, #hmenu A { color : #cf0 ; }
+
+#hmenu UL {
+	background: #6cf;
+	margin-left: 10em;
+}
+
+
+#hmenu UL LI {
+	font-variant: Small-caps;
+	font-weight : bold;
+	background: url(images/luxbl-d-g.png) no-repeat left ;
+}
+
+#hmenu A:hover {color:#ec4;}
+
+#qsearchInput {
+	border: 2px solid #ec4;
+	color : #6cf;
+	background-color: #ffd;
+	font-style: italic;
+}
+
+/* UNCOMMENT IF YOU WANT THE HORIZONTAL MENU WITH SPECIAL CATS
+#content  UL.imenu {
+	background: #f5f5f5 url(images/lux-b.png) repeat-x bottom;
+}
+
+#content UL.imenu LI {
+	font-variant: Small-caps;
+	font-weight : bold;
+	background: url(images/luxbl-d-g.png) no-repeat left ;
+}
+*/
+
+
+#copyright {
+	margin-right: 30%;
+	padding-right: 3%;
+	color: #cf0;
+	background: #6cf  url(images/luxbl-d-g.png) no-repeat 99% 50%   ;
+	font-weight: bold;
+	text-align: right;
+	}
+#copyright A[href] {color: #cf0; border-bottom: 1px dashed #cf0;}
+
+/* ALL PAGES, ADMIN INCLUDED */
+.navigationBar { font-style: italic; color: #e90; }
+.navigationBar A { color: #e90; border-bottom: 1px dotted #e90;}
+.navigationBar A:hover { color: #369; border-color: #369; }
+.pageNumberSelected { font-weight:bold; font-size:larger; }
+
+
+.illustration A { border: 0px;} /* thumbnails as icons */
+
+
+
+/* Content various titles */
+#content .titrePage H2 A { color: #6cf; }
+#content .titrePage H2 A:hover { color: #e90; }
+
+#content .titrePage {
+  background: #ffc url(images/lux-b.png) repeat-x bottom;
+  padding-left: 12px !important;
+  padding-bottom: 5px !important;
+}
+
+#content H2 {
+  background: #ffc url(images/lux-g.png) no-repeat left;
+  border: 0px;
+  color : #6cf;
+  font-weight:bold;
+  letter-spacing: 0.02em;
+  text-indent: 1.2em;
+}
+
+#content .titrePage .categoryActions li A {
+	color: #6cf;
+}
+
+
+/* Categories */
+div.thumbnailCategory {
+  border-color: #6cf;
+  background-color: #ffd;
+}
+
+div.thumbnailCategory:hover { background-color: #cf0; }
+
+div.thumbnailCategory .description p {  /* images count */
+  color: #6cf;
+}
+div.thumbnailCategory .description p + p { /* text description */
+  color: #69c;
+}
+div.thumbnailCategory .description h3 { /* category name */
+  background-color: #6cf;
+	text-align:right;
+}
+
+div.thumbnailCategory h3 A { color: #cf0;}
+
+div.thumbnailCategory h3 a:hover { color: #369;}
+
+div.thumbnailCategory h3:active { background-color: #e90;}
+div.thumbnailCategory h3:active A { color: #6cf !important;}
+
+#content > DIV.additional_info {
+	color: #369;
+	font-style: italic;
+  background-color: #ffc;
+	border-top: 1px dotted #6cf;
+}
+
+
+
+/*******************************************************************
+ * PICTURE
+ ******************************************************************/
+#thePicturePage #theHeader { margin-right: 0px; border-color: transparent ; }
+#thePicturePage #theHeader p { display:none }
+#thePicturePage #hmenu { display:none; }
+
+#imageHeaderBar {
+	color: #cf0;
+ 	background: #6cf url(images/luxbl-d-g.png) no-repeat 5px;
+	font-weight: bold;
+	line-height: 25px;
+	/*height: 25px;*/
+}
+
+#imageHeaderBar A, SPAN.count, SPAN.title  { color: #cf0; }
+#imageHeaderBar A { border-bottom: 1px dotted #cf0;}
+#imageHeaderBar A:hover { color: #ec4; }
+
+SPAN.title {
+	font-size: large;
+	font-weight: normal;
+}
+
+/* Bloc boutons à droite (picture.html)*/
+DIV.randomButtons {
+	background-color: #6cf;
+	line-height: 25px;
+	vertical-align:baseline;
+	text-align: left;
+	text-indent: 10px;
+}
+
+DIV.navButtons {
+	border: 1px solid #6cf;
+	background-color: #ffc;
+	padding: 3px 5px 0px ;
+}
+
+DIV.navButtons A, DIV.randomButtons A {	padding: 0 2px; }
+
+.navThumb IMG{ background-color: #ec4 !important; border-color: #6cf;}
+.navThumb:hover IMG{ background-color: #6cf !important; border-color: #ec4;}
+/*
+A.navThumb, A.navThumb:hover,
+A.navButton, A.navButton:hover {
+  border-bottom: none;   /* if you set a border-bottom to anchors * /
+} */
+
+#theImage IMG {border-color: #6cf; background-color: #cf0;}
+
+#thePicturePage #comments H2 {
+	padding-left: 25px;
+ 	background: #6cf  url(images/luxbl-d-g.png) no-repeat 5px;
+  color: #cf0;
+}
+
+#theImage .showlegend {
+	border: 1px dashed #ec4;
+	background-color: #ffc;
+	color: #69c;
+}
+
+#thePicturePage .infoTable A { text-decoration : underline;}
+#thePicturePage .infoTable, #thePicturePage .infoTable A,
+#thePicturePage .infoDiv, #thePicturePage .infoDiv A { color: #69c;}
+
+
+.rateButton {
+	color: #69c;
+	border:none;
+	background: transparent !important;
+}
+
+.rateButtonSelected {
+	color: #e90;
+}
+
+.techinfo { font-style : italic; font-size: smaller; font-weight: normal}
+.value .techinfo {display:none} /* hide standard deviation note */
+
+
+/* COMMENTS PAGE */
+#theCommentsPage #comments {
+	border-top: 1px solid #6cf;
+	border-bottom: 1px solid #E6F5C0;
+	background-color: #E6F5C0;}
+
+
+
+#comments BLOCKQUOTE {  /* picture and comments.php */
+  border: 1px solid #ec4;
+  border-top: none;
+  background-color: #ffc;
+	color: #69c;
+}
+
+#comments .commentInfo {
+	background-color: #ec4;
+	color: #ffc;
+}
+
+#comments .userCommentDelete {
+	padding: 0 5px;
+}
+#content DIV.comment A.illustration IMG {
+  border: 1px solid #6cf;
+  background-color: transparent;
+  margin: 3px;
+}
+
+/* Calendar */
+.calForeDate {color: #cf0;}
+TD.calDayCellEmpty,
+SPAN.calItemEmpty { color: #6cf; }
+.calBackDate { color: #000; }
+.calendarBar, .calendarBar A { color: #ec4;}
+.calendarCalBar { color : #69c;}
+
+SPAN.calItem, SPAN.calItemEmpty { border: 1px solid #ec4; }
+TD.calDayCellEmpty, TD.calDayCellFull { border: 1px solid #ec4;}
+
+
+/* SPECIALS */
+label { cursor:pointer }
+.zero { display: none }
+
+
+.pleaseNote {
+  color: #cf0;
+  font-weight: bold;
+	background-color: #6cf;
+  padding: 1em;
+}
+
+.pleaseNote + .pleaseNote { padding-top:0 }
+
+.header_msgs {
+	border-color: #cf0;
+ 	background-color: #ffc;
+}
+.header_notes {
+	/*border-color: #844;*/
+ 	background-color: #ffc;
+}
+
+
+/* FORMS ####################################################################################*/
+
+FIELDSET, INPUT, SELECT, TEXTAREA {
+  border: 1px solid #6cf;
+}
+
+INPUT, SELECT, TEXTAREA { background-color: #E6F5C0; }
+FIELDSET { background-color: #ffc /*!important*/; color :#69c;}
+
+input[type="text"], select, textarea
+{
+  color: #369;
+}
+
+input.submit[type="reset"],
+input.submit {
+  background-color: #6cf; /* !important;*/
+	color: #cf0; /* !important;*/
+  border-color: #cf0;
+}
+
+* { outline: none; }
+
+
+/* ###########################################################################*/
+
+/* ADMIN SPECIAL */
+#theAdminPage #content A { color: #e90;}
+#theAdminPage #content { color: #69c;}
+
+
+
+#theAdminPage  #content .titrePage H2 {
+margin-left: 1em; background-color: transparent;
+}
+
+#theAdminPage H3 {
+	margin : 0 10%;
+	padding-top: 4px;
+	padding-bottom : 6px;
+	border: 1px solid #6cf;
+}
+
+
+/* Handling bad formatted titles */
+#content > H2 + H3 {
+	background: transparent url(images/lux-b.png) repeat-x top;
+	padding-top: 10px !important;
+}
+
+#theAdminPage .titrePage H3 {
+	background: transparent url(images/lux-b.png) repeat-x top;
+	padding-top: 10px !important;
+	margin-left: -0.5em; /* the opposite of the left-padding of  #theAdminPage  .titrePage  */
+}
+
+#theAdminPage .doubleSelect H3 { background: transparent;}
+#theAdminPage H3>A {
+	color: #6cf !important;
+	border-bottom: 1px dashed;
+}
+
+#theAdminPage H3>A:hover {color: #e90 !important;}
+
+
+
+.tabsheet { margin-bottom:-1px;margin-top:8px; border:none !important; padding: 0;}
+.tabsheet li.normal_tab { border: 1px solid #cf0; background-color: #6cf; }
+.tabsheet li.normal_tab A { color: #cf0 !important;}
+.tabsheet li.selected_tab { border-color: #cf0; background-color: #cf0; border-top: 2px solid #ec4;}
+.tabsheet li.selected_tab A, .tabsheet li.selected_tab {color: #6cf !important;}
+.tabsheet li A:hover { color: #ec4 !important;}
+
+.tabsheet li, .tabsheet li a, #theAdminPage h3 a {  /* category name */
+  color: #cf0;
+}
+.tabsheet li a:hover {
+  color: #e90;
+}
+
+
+#theAdminPage #content table td { padding: 2px 8px; }
+#theAdminPage .thumb p { /* checkboxes in caddie */
+	margin-top: -1.5em;
+	line-height:1em;
+	text-align:left;
+}
+
+
+
+.virtual_cat { background: #ffd !important; }
+
+#theAdminPage .thumb {
+	background-color: #f5f5f5;
+}
+
+.content TR TD { color: #69c;}
+
+
+/*TABLE.table2 TD , TABLE.table2 TD A { }*/
+.throw { color : #6cf; background-color: #cf0;}
+tr.throw td a { color: #e90; }
+tr.throw td a:focus { color: #800; }
+.row1  { background-color: #ffd; }
+TABLE.table2 { border-color: #6cf; font-style: normal;}
+
+
+#theAdminPage .comment {
+	background-color: #E6F5C0;
+}
+
+/* plugin admin advices */
+.content {
+	background-color: #fff;
+	margin-left: 16.5em !important;
+	border: 1px solid #6cf;
+}

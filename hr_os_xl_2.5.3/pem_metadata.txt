@@ -1,0 +1,4 @@
+File automatically created from SVN or Git repository.
+
+URL: https://github.com/flop25/hr_os_xl/ 
+Revision: 7bf90af33bd424754e0e84d1bdb26c5ad18de3d1 (Tue Jan 25 20:01:41 2022 +0100)

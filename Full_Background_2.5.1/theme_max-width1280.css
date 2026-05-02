@@ -1,0 +1,17 @@
+#theHeader{font-size:10px}
+ul#topnav{font-size:1em}
+span#menu_start{width:40px}
+span#menu_start a{width:35px;margin:0 5px 0 5px}
+span.dd_wrapper,span.cl_wrapper,span.cc_wrapper,span dt{padding:0 6px}
+li.liSub:hover span.dd_wrapper,li.liSub:hover span.cl_wrapper,.activate{padding:0 6px}
+ul#topnav span dt{padding:0 6px}
+#quicksearch input[type=text]{width:150px;height:20px;font-size:11px}
+#search{width:200px}
+.tf_thumbs{top:180px}
+.tf_thumbs img{width:250px;height:180px}
+.tf_next, .tf_prev{top:200px;right:330px}
+.tf_content h2{font-size:40px}
+.infor h2{font-size:20px}
+.tf_content .infor{padding:10px;width:400px;line-height:20px;height:50px}
+.tf_fullscreen{top:40px;right:40px}
+.tf_content{top:370px}

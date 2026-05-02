@@ -1,0 +1,215 @@
+
+/* ---- Themes colors ---- */
+.gcText { color: #DEDEDE; }                 /* used for text */
+.gcText2 { color: #DEDEDE; }                /* used for table header */
+.gcText3 { color: #0088EE; }                /* used for tabs text */
+.gcTextInput { color:#333333; font-family:monospace; }             /* used for inputs */
+.gcLink { color: #0088EE; }                 /* used for link */
+.gcLinkHover { color: #F07D00; }            /* used for link */
+.gcBgPage { background-color: #000000; }               /* used for page background */
+.gcBgTabSheet { background-color: #101010; }           /* used inside tabsheet & menu */
+.gcBgTableRow1 { background-color: #000000; }            /* used in for tables rows background */
+.gcBgTableRow2 { background-color: #101010; }            /* used in tables rows & some widgets background */
+.gcBgInput { background-color:#F0F0F0; }                      /* used for inputs */
+.gcBorder    { border: 1px solid #FFFFFF; }            /* used for borders */
+.gcBorder2   { border: 1px solid #FFFFFF; }            /* used for widgets borders */
+.gcBorderInput { border: #303030; }           /* used for inputs */
+.cPnDisabled { cursor:default; color:#666666; }
+.pnInactive:hover { background:#606060; color:#F0F0F0; }
+.pnActive { background:#303030; color:#F0F0F0; font-weight:bold; }
+
+.ui-datepicker, .ui-category-selector, .ui-category-selector-list,
+.ui-tag-selector-list, .ui-tag-selector-input {
+  background-color:#F0F0F0;
+  color:#333333;
+  border-color:#101010;
+}
+.ui-datepicker-title { color:#f0f0f0; font-weight:bold; }
+.ui-datepicker td:hover { background-color:#606060; color:#f0f0f0; }
+.ui-datepicker td.ui-datepicker-current-day { background-color:#303030; color:#f0f0f0; }
+.ui-category-selector-arrow {
+  background-image: url("./../icon/buttons_gpc.png");
+  background-position: -30px -30px;
+  background-repeat: no-repeat;
+  border: 0 none;
+  border-radius: 2px 2px 2px 2px;
+}
+.ui-category-selector-arrow:hover {
+  background-position: -30px -15px;
+}
+.ui-category-selector, .ui-category-selector-list { font-family:monospace; }
+li.ui-category-selector-item:hover, li.ui-tag-selector-list-item:hover { background-color:#606060; color:#f0f0f0; }
+.ui-category-selector-selected-item { background-color:#303030; color:#f0f0f0; }
+li.ui-category-selector-item div { margin:0;}
+li.ui-category-selector-item div.ui-category-selector-name { top:-1px; position:relative;}
+li.ui-category-selector-item div.ui-category-selector-status { margin:1px; }
+#iASECategoryCategory div.ui-category-selector-check {
+  position:relative;
+}
+
+.ui-category-selector-expandable-item { background-image:url(./../icon/asearchengine/expand_b.png); }
+.ui-category-selector-collapsable-item { background-image:url(./../icon/asearchengine/collapse_b.png); }
+.ui-category-selector-expandable-item:hover, .ui-category-selector-selected-item.ui-category-selector-expandable-item { background-image:url(./../icon/asearchengine/expand.png); }
+.ui-category-selector-collapsable-item:hover, .ui-category-selector-selected-item.ui-category-selector-collapsable-item { background-image:url(./../icon/asearchengine/collapse.png); }
+li.ui-category-selector-item div.ui-category-selector-check { background-image:url(./../icon/asearchengine/check_notchecked.png); }
+li.ui-category-selector-selected-item div.ui-category-selector-check { background-image:url(./../icon/asearchengine/check_checked.png); }
+
+
+.ui-tag-selector-list, .ui-tag-selector-input { font-family:monospace; }
+.ui-tag-selector-text {
+  font-style:italic;
+  font-size:80%;
+  border-top:1px dotted #101010;
+  background:#F0F0F0;
+  color:#333333;
+}
+.ui-tag-selector-selected-tag-list li.ui-tag-selector-selected-tag {
+  background:#0088EE;
+  color:#F0F0F0;
+  margin-top:0px;
+  padding-bottom:1px;
+  padding-top:1px;
+}
+.ui-tag-selector-highlight {
+  color:#0088EE;
+  font-weight:bold;
+  background:#DEDEDE;
+}
+
+.ui-dialog {
+  -moz-border-radius:8px 8px 4px 4px;
+  -webkit-border-radius:8px 8px 4px 4px;
+  -khtml-border-radius:8px 8px 4px 4px;
+  border-radius:8px 8px 4px 4px;
+}
+.ui-dialog-titlebar {
+  display:block;
+  -moz-border-radius:8px 8px 0 0;
+  -webkit-border-radius:8px 8px 0 0;
+  -khtml-border-radius:8px 8px 0 0;
+  border-radius:8px 8px 0 0;
+  padding-left:6px;
+}
+
+.iconSwitchCondition,
+.iconMove,
+.iconEdit,
+.iconDelete {
+  background:url(./../icon/buttons_gpc.png) no-repeat 0 0 transparent;
+}
+
+.iconEdit {
+  background-position:-240px -30px;
+}
+.iconDelete {
+  background-position:-255px -30px;
+}
+.iconMove {
+  background-position:-285px -30px;
+}
+.iconSwitchCondition {
+  background-position:-300px -30px;
+}
+.iconEdit:hover {
+  background-position:-240px -15px;
+}
+.iconDelete:hover {
+  background-position:-255px -15px;
+}
+.iconMove:hover {
+  background-position:-285px -15px;
+}
+.iconSwitchCondition:hover {
+  background-position:-300px -15px;
+}
+
+
+.cbItemMultiple { border:1px solid #606060; }
+.cbItemOverGroup { border:1px dotted #606060; }
+.itemContent { border-left:22px solid #303030; min-height:34px; padding:3px; }
+.cbItem { padding:0px; }
+
+fieldset { margin:3px 18px; }
+#iResultQuery { margin-bottom:0px; }
+div.cbOperatorBg, .cbButtons, .ui-dialog-titlebar,
+.ui-datepicker .ui-datepicker-header { background:url("./../icon/backgd.png") repeat scroll 0 0 #303030; }
+
+.cbItem, .pnInactive, .pnActive {
+  -moz-border-radius:4px;
+  -webkit-border-radius:4px;
+  -khtml-border-radius:4px;
+  border-radius:4px;
+}
+.cbButtons { border:1px solid #000000; }
+.cbButtons:hover {
+  background:#000000;
+  border:1px solid #ffffff;
+  -moz-border-radius:4px;
+  -webkit-border-radius:4px;
+  -khtml-border-radius:4px;
+  border-radius:4px;
+}
+
+input.cRequestCriterions {
+  margin-left:30px;
+  margin-top:10px;
+}
+
+#iMenuCItems ul {
+  background:#000000;
+  border:1px solid #ffffff;
+  -moz-border-radius:0px 4px 4px 4px;
+  -webkit-border-radius:0px 4px 4px 4px;
+  -khtml-border-radius:0px 4px 4px 4px;
+  border-radius:0px 4px 4px 4px;
+}
+#iMenuCItems ul li, .cbButtons:hover #iMenuCText { background:#000000; }
+#iMenuCTitle:hover {
+  -moz-border-radius:4px 4px 0px 0px;
+  -webkit-border-radius:4px 4px 0px 0px;
+  -khtml-border-radius:4px 4px 0px 0px;
+  border-radius:4px 4px 0px 0px;
+}
+
+div#iMenuCaddieBar div#iMenuCaddieItems { z-index:1000; }
+div#iMenuCriterions div#iMenuCItems { margin-left:-1px; margin-top: -1px; }
+
+#iBDTagTags .ui-tag-selector-selected-tag-list {
+  padding-bottom:1px;
+}
+
+.ui-datepicker-next,
+.ui-datepicker-prev {
+  cursor:pointer;
+}
+#ui-datepicker-div div.ui-datepicker-header a.ui-datepicker-next span {
+  left:auto;
+  right:0;
+}
+
+.ui-category-selector-name li.ui-category-selector-selected-cat {
+  background: none repeat scroll 0 0 #0088EE;
+  -moz-border-radius:8px;
+  -webkit-border-radius:8px;
+  -khtml-border-radius:8px;
+  border-radius: 8px;
+  color: #F0F0F0;
+  margin-bottom: 0;
+  margin-top: 0;
+  padding-bottom: 1px;
+  padding-top: 1px;
+}
+
+div.ui-dialog-buttonset {
+  padding-left:2px;
+}
+
+/* AMD specific CSS */
+span.tagName { border-right:1px dotted #666666; }
+#iTagList { border-top:1px solid #101010; }
+#iTagList li:hover { cursor:pointer; background:#606060; color:#f0f0f0; }
+#iTagList.selected, #iTagList li.gcText3 { background:#303030; color:#f0f0f0; }
+div.ruleTypeM, div.ruleTypeM2 { border:0px solid #666666; }
+.error, input.error { background:#FFAAAA; border:1px solid #800000; color:#800000; }
+
+

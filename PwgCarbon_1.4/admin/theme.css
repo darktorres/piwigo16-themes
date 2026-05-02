@@ -1,0 +1,27 @@
+H3.ima{color:#000;font-size:15px}
+H3.imanoir{color: #FFF;font-size:15px}
+tr.ton{margin:10px}
+td.check{text-align:center}
+td.imag{text-align:right;width:100px;height:25px;vertical-align:bottom;line-height:1px}
+th{padding-left:10px;padding-right:10px}
+TABLE{margin-right:0px}
+#style,#option{float:left;padding-left:20px}
+#color{float:right;padding-left:15%}
+#theme{float:left;padding-left:15%}
+#optMenuIdent{width:50%;float:right}
+.check{padding-left:10px}
+* html a:hover{background:none}
+.lytetip{z-index:24;text-decoration:none;outline:medium none}
+.lytetip span{color:#000;position:absolute;top:2em;left:0;padding: 0.5em 0.8em;background:#F4F5FB;border:1px solid #888888;border-radius:5px;box-shadow:1px 2px 3px 0px #949494;opacity:0.95;text-align:left;display:none;width:400px;margin-left:-400px;font: 8pt "Trebuchet MS",Arial,Helvetica,sans-serif!important}
+a.lytetip:hover{border:none}
+.lytetip:hover{z-index:25;text-decoration:none}
+.lytetip:hover span{display:block}
+.lytetip:hover em{font-size:1.2em;font-weight:bold;display:block;padding: 0px 0px 0.6em}
+.lytetip:hover .lbTipImg{border:none;margin:-20px 0 0 -36px;float:left;position:absolute;height:32px;width:32px}
+span.lbCustom{padding: 0.5em 0.8em 0.5em 1.5em!important}
+span.lbIEFix{padding:0.5em 0.8em!important}
+.lytetip .lbInfo{background:#DFDFDF}
+.lytebox  table{border-collapse:collapse;width:400px;font-size:8pt}
+.lytebox th,.lytebox td{border:1px solid black;width:100px;background:#efefef;text-align:center}
+
+

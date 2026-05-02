@@ -1,0 +1,124 @@
+BODY {
+    background-color:           rgb(255, 255, 255);
+    color:                      rgb(0, 0, 0);
+}
+H1, H3, INPUT.rateButtonSelected, H2, #menubar DT {
+    color:                      rgb(0, 0, 0);
+}
+A, INPUT.rateButton {
+    color:                      rgb(95, 95, 95);
+}
+INPUT[type="text"], INPUT[type="password"], INPUT[type="file"], SELECT {
+    border:                     1px solid rgb(185, 199, 171);
+}
+/*_______________________________header______________________________________*/
+#theHeader{
+	margin-bottom:20px;
+}
+#theHeader p {
+    color:                      rgb(95, 95, 95);
+}
+/*_______________________________menu______________________________________*/
+#menubar, #imageToolBar, .header_notes {
+    border-color:               rgb(168, 185, 150);
+    background-color:           rgb(255, 255, 255);
+}
+.dd_wrapper, .cl_wrapper, .cc_wrapper, #menubar dt, #menubar dt a {
+    color:                      rgb(0, 0, 0);
+}
+#nav_wrapper {
+    background:                 none repeat scroll 0px 0px rgb(63, 63, 63);
+    border-bottom:              1px solid rgb(105, 105, 105);
+}
+#topnav .sub, #topnav #loger {
+    background-color:           rgb(228, 228, 228);
+}
+ul#topnav .sub ul li a, ul#topnav #loger ul li a {
+    color:                      rgb(74, 74, 74);
+}
+ul#topnav .sub ul li, ul#topnav #loger ul li, ul#topnav .sub #menuTagCloud div {
+    border-color:               rgb(76, 76, 76);
+}
+#quickconnect {
+    color:                      rgb(117, 117, 117);
+}
+#quicksearch input[type="text"]{
+    border-color:               rgb(185, 199, 171);
+    background-color:           rgb(255, 255, 255);
+}
+/*_______________________________content______________________________________*/
+.thumbnailCategories, .thumbnails {
+    border-color:               rgb(168, 185, 150);
+    background-color:           rgb(255, 255, 255);
+}
+.illustration img {
+    box-shadow:                 8px 8px 4px 0px rgb(218, 218, 218);
+    -moz-box-shadow:            8px 8px 4px 0px rgb(218, 218, 218);
+    -webkit-box-shadow:         8px 8px 4px 0px rgb(218, 218, 218);
+}
+.content .additional_info {
+    background-color:           rgb(255, 255, 255);
+    border-color:               rgb(168, 185, 150);
+}
+.filter {
+    border:                     1px solid rgb(185, 199, 171);
+    border-radius:              5px 5px 5px 5px;
+    -moz-border-radius:         5px 5px 5px 5px;
+    -webkit-border-radius:      5px 5px 5px 5px;
+}
+#infoBlock, #imageHeaderBar {
+    background:                 none repeat scroll 0px 0px rgb(255, 255, 255);
+    border:                     1px solid rgb(185, 199, 171);
+    border-radius:              3px 3px 3px 3px;
+    -moz-border-radius:         3px 3px 3px 3px;
+    -webkit-border-radius:      3px 3px 3px 3px;
+}
+#comments, .blockConteneur {
+    background-color:           rgb(255, 255, 255);
+    border-color:               rgb(185, 199, 171);
+}
+.switchBox {
+    background-color:           rgb(255, 255, 255);
+    border:                     1px solid rgb(185, 199, 171);
+}
+/*_______________________________slide______________________________________*/
+.tabs {
+    opacity:                    1;
+    -ms-filter:                 "alpha(opacity=100)";
+    filter:                     alpha(opacity=100);
+    zoom:                       1;
+    background-color:           rgb(255, 255, 255);
+}
+.tabs:hover {
+    opacity:                    1;
+    -ms-filter:                 "alpha(opacity=100)";
+    filter:                     alpha(opacity=100);
+    zoom:                       1;
+    background-color:           rgb(228, 228, 228);
+}
+.intabs {
+    background-color:           transparent;
+    border-right-color:         rgb(185, 199, 171);
+}
+#pageslide {
+    background-color:           rgb(255, 255, 255);
+}
+.headbord {
+    border-bottom:              1px solid rgb(168, 185, 150);
+}
+/*_______________________________scrollbar______________________________________*/
+.jspTrack {
+    background-color:           rgb(228, 228, 228);
+}
+.jspVerticalBar {
+    background-color:           rgb(211, 233, 186);
+}
+/*_______________________________pluggin______________________________________*/
+#languageSwitchBox {
+    border:                     1px solid rgb(185, 199, 171);
+    z-index:                    1000 ! important;
+    background-color:           rgb(255, 255, 255) ! important;
+}
+#languageSwitchBox .switchBoxTitle{
+    border-bottom:              1px solid rgb(185, 199, 171);
+}

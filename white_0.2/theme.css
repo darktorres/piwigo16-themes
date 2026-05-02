@@ -1,0 +1,135 @@
+/* $Id$ */
+
+BODY {
+  font-family: tahoma, Verdana, Arial, Helvetica, sans-serif;
+}
+/* text color and alignement */
+
+BODY, H1, H2, H3 {
+  color:#696969; /* dimgray */
+}
+
+#content H2, #menubar DT {
+  color: #7EC305;
+}
+
+#content H3 {
+    text-align: center;
+}
+
+#content .navigationBar {
+  color: #696969;
+}
+#content .pageNumberSelected, input, select, textarea {
+  color: #000000;
+}
+
+/* backgrounds */
+BODY {
+  background-color: #fcfcfe;
+}
+
+H1 {
+  background: transparent;
+}
+
+H2, #menubar DT, #imageHeaderBar, #imageToolBar {
+  background: #f8f8f8;
+}
+
+H3, #content, #menubar DL, .throw {
+  background-color: #ffffff;
+}
+
+
+#imageToolBar * {
+    background: inherit;
+}
+
+#content .additional_info {
+    background-color: #f8f8f8;
+}
+
+#comments DIV.comment BLOCKQUOTE {
+    background-color: #eee;
+}
+
+
+/* borders */
+#content, #menubar DL, #imageToolBar, #comments DIV.comment BLOCKQUOTE{
+    border: 1px dashed #d3d3d3;
+}
+
+#content DIV.comment {
+  border: 1px solid gray;
+}
+
+#theImage IMG {
+  border: 3px solid #d3d3d3;
+}
+
+#content UL.thumbnail IMG {
+  border: 1px solid #a0a0a0;
+}
+
+FIELDSET, INPUT, SELECT, TEXTAREA,
+#content DIV.comment,
+#content DIV.comment  A.illustration IMG, #infos,
+#content DIV.thumbnailCategory {
+  border: 1px solid gray;
+}
+
+#comments DIV.comment BLOCKQUOTE {
+  border-left: 2px solid #696969;
+}
+
+#content UL.thumbnails SPAN.wrap2 {
+  border: 1px solid #aaaaaa;	/* thumbnails border color and style */
+  -moz-border-radius: 4px;	/* round corners with Geko */
+  border-radius: 4px 4px;	/* round corners with CSS3 compliant browsers */
+}
+#content UL.thumbnails SPAN.wrap2:hover {
+  border-color: #b5e700;		/* thumbnails border color when mouse cursor is over it */
+}
+
+/* links */
+A {
+  background: transparent;
+  color: #003366;
+  border-bottom: none;
+  font-weight: bold;
+}
+
+A:hover {
+  color: #0066cc;
+  border-bottom: none;
+}
+
+#imageToolBar A:hover {
+    background: #d3d3d3;
+}
+
+/* others */
+.pleaseNote {
+  background: #9c9c9c;
+  color: #ffff99;
+  padding: 1ex;
+  font-weight: bold;
+}
+
+/*calendar elements*/
+SPAN.calItemEmpty { color: silver; }
+
+SPAN.calItem, SPAN.calItemEmpty
+{
+  border: 1px solid gray;
+}
+
+/* nice looking month calendar*/
+TD.calDayCellEmpty, TD.calDayCellFull { border: 1px solid gray;}
+
+TD.calDayCellEmpty { color: silver; }
+
+.calBackDate { color: #000; }
+.calForeDate { color: #fff; }
+

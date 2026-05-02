@@ -1,0 +1,218 @@
+/* $Id: theme.css 1340 2006-06-04 10:15:29Z chrisaga $ */
+/* Theme hpsam wood by HPSAM alias LECONTE Sylvain
+http://leconte-sylvain.hpsam.info */
+
+/* text color */
+BODY, DT, INPUT.rateButtonSelected {
+	color: Black;
+}
+H1 {
+	color:#0000FF;
+}
+H3 {
+	color:#3300CC;
+}
+H2, #menubar DT, .throw {
+  color: #0000FF;
+}
+#content .navigationBar {
+  color: #aaaaaa;
+}
+#content .pageNumberSelected {
+  color: #000000;
+}
+div.imageNumber {
+	font-weight: bold;
+}
+div.browsePath {
+  font-weight: bold;
+}
+div.additional_info {
+  color:#3300CC;
+}
+.tabsheet li, .tabsheet li a { color: #0000FF; }
+.tabsheet li a:hover { color:#FFF; }
+.tabsheet li:hover a { color:#FFF; }
+.tabsheet li.selected_tab a { color: #FFF !important; }
+.tabsheet li.selected_tab a:hover { color: #0000FF !important; }
+.tabsheet li.selected_tab:hover a { color: #0000FF !important; }
+
+/* backgrounds */
+BODY {
+  background-color: #0000FF;
+}
+#imageToolBar A:hover, .row1  {
+/*  background-color: #3f3f3f; */
+}
+#the_page {
+  background-color: #D2F5FC;
+  background-image: url('images/fond.jpg');
+}
+H3 {
+  background-color:#00CCFF;
+}
+#menubar DL, #content {
+	background-color: #D2F5FC;
+}
+H2, #menubar DT, .throw  {
+  background-color: #88DEFF;
+}
+#imageHeaderBar H2 {
+  background-image: none;
+  background-color: transparent;
+  border: none;
+}
+#imageHeaderBar {
+  background-color: #88DEFF;
+}
+input, select, textarea {
+  background-color: white;
+}
+.tabsheet li, .tabsheet li a { background-color: #88DEFF; }
+.tabsheet li:hover { background-color: #0000FF; }
+.tabsheet li:hover a { background-color: #0000FF; }
+.tabsheet li.selected_tab { background-color: #0000FF !important; }
+.tabsheet li.selected_tab a { background-color: #0000FF !important; }
+.tabsheet li.selected_tab:hover { background-color: #88DEFF !important; }
+.tabsheet li.selected_tab:hover a { background-color: #88DEFF !important; }
+
+/* borders */
+#menubar DL, #content,
+#comments DIV.comment BLOCKQUOTE {
+  border: 2px outset #0000FF;
+}
+#imageHeaderBar {
+  border-top: 1px solid #000000;
+}
+H2, #menubar DT, #imageToolBar {
+  border-bottom: 2px solid #000000;
+}
+#theImage IMG {
+	border: 3px outset #0000FF;
+}
+#content UL.thumbnail IMG {
+  border: 1px solid #A0522D;
+}
+FIELDSET, INPUT, SELECT, TEXTAREA,
+#content DIV.comment  A.illustration IMG, #infos,
+#content DIV.thumbnailCategory {
+	border: 1px solid #0000FF;
+}
+#content UL.thumbnailCategories DIV.thumbnailCategory:hover {
+  border-color: red;
+}
+#comments DIV.comment BLOCKQUOTE {
+	border-left: 2px solid #0000FF;
+}
+#content UL.thumbnails SPAN.wrap2 a img {
+  border: 2px outset #0000FF;
+}
+#content UL.thumbnails SPAN.wrap2 a img:hover {
+  border: 2px inset red;
+}
+ul.tabsheet { border-color: #fff48e; }
+.tabsheet li { border: 1px solid #fff; }
+.tabsheet li:hover { border-color: #fff48e !important; }
+.selected_tab {  border-color: #0000FF !important;
+}
+
+/* links */
+A, .rateButton {
+  color: #945442;
+  text-decoration: none;
+  border-bottom: none;
+}
+A:hover {
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: none;
+}
+#imageToolBar A, #imageToolBar A:hover {
+  border-bottom: none;
+}
+A.navThumb, A.navThumb:hover {
+  border-bottom: none;
+}
+#menubar dt a, div.titrePage h2 a {
+  color: white;
+  text-decoration: none;
+  border-bottom: none;
+}
+#menubar dt a:hover, div.titrePage h2 a:hover {
+  color: #0000FF;
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: none;
+}
+div.browsePath a {
+  text-decoration: none;
+  border-bottom: none;
+}
+div.browsePath a:hover {
+  color: #0000FF;
+  text-decoration: none;
+  border-bottom: none;
+}
+#imageToolBar a:hover {
+	left:1px; top:1px;
+	position: relative;
+}
+SPAN.calItem a {
+  color:#0000FF;
+}
+
+/* others */
+.pleaseNote {
+  background: #9c9c9c;
+  color: #ffff99;
+  padding: 1ex;
+  font-weight: bold;
+}
+#the_page {
+  padding-top: 5px;
+  padding-bottom:30px;
+  text-align:center;
+  display:block;
+}
+input.radio, input.check {
+  background-color: transparent;
+  border:0;
+}
+input.bouton {
+  background-color:#88DEFF;
+  border: 2px outset #0000FF;
+  cursor:pointer;
+  color:#0000FF;
+  font-weight: bold;
+}
+input[type=radio], input[type=checkbox] {
+  background-color: transparent;
+  border:0;
+}
+input[type=reset], input[type=submit] {
+  background-color:#88DEFF;
+  border: 2px outset #0000FF;
+  cursor:pointer;
+  color:#0000FF;
+  font-weight: bold;
+}
+
+/*calendar elements*/
+SPAN.calItemEmpty { color: silver; }
+
+SPAN.calItem, SPAN.calItemEmpty
+{
+  border: 1px solid gray;
+}
+
+/* nice looking month calendar*/
+TD.calDayCellEmpty, TD.calDayCellFull { border: 1px solid gray;}
+
+TD.calDayCellEmpty { color: silver; }
+
+.calBackDate { color: #000; }
+.calForeDate { color: #fff; }
+
+.virtual_cat { background: #3f3f3f !important; }
+.qsearch { font-size: 80%; font-style: normal; }
+#mbMenu #quicksearch > p { text-align: left; }

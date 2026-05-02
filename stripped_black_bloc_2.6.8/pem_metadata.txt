@@ -1,0 +1,4 @@
+File automatically created from SVN or Git repository.
+
+URL: https://github.com/flop25/stripped_black_bloc 
+Revision: a23ff90e78af24fb12c079294b1e11ca4d403bf0 (Mon Dec 27 22:11:13 2021 +0100)

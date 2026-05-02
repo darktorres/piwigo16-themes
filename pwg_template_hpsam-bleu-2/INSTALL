@@ -1,0 +1,2 @@
+Copy directory "hpsam-bleu" in the "template" directory of your PhpWebGallery installation.
+Once present in the templates directory, users will be able to choose the new template from their customization screen.

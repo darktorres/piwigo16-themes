@@ -1,0 +1,55 @@
+Thème hpsam-beige
+=================
+
+Description
+-----------
+
+C'est un thème à dominante beige et vert pour le template yoga.
+
+Auteur
+------
+
+Sylvain LECONTE
+Site web : http://leconte-sylvain.hpsam.info/
+
+J'ai créé ce thème pour mon site perso http://1900anojours.free.fr/album/
+
+Installation
+------------
+
+- Téléchargez la version compatible avec votre installation de PhpWebGallery
+- Décompressez le zip
+- Copier le répertoire "beige" dans le répertoire "template/yoga" de votre installation de PhpWebGallery
+- Une fois présent dans le répertoire du template yoga, les utilisateurs pourront le choisir
+
+
+Compatibilité
+-------------
+
+           pwg_theme_hpsam-beige
+          ------------------
+          | 1 | 2 | 3 |
+          +-----------------
+PWG 1.4.0 | x |
+PWG 1.4.1 | x |
+PWG 1.5.0 |   | x |
+PWG 1.5.1 |   | x |
+PWG 1.6.0 |   |   | x |
+PWG 1.6.1 |   |   | x |
+
+
+Changement
+----------
+
+2006-07-24  Version 3
+~~~~~~~~~~~~~~~~~~~~~
+ * Adaptation à PhpWebGallery 1.6
+
+2005-11-20  Version 2
+~~~~~~~~~~~~~~~~~~~~~
+ * Adaptation à PhpWebGallery 1.5
+
+2005-05-29  Version 1
+~~~~~~~~~~~~~~~~~~~~~
+ * première version
+ * compatible avec PhpWebGallery 1.4.1

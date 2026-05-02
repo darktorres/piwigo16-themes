@@ -1,0 +1,30 @@
+#########################################
+##                                   BIENVENUE                                ##
+#########################################
+-------------------------------- Infos du theme -----------------------------
+
+
+Vous allez installer le thème : KoffeTux
+
+
+----------------------------- Dossier : extras ---------------------------
+
+Vous y trouverez:
+
+- L'icône de base.
+- La bannière vierge.
+
+----------------------------- Font utilisée  ---------------------------
+
+-Balthazar (taille 124px)
+- Ubuntu-title (taille 82px)
+
+Voir sur Daffont.
+
+----------------------------- Couleurs  ---------------------------
+
+- titre icône : Noir : #000000 ou #552200
+
+##############################################
+##                         @micalement Swan : Just For FuN                    ##
+#############################################

@@ -1,0 +1,305 @@
+BODY {
+	color:#696969; /* dimgray */
+    /*color:#111111;*/
+    background: #ffffff;
+}
+
+H1 {
+    color: #696969;
+    background: transparent;
+}
+
+H2 {
+    color: #696969;
+    background: #d3d3d3;
+}
+
+H3 {
+    /*color: #696969;*/
+    background: #ffffff;
+}
+
+A {
+    color: #005e89;
+    background: transparent;
+}
+
+A:hover {
+    color: #858460;
+}
+
+
+.pleaseNote {
+    background: #9c9c9c;
+    color: #ffff99;
+    padding: 1ex;
+    font-weight: bold;
+}
+
+#imageHeaderBar {
+    background: #d3d3d3;
+}
+#imageToolBar {
+    background: #eeeeee;
+    border: 1px solid #d3d3d3;
+}
+#imageToolBar * {
+    background: inherit;
+}
+
+#imageToolBar A, #imageToolBar A:hover {
+    border-bottom: none;
+}
+#imageToolBar A:hover {
+    background: #d3d3d3;
+}
+
+#theImage IMG {
+    border: 3px solid #d3d3d3;
+}
+A.navThumb, A.navThumb:hover {
+    border-bottom: none;
+}
+
+
+#content {
+    border: 1px solid #d3d3d3;
+    background:#eeeeee;
+}
+
+#content H2 {
+    text-align: left;
+}
+
+#content H3 {
+    text-align: center;
+}
+
+#content UL.thumbnail IMG {
+    border: 1px solid #a0a0a0;
+}
+
+/* So that non-links are slightly greyed out */
+#content .navigationBar {
+    color: #696969;
+}
+#content .pageNumberSelected {
+    color: #000000;
+}
+
+
+#menubar DL {
+    border: 1px solid #d3d3d3;
+    background: #eeeeee;
+}
+
+#menubar DT {
+    color: #696969;
+    background: #d3d3d3;
+}
+
+#menubar DD {
+    background:#eeeeee;
+}
+
+/* User comments */
+#content DIV.comment {
+  border: 1px solid gray;
+}
+
+#content DIV.comment  A.illustration IMG {
+  border: 1px solid gray;
+}
+
+#comments DIV.comment BLOCKQUOTE {
+    border: 1px solid #d3d3d3;
+    border-left: 2px solid #696969;
+    background-color: #eee;
+}
+
+/* Tables & forms */
+.throw {
+	background-color:white;
+}
+input, select, textarea {
+	color:black;
+	background-color: lightgrey;
+        border: 1px solid gray;
+}
+
+.errors { /* Errors display */
+  color: red;
+  background-color: #ffe1e1;
+  font-weight: bold;
+  text-align: left;
+  margin: 5px;
+  border: 1px solid red;
+  background-image: url(admin/images/errors.png);
+  background-repeat: no-repeat;
+  background-position: top right;
+  padding: 10px 50px 10px 10px;
+}
+
+.errors ul li
+{
+  font-weight: normal;
+}
+
+/**
+ * Informations box in administration
+ */
+.infos {
+  text-align: left;
+  background-color: palegreen;
+  background-image: url(admin/images/infos.png);
+  background-repeat: no-repeat;
+  background-position: top right;
+  color: darkgreen;
+  font-weight: bold;
+  margin: 5px;
+  border:1px solid gray;
+  padding: 10px 50px 10px 10px;
+}
+
+LEGEND {
+  font-style: italic;
+}
+
+FIELDSET {
+  border: 1px solid gray;
+}
+
+/* fix different representation of checkbox in IE */
+.checkbox {
+  background:#EEEEEE;
+  border: 0px;
+}
+
+/* BEGIN News MOD */
+.tablecompact
+{	
+	border-collapse:collapse;
+	
+  /* XXX: IE does not like width:100% here, and does not align like Firefox 
+    so a margin permet to have a similar visual effect.
+    Any better solution is welcome! */
+	width:98%; 
+  margin:0.7%;
+}
+
+.table2
+{	
+	background-color:#EEEEEE;
+}
+
+
+.newsThrow
+{	
+	height:20px;
+	border-collapse:collapse;
+}
+
+.newsTitle
+{
+	color:#006A8F;
+	font-weight:bold;
+	text-align:left;
+	padding-left:5px;
+	border-top: 1px solid #d3d3d3;
+	border-bottom: 1px solid #d3d3d3;
+	border-collapse:collapse;
+}
+
+.newsInfo
+{
+	text-align:right;
+	border-top: 1px solid #d3d3d3;
+	border-bottom: 1px solid #d3d3d3; 
+	border-collapse:collapse;
+}
+
+.newsAuthor
+{
+	font-size:12px;
+	text-align:right;
+	color:#696969;
+	font-weight:bold;
+}
+
+.newsDate
+{
+	font-size:10px;
+	text-align:right;
+	padding: 5px;
+}
+
+.newsLanguage
+{
+	font-weight:bold;
+	color:#696969;
+}
+
+
+.newsContent
+{
+	text-align:left;
+	padding: 10px;
+	background-color:#EEEEEE;
+}
+
+.newsNoTranslation
+{
+	font-style:italic;
+	color:#EEEEEE;
+}
+
+.newsMenu
+{
+  text-align:center;
+  color:#EEEEEE;
+}
+
+.translationMenu
+{
+  padding-right:5px;
+  padding-bottom:5px;
+	text-align:right;
+	color:#696969;
+}
+
+.newsMenu a, .translationMenu a
+{
+	color:#696969;
+}
+
+.newsReadMoreLink
+{
+	font-weight:bold;
+}
+
+/* Quote & Code blocks */
+.code {
+	font-family: Courier, 'Courier New', sans-serif; font-size: 11px; color: #006600;
+	background-color: #FAFAFA; border: #797979; border-style: solid;
+	border-left-width: 1px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px
+}
+
+.quote {
+	font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 11px; color: #444444; line-height: 125%;
+	background-color: #d3d3d3; border: #797979; border-style: solid;
+	border-left-width: 1px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px
+}
+
+
+/* The content of the posts (body of text) */
+.postbody { font-size : 12px;}
+a.postlink:link	{ text-decoration: none; color : #006699 }
+a.postlink:visited { text-decoration: none; color : #5493B4; }
+a.postlink:hover { text-decoration: underline; color : #DD6900}
+
+/* General text */
+.genmed { font-size : 11px; }
+.genmed { color : #E0E0E0; }
+a.genmed { color: #006699; text-decoration: none; }
+a.genmed:hover { color: #DD6900; text-decoration: underline; }
+/* END News MOD */

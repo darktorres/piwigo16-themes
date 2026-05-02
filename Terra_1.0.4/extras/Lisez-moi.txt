@@ -1,0 +1,23 @@
+################################################################################
+##                                   BIENVENUE                                ##
+################################################################################
+
+-------------------------------- Infos du template -----------------------------
+
+
+Vous allez installer le template : Terra
+
+----------------------------- Dossier : extras ---------------------------
+
+Vous y trouverez la bannière header vierge, que vous pourrez personnaliser.
+Et la police d'écriture utilisé est :
+
+
+Pour le titre => zrnic.ttf
+
+
+Vous les trouverez sur: http://free-fonts.biz/zrnic.ttf.download.html
+
+################################################################################
+##                         @micalement Swan : Just For FuN                    ##
+################################################################################

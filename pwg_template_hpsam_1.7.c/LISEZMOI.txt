@@ -1,0 +1,54 @@
+Template hpsam
+==============
+Thèmes hpsam : beige, bleu et wood
+==================================
+
+Description
+-----------
+
+La description de la catégorie est déplacée au dessus des miniatures et
+les liens de navigations de page en page sont au dessus et en dessous
+des miniatures.
+
+Le template est fourni avec mes 3 thèmes : wood, bleu et beige.
+D'autres peuvent être utilisés avec.
+
+Auteur
+------
+
+Sylvain LECONTE
+Site web : http://leconte-sylvain.hpsam.info
+
+Installation
+------------
+
+- Téléchargez la version compatible avec votre installation de PhpWebGallery
+- Décompressez le zip,
+- Copier le répertoire "hpsam" dans le répertoire "template" de votre installation de PhpWebGallery
+- Une fois présent dans le répertoire des templates, les utilisateurs pourront le choisir
+
+
+Compatibilité
+-------------
+
+           pwg_template_hpsam_1.7.
+          -------------------
+          | a | b | c |
+          +------------------
+PWG < 1.7 |   |   |   |
+PWG 1.7.0 | x | x |   |     certaines fonctionnalités manquantes
+PWG 1.7.1 | x | x |   |     certaines fonctionnalités manquantes
+PWG 1.7.2 | x | x |   |     certaines fonctionnalités manquantes
+PWG 1.7.3 |   |   | x |
+
+Changement
+----------
+
+2008-10-18  Version c
+ * insertion des évolutions entre 1.7.0 et 1.7.3
+
+2007-12-12  Version b
+ * application des CSS du template et des thèmes sur les mails
+
+2007-08-29  Version a
+ * Mise à jours pour la branche 1.7

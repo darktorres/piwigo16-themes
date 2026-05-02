@@ -1,0 +1,326 @@
+/**
+ * MINIMAL Theme for MIXMAX Template
+ * For Phpwebgallery 1.7
+ * Author: Mathias MICHEL
+ *
+ **/
+
+/**
+ * Color scheme (Remember #6699cc = #69c)
+ * - bordeaux : #844;
+ * - orange : #d70;
+ * - light yellow : #ffc;
+ * - white : #fff;
+ * - lighter yellow: #ffd; (only used for virtual cats)
+ * */
+
+.thumb {
+ 	border: 1px solid #d70;
+}
+
+.thumb:hover { border: 1px dotted #844; background-color: #fff;}
+.thumb p { margin-top: 5px; padding-top: 2px; border-top: 1px dashed #d70; }
+.thumb p + p { border: none; }
+
+BODY, INPUT[type="submit"], INPUT[type="reset"] { font-family: Georgia, Garamond, serif;}
+
+BODY, #the_page  { background-color: #ffc; }
+
+BODY {
+	color: #844;
+}
+/* , H1, H3, DT, legend */
+
+/* LINKS handling */
+A:hover { color: #844; }
+A { color: #d70;}
+
+H2, #menubar DT, .throw, #imageHeaderBar,
+.titrePage, #hmenu UL , .tabsheet li
+{ background-color: #844; color : #ffc; }
+
+H2 A, #menubar DT A, .throw A, #imageHeaderBar A,
+.titrePage A, #hmenu UL  A, .tabsheet li A
+{ border-bottom: 1px dashed #ffc;}
+
+H2 A:hover, #menubar DT A:hover, .throw A:hover, #imageHeaderBar A:hover,
+.titrePage A:hover, #hmenu UL  A:hover, .tabsheet li A:hover
+{ color : #ffc; }
+
+#copyright A, .navigationBar A
+{ border-bottom: 1px dashed #d70;}
+
+
+/* FORMS ####################################################################################*/
+
+FIELDSET, INPUT, SELECT, TEXTAREA {
+  border: 1px solid #844;
+}
+
+INPUT, SELECT, TEXTAREA { background-color: #fff; }
+
+input[type="text"], select, textarea
+{
+  color: #844;
+}
+
+input.submit[type="reset"],
+input.submit {
+  background-color: #844; /* !important;*/
+	color: #ffc; /* !important;*/
+  border-color: #d70;
+}
+
+* { outline: none; }
+
+/* GLOBALS */
+
+/* ALL PAGES, ADMIN INCLUDED */
+.navigationBar {  color: #d70; }
+.navigationBar A { font-style: italic;}
+.pageNumberSelected { font-weight:bold; font-size:larger; }
+
+
+.illustration A { border: 0px;} /* thumbnails as icons */
+
+/* heading alerts */
+.pleaseNote {
+  color: #ffc;
+  font-weight: bold;
+	background-color: #d70;
+  padding: 1em;
+}
+
+.pleaseNote + .pleaseNote { padding-top:0 }
+
+.header_msgs {
+	border-color: #d70;
+ 	background-color: #fff;
+}
+.header_notes {
+	/*border-color: #844;*/
+ 	background-color: #fff;
+}
+
+/****** SPECIFIC ***********/
+/* identification layout */
+#mbIdentification { padding-top: 2px;}
+
+#mbIdentification FORM BR { display: none !important; }
+#mbIdentification {width: 90%;margin:0; vertical-align: top}
+#mbIdentification INPUT, #mbIdentification A  {margin:0; vertical-align: middle;}
+
+/* logged in values */
+#mbIdentification > A:before { content: "\2248\A0";}
+#mbIdentification #welcome {
+	font-weight: bold;
+}
+/* logged out values */
+#mbIdentification LABEL + A {display:inline; float:right; margin-left: 5px;}
+#mbIdentification label {margin-right: 1px; font-size: smaller;  }
+#mbIdentification input[type=submit] { height: 1.3em; font-size: 0.9em; margin-top: 0;}
+#mbIdentification .button{margin: 0px auto; padding: 0px auto;}
+/** END logged out values */
+
+
+
+H1 { font-weight: bold; letter-spacing: 0.2em; text-align: left; text-indent:10em;}
+H1 + p { text-align: left;text-indent:30em;}
+
+
+#menubar DT {
+  text-align: right;
+  padding-right: 15px;
+}
+
+#hmenu {
+	white-space: nowrap;
+	text-align: center !important;
+ 	margin: 1em auto 2em;
+}
+
+#hmenu UL {
+	display:inline;
+	padding: 8px 10px;
+	white-space: nowrap;
+	font-weight : bold;
+	clear:both;
+}
+
+#hmenu UL LI {
+	text-align: center;
+}
+
+#quicksearch { display:inline;}
+#qsearchInput {
+	border: 2px solid #d70;
+	background-color: #ffc;
+	color: #844;
+	font-style: italic;}
+
+
+#menubar DD { border: 1px solid #844;}
+#menubar DT, #menubar DT A {
+  color: #d70;
+  font-weight: bold;
+}
+/*#content .titrePage .categoryActions li { color: #ffc; }*/
+#menubar DT A:hover {
+  color: #ffc;
+  font-weight: bold;
+}
+
+#menubar DD, #menubar DD A {
+	color: #844;
+}
+
+#menubar .icon { vertical-align: bottom;}
+#menubar .selected UL LI A {font-weight: bold;}
+#menubar .selected > A { color: #d70; }
+
+.totalImages SPAN {
+	border: 1px dashed #844;
+	font-weight: bold;
+	padding: 2px;
+}
+
+#content, DIV.content {
+  border: 1px solid #844;
+  padding: 0px;
+
+}
+
+.titrePage .categoryActions SELECT, .calendarViews SELECT {
+	background-color: #ffc;
+	color: #844;
+	border:1px inset #d70;
+}
+
+
+/* Categories */
+div.thumbnailCategory:hover { background-color: #fff; }
+
+div.thumbnailCategory, div.thumbnailCategory .description  {padding-top:0 !important;}
+div.thumbnailCategory .description p {  /* images count */
+  font-style: italic;
+}
+div.thumbnailCategory .description p + p { /* text description */
+  font-style: normal;
+}
+div.thumbnailCategory .description h3 { /* category name */
+	border-bottom: 1px dashed #844;
+	border-left: 1px dashed #844;
+	margin: 0 !important;
+	padding: 2px;
+}
+
+
+#content > DIV.additional_info {
+	font-style: italic;
+  background-color: #fff;
+	border-top: 1px dashed #d70;
+}
+
+/* CALENDAR */
+.calForeDate {color: #d70;}
+TD.calDayCellEmpty,
+SPAN.calItemEmpty { color: #844; }
+.calBackDate { color: #000; }
+
+SPAN.calItem, SPAN.calItemEmpty { border: 1px solid #844; }
+TD.calDayCellEmpty, TD.calDayCellFull { border: 1px solid #844;}
+
+
+
+
+/******* PICTURE ************************/
+/* BARS LAYOUT */
+.navButtons, #imageHeaderBar, .randomButtons {
+ 	margin-left: 0 !important;
+ 	margin-right: 0 !important;
+}
+
+.randomButtons {
+	text-align: right;
+	padding-right: 30px !important;
+}
+
+.navButtons {
+ margin-top:0 !important;
+}
+
+/* BAR DESIGN */
+DIV.navButtons A, DIV.randomButtons A {	padding: 0 2px; }
+
+.navButtons, .randomButtons { /* like #imageHeaderBar */
+  background-color: #844;
+}
+
+#imageHeaderBar .title {
+	font-size : large;
+	font-weight: bold;
+}
+
+.showlegend {
+	border-left: 2px solid #844;
+}
+
+.comment { border-top: 1px solid #844;}
+.comment BLOCKQUOTE {
+	margin-top: 5px !important;
+	background-color: #fff;
+	border: 1px solid #844;
+}
+
+.navThumb IMG{ background-color: #844 !important; border-color: #d70;}
+.navThumb:hover IMG{ background-color: #d70 !important; border-color: #844;}
+
+
+/* ###########################################################################*/
+
+/* ADMIN SPECIAL */
+
+#theAdminPage .titrePage {
+	background : transparent;
+	border-bottom: 2px solid #844;
+	padding-bottom:0;
+	}
+
+  #theAdminPage .titrePage H2 { margin-bottom:0;}
+.tabsheet { margin-top: 10px!important; padding-right: 0 !important;margin-right:0 !important;}
+
+.tabsheet li {
+	border: 2px solid #844 !important;
+	margin-bottom: -2px !important;
+	padding-bottom: 4px !important;
+}
+
+.tabsheet li.selected_tab {
+	background-color: #d70;
+}
+
+.tabsheet li.selected_tab A {
+	color: #ffc;
+}
+
+#theAdminPage H3 {
+	border-bottom: 2px solid #d70;
+	padding-bottom: 2px;
+}
+
+#theAdminPage .titrePage  H3 {
+	color: #844;
+}
+
+
+.bottomButtons { border-top: 1px solid #844; padding-top: 5px;}
+
+#theAdminPage .doubleSelect H3 { background: transparent;}
+
+.virtual_cat { background-color: #ffd;}
+
+#theAdminPage .thumb p { /* checkboxes in caddie */
+	border: none;
+}
+
+.row1  { background-color: #fff; }

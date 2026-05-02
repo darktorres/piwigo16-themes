@@ -1,0 +1,179 @@
+BODY {
+	color: white;
+    background: #6d6d6d;
+}
+
+H1 {
+    color: white;
+    background: transparent;
+}
+
+H2 {
+    color: white;
+    background: #d3d3d3;
+}
+
+H3 {
+    color: white;
+    background: #ffffff;
+}
+
+A {
+    color: #cccccc;
+    decoration: none;
+    background: transparent;
+}
+
+A:hover {
+    text-decoration: none;
+    color: #ffffff;
+}
+
+a:active {
+        text-decoration: none;
+        color: #FFAAAA;
+}
+
+a:visited {
+        text-decoration: none;
+        color: #AAAAAA;
+}
+
+
+.pleaseNote {
+    background: #9c9c9c;
+    color: #ffff99;
+    padding: 1ex;
+    font-weight: bold;
+}
+
+#imageHeaderBar {
+    background: #d3d3d3;
+    color: #6d6d6d;
+}
+#imageToolBar {
+    background: #6d6d6d;
+    border: 1px solid #d3d3d3;
+}
+#imageToolBar * {
+    background: inherit;
+}
+
+#imageToolBar A, #imageToolBar A:hover {
+    border-bottom: none;
+}
+
+#theImage IMG {
+    border: 1px solid #d3d3d3;
+}
+A.navThumb, A.navThumb:hover {
+    border-bottom: none;
+}
+
+
+#content {
+    border: 1px solid #999999;
+    background: #6d6d6d;
+}
+
+#content H2 {
+    text-align: left;
+}
+
+#content H3 {
+    text-align: center;
+}
+
+#content UL.thumbnail IMG {
+    border: 1px solid #a0a0a0;
+}
+
+/* So that non-links are slightly greyed out */
+#content .navigationBar {
+    color: #696969;
+}
+#content .pageNumberSelected {
+    color: #000000;
+}
+
+
+#menubar DL {
+    border: 1px solid #999999;
+    background: #6d6d6d;
+}
+
+#menubar DT {
+    color: #6d6d6d;
+    background: #d3d3d3;
+}
+
+#menubar DD {
+    background:#6d6d6d;
+}
+
+/* User comments */
+#content DIV.comment {
+  border: 1px solid gray;
+}
+
+#content DIV.comment  A.illustration IMG {
+  border: 1px solid gray;
+}
+
+#comments DIV.comment BLOCKQUOTE {
+    border: 1px solid #d3d3d3;
+    background: #eeeeee;
+    border-left: 2px solid #696969;
+}
+
+/* Tables & forms */
+.throw {
+	background-color:white;
+}
+input, select, textarea {
+	color:black;
+	background-color: lightgrey;
+        border: 1px solid gray;
+}
+
+.errors { /* Errors display */
+  color: red;
+  background-color: #ffe1e1;
+  font-weight: bold;
+  text-align: left;
+  margin: 5px;
+  border: 1px solid red;
+  background-image: url(admin/images/errors.png);
+  background-repeat: no-repeat;
+  background-position: top right;
+  padding: 10px 50px 10px 10px;
+}
+
+.errors ul li
+{
+  font-weight: normal;
+}
+
+/**
+ * Informations box in administration
+ */
+.infos {
+  text-align: left;
+  background-color: palegreen;
+  background-image: url(admin/images/infos.png);
+  background-repeat: no-repeat;
+  background-position: top right;
+  color: darkgreen;
+  font-weight: bold;
+  margin: 5px;
+  border:1px solid gray;
+  padding: 10px 50px 10px 10px;
+}
+
+LEGEND {
+  font-style: italic;
+}
+
+FIELDSET {
+  border: 1px solid gray;
+}

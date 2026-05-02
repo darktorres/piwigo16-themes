@@ -1,0 +1,10 @@
+template/include/
+template/include/autosize.inc.tpl
+template/menubar_categories.tpl
+template/header.tpl
+template/mainpage_categories.tpl
+images/headerpic.png
+CSS.js
+theme.bak.css
+template/comment_list.tpl
+admin/admin.inc.php.bak

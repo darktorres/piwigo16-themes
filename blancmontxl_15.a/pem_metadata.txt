@@ -1,0 +1,4 @@
+File automatically created from SVN or Git repository.
+
+URL: https://github.com/plegall/Piwigo-blancmontxl 
+Revision: bbc3b28bc37e4606b8b980eec1d171331659206a (Thu Mar 13 14:17:56 2025 +0100)

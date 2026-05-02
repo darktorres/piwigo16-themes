@@ -1,0 +1,4 @@
+File automatically created from SVN or Git repository.
+
+URL: https://github.com/ThomasDaheim/elegant_slick 
+Revision: 5abf5736aac2f617f8b77aa5c09b870568cc0ab8 (Mon Mar 13 21:25:37 2017 +0100)

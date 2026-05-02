@@ -1,0 +1,67 @@
+BODY, H1, H2, INPUT.rateButtonSelected ,						
+INPUT[type="text"], INPUT[type="password"], INPUT[type="button"], 
+INPUT[type="submit"], INPUT[type="reset"], INPUT[type="file"],
+A, INPUT.rateButton, .commentsList .actions a, ul#topnav dt,
+ul#topnav li .sub a:hover, ul#topnav #loger ul li a:hover, 
+#thePicturePage #comments h3	{
+color: {$junk.6};
+}
+INPUT.rateButton:hover, div#content .navigationBar,
+ SPAN.calItem, TD.calDayCellEmpty{
+color: {$junk.3}
+}
+div#header_title p, div#header_title h1, div#header_title h1 a, div#header_title a:hover{
+color: {$junk.5};
+}
+BODY , div#header_title{
+background:{$junk.0}
+}
+INPUT[type="reset"], INPUT[type="file"], INPUT[type="submit"], .calItem, 
+.calItemEmpty,.commentsList .actions a, 
+div#header_manage .hm_link, div#header_manage #userlog, 
+div#header_manage #quicksearch input[type="text"], ul#topnav li .sub, 
+ul#topnav .sub ul li:hover, ul#topnav .sub #menuTagCloud span:hover, div#box_wrapper .categoryActions > span, 
+div#box_wrapper .categoryActions input[type="reset"], 
+div#box_wrapper input[type="submit"], 
+ul.thumbnailCategories .info, ul.thumbnails span.thumbLegend, 
+#imageToolBar .imageNumber, #infoSwitcher, #commentsSwitcher{
+background:{$junk.1}
+}
+div#content{
+background:{$junk.3}
+}
+div#content .titrePage, div#content .navigationBar, 
+SPAN.calItem, TD.calDayCellEmpty , #imageHeaderBar, #copyright, 
+div#header_manage, div#nav_wrapper, ul.thumbnailCategories .description, 
+ul.thumbnails .thumbName, #imageToolBar,#thePicturePage #comments h3
+{
+background:{$junk.5}
+}
+div#content form, div#content #comments, div#content #fullTagCloud, 
+div#content #piwigoAbout, div#content .notification, div#content .calendarCalBar, 
+.switchBox, ul.thumbnailCategories li, ul.thumbnails .wrap2, 
+#theImage, #imageInfos, #thePicturePage #comments
+{
+background:{$junk.4}
+}
+ul#topnav .sub ul li:hover, ul#topnav .sub #menuTagCloud span:hover, 
+ul#topnav .sub ul li.selected
+{
+background:{$junk.2}
+}
+A:hover{
+border-color:{$junk.1}
+}
+div#box_wrapper input[type="text"], div#box_wrapper input[type="password"]{
+border-color:{$junk.0}
+}
+#content, #imageToolBar, .switchBox{
+border-color:{$junk.5}
+}
+div#header_manage a:hover, div#header_manage .logeduser span p:hover, 
+div#header_manage .unloged p:hover{
+border-color:{$junk.2}
+}
+ul#topnav  #firstli,ul#topnav  li, div#menu_cat_act{
+border-color:{$junk.3}
+}

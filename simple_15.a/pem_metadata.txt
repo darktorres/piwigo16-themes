@@ -1,0 +1,4 @@
+File automatically created from SVN or Git repository.
+
+URL: https://github.com/Piwigo/Piwigo-simple 
+Revision: b3848eeaedd5c9dabf62b6a77cb813323365fd7d (Mon Oct 20 14:31:30 2025 +0200)

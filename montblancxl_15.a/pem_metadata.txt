@@ -1,0 +1,4 @@
+File automatically created from SVN or Git repository.
+
+URL: https://github.com/plegall/Piwigo-montblancxl 
+Revision: ecdf656eae07a6172658e9e8939b5ae15eee864e (Thu Mar 13 14:00:41 2025 +0100)

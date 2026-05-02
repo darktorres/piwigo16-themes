@@ -1,0 +1,98 @@
+/** 
+ * Slideshow style rules.
+ */
+.slide p {
+  font-family: Slider-com;
+  font-size:15px;
+  font-weight:normal;
+}
+#slideshow {
+  margin:0 auto;
+  height:263px;
+  position:relative;
+  width:980px;
+}
+#slideshow #slidesContainer {
+  margin:0 auto;
+  width:902px;
+  height:263px;
+  overflow:auto; /* affiche une scrollbar au cas ou */
+  position:relative;
+}
+#slideshow #slidesContainer .slide {
+  margin:0 auto;
+  width:882px; /* reduit de 20 pixels la div #slidesContainer pour permettre d'afficher la barre de scroll */
+  height:263px;
+}
+
+/** 
+  * Slideshow controls style rules.
+**/
+.control {
+  display:block;
+  width:39px;
+  height:263px;
+  text-indent:-10000px;
+  position:absolute;
+  cursor: pointer;
+}
+#navDiapo{
+  display:block;
+  width:20px;
+  height:20px;
+  position:absolute;
+  left:980px;
+  bottom:10px;
+  cursor:pointer;
+}
+#leftControl {
+  top:0;
+  left:0;
+  background:transparent url(../../../../slideshow/img/control_left.jpg) no-repeat 0 0;
+}
+#rightControl {
+  top:0;
+  right:0;
+  background:transparent url(../../../../slideshow/img/control_right.jpg) no-repeat 0 0;
+}
+#pageContainer {
+  margin:0 auto;
+  width:980px;
+}
+#pageContainer h1 {
+  display:block;
+  width:960px;
+  height:114px;
+  margin:auto;
+  background:transparent url(../../../../slideshow/img/bg_pagecontainer_h1.png) no-repeat top left;
+  text-indent: -10000px;
+}
+.slide h2, .slide p {
+  margin:15px;
+}
+.slide h2 {
+  background:none repeat scroll 0 0 transparent;
+  border:medium none;
+  font:italic 24px Georgia, "Times New Roman", Times, serif;
+  color:#ccc;
+  letter-spacing:-1px;
+}
+.slide img {
+  float:right;
+  margin:10px 0 0 10px;
+}
+#footer-slider p {
+  margin:-30px auto 0 auto;
+  display:block;
+  width:460px;
+  /* height:40px; */
+  position:relative;
+  padding-left:5px;
+}
+#stuffs_block_11  .titrePage {
+  display:none;
+}
+#stuffs_block_11 .personal_block{
+  padding:0px;
+  background-color:#252525;
+}

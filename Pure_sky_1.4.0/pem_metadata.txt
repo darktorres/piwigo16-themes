@@ -1,0 +1,4 @@
+File automatically created from SVN or Git repository.
+
+URL: https://github.com/flop25/Pure_sky 
+Revision: d6f310a739cf164c278fbfaab7e98522c04860ba (Sun Mar 14 18:55:05 2021 +0100)

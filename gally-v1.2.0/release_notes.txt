@@ -1,0 +1,71 @@
+/* -----------------------------------------------------------------------------
+  GALLY
+  Template for Piwigo
+  ------------------------------------------------------------------------------
+  | release | date       | changes
+  | 1.0.0   | 2008-11-11 | first release for Piwigo 2.0.0RC4
+  | 1.1.0   | 2009-04-25 | * include some changes made on the "yoga" template
+  |         |            |   . r3031, r3037, r3040, r3090, r3108
+  |         |            | * use of jQuery for the js scripts
+  |         |            | * some bugs (display&js) corrected
+  |         |            | * enhanced interface on the picture page
+  |         |            |   . add the autoscroll feature
+  |         |            |   . add effects on the interface
+  |         |            | * enhanced interface on the category page
+  |         |            |   . add the auto menuwidth feature
+  |         |            | * possibility to configure the interface mode for
+  |         |            |   each themes (conf files)
+  | 1.1.1   | 2009-05-03 | * enhanced interface on the picture page
+  |         |            |   . add the imageCenterMode feature
+  |         |            | * giving more space between image and notes
+  | 1.2.0   | 2009-12-06 | * js for picture & category page are partially
+  |         |            |   rewrited
+  |         |            | * interface on the picture page is updated and is now
+  |         |            |   easier to use
+  |         |            |   . using tabs to display picture information
+  |         |            | * EXIF & IPTC markup can be translated by the
+  |         |            |   template ($lang["markup_id"] need to be defined in
+  |         |            |   a local language file)
+  |         |            | * use of jQuery.ui.dialog to display modal messages
+  |         |            | * main theme are finalized
+  |         |            |   . Grum-dark II
+  |         |            |   . Graphite
+  |         |            | * add a new theme
+  |         |            |   . Lapis-Lazuli
+  |         |            | * mantis: feature 1096
+  |         |            |   . Compatibility with the plugin CommentEditor
+  |         |            | * mantis: feature 1097
+  |         |            |   . The template don't manage the local-layout file
+  |         |            | * mantis: feature 1098
+  |         |            |   . Metadata panel doesn't works very well => the UI
+  |         |            |     is handled differently, this problem is not here
+  |         |            |     anymore
+  |         |            | * mantis: feature 1099
+  |         |            |   . Compatibility with the plugin PWG_Stuff
+  |         |            | * mantis: feature 1313
+  |         |            |   . gally's theme "Grum-dark II" contain spaces in
+  |         |            |     filename
+  |         |            |     => renamed "Grum-dark-II" : it's ugly :-(
+  |         |            | * Compatibility with the plugin VD language switch
+  |         |            | * report some changes made on the "yoga" template
+  |         |            |   . r3060, r3121, r3137, r3147, r3196, r3538, r4512
+  |         |            |
+  |         |            |
+  ------------------------------------------------------------------------------
+
+
+  ------------------------------------------------------------------------------
+  | files           | description
+  | content.css     | CSS for all pages
+  | generic.css     | CSS for all pages excepted categories&pictures
+  | menubar.css     | CSS for the menu
+  | picture.css     | CSS for the pictures pages
+  | thumbnails.css  | CSS for the categories pages
+  | gallyjs-tcp.js  | Javascript for the categories pages management
+  | gallyjs-tpp.js  | Javascript for the pictures pages management
+  ------------------------------------------------------------------------------
+  author: grum at grum.dnsalias.com
+  << May the Little SpaceFrog be with you >>
+  ------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------- */

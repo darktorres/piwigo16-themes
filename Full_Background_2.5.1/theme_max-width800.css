@@ -1,0 +1,22 @@
+BODY{min-width:auto}
+#theHeader{font-size:10px;top:25px;left:0;right:0}
+#nav_wrapper{min-width:auto}
+ul#topnav{font-size:0.7em}
+span#menu_start{width:35px}
+span#menu_start a{width:35px;margin:0 6px 0 3px}
+span.dd_wrapper,span.cl_wrapper,span.cc_wrapper,span dt{padding:0 3px}
+li.liSub:hover span.dd_wrapper,li.liSub:hover span.cl_wrapper,.activate{padding:0 3px}
+ul#topnav span dt{padding:0 3px}
+#quicksearch input[type=text]{width:110px;height:20px;font-size:11px}
+#search{width:100px;right:42px}
+#title_page{font-size:80%}
+.titrePage{height:30px}
+.tf_thumbs{top:100px}
+.tf_thumbs img{width:200px;height:150px}
+.tf_next, .tf_prev{top:105px;right:290px}
+.tf_next{margin-top:100px}
+.tf_content h2{font-size:40px}
+.infor h2{font-size:15px}
+.tf_content .infor{padding:5px;width:350px;line-height:15px;height:50px;font-size:15px}
+.tf_fullscreen{top:40px;right:40px}
+.tf_content{top:250px;left:50px}
