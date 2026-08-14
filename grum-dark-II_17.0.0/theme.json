@@ -1,0 +1,21 @@
+{
+    "id": "grum-dark-II",
+    "name": "Grum dark II",
+    "version": "17.0.0",
+    "description": "Theme from my gallery, created from 'Yoga/dark' themes",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\GrumDarkII\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=227",
+    "author": "grum",
+    "authorUri": "http://photos.grum.fr",
+    "hasSettings": false,
+    "parent": "default",
+    "loadParentCss": true,
+    "iconDir": "themes/grum-dark-II/icon",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\GrumDarkII\\": "src/"
+        }
+    }
+}
