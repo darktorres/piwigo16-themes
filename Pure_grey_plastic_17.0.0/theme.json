@@ -1,0 +1,22 @@
+{
+    "id": "Pure_grey_plastic",
+    "name": "Pure_grey_plastic",
+    "version": "17.0.0",
+    "description": "This theme is a subtle mix of grey with rounded corners and 3d and glossy effects.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\PureGreyPlastic\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=446",
+    "author": "flop25",
+    "authorUri": "http://www.planete-flop.fr/",
+    "hasSettings": false,
+    "parent": "Pure_default",
+    "iconDir": "themes/Pure_default/icon",
+    "mimeIconDir": "themes/Pure_default/icon/mimetypes/",
+    "colorscheme": "dark",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\PureGreyPlastic\\": "src/"
+        }
+    }
+}
