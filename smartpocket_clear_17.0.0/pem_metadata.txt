@@ -1,0 +1,4 @@
+File automatically created from SVN repository.
+
+URL: http://piwigo.org/svn/extensions/Smart_Pocket_Clear_mobile_theme 
+Revision: 20296
