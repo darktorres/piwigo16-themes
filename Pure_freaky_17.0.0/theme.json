@@ -1,0 +1,23 @@
+{
+    "$schema": "https://raw.githubusercontent.com/darktorres/piwigo17/17.x-rewrite/docs/schemas/theme.schema.json",
+    "id": "Pure_freaky",
+    "name": "Pure_freaky",
+    "version": "17.0.0",
+    "description": "A special \"freaky\" theme that's more of a concept than a theme. Other backgrounds included.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\PureFreaky\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=444",
+    "author": "flop25",
+    "authorUri": "http://www.planete-flop.fr/",
+    "hasSettings": false,
+    "parent": "Pure_default",
+    "colorscheme": "light",
+    "iconDir": "themes/Pure_default/icon",
+    "mimeIconDir": "themes/Pure_default/icon/mimetypes/",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\PureFreaky\\": "src/"
+        }
+    }
+}
