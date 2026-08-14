@@ -1,0 +1,18 @@
+{
+    "id": "vimages_gray_2_flat",
+    "name": "[yoga] vimages_gray_1",
+    "version": "17.0.0",
+    "description": "Here's the gray variation of my horizontal-menu template.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\VimagesGray2Flat\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=185",
+    "author": "vimages",
+    "hasSettings": false,
+    "localHead": "local_head.latte",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\VimagesGray2Flat\\": "src/"
+        }
+    }
+}
