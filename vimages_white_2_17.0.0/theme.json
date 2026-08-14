@@ -1,0 +1,21 @@
+{
+    "id": "vimages_white_2",
+    "name": "vimages_white_2",
+    "version": "17.0.0",
+    "description": "White and gray theme with a horizontal menu, inspired by the GBO and hr_glass themes.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\VimagesWhite2\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=182",
+    "author": "vimages",
+    "hasSettings": false,
+    "parent": "default",
+    "loadParentCss": true,
+    "localHead": "local_head.latte",
+    "iconDir": "themes/vimages_white_2/icon",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\VimagesWhite2\\": "src/"
+        }
+    }
+}
