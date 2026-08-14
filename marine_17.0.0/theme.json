@@ -1,0 +1,18 @@
+{
+    "id": "marine",
+    "name": "Marine",
+    "version": "17.0.0",
+    "description": "A marine atmosphere, chosen to illustrate a gallery of sea-kayak trips.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\Marine\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=407",
+    "author": "tosca",
+    "hasSettings": false,
+    "parent": "default",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\Marine\\": "src/"
+        }
+    }
+}
