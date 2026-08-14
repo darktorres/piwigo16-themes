@@ -1,0 +1,19 @@
+{
+    "id": "heritage",
+    "name": "Heritage",
+    "version": "17.0.0",
+    "description": "A wine-colored background, lighted with dusty-pink headers, cream-colored texts and frameworks. This topic has been designed for a collection of old postcards.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\Heritage\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=406",
+    "author": "tosca",
+    "authorUri": "http://www.marie-noelle-augendre.com/pwg",
+    "hasSettings": false,
+    "parent": "default",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\Heritage\\": "src/"
+        }
+    }
+}
