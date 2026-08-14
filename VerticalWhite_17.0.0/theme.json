@@ -1,0 +1,22 @@
+{
+    "$schema": "https://raw.githubusercontent.com/darktorres/piwigo17/17.x-rewrite/docs/schemas/theme.schema.json",
+    "id": "VerticalWhite",
+    "name": "VerticalWhite",
+    "version": "17.0.0",
+    "description": "Theme based on the 'Clear Yoga' theme: white background, light gray titles, light green hover highlights, dotted borders.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\VerticalWhite\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=203",
+    "author": "flipflip",
+    "authorUri": "http://www.blogoflip.fr",
+    "hasSettings": false,
+    "parent": "default",
+    "loadParentCss": true,
+    "colorscheme": "light",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\VerticalWhite\\": "src/"
+        }
+    }
+}
