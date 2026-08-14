@@ -1,0 +1,20 @@
+{
+    "id": "hk-3",
+    "name": "yoga-hk-3",
+    "version": "17.0.0",
+    "description": "Theme for the yoga template of PWG1.6.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\Hk3\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=47",
+    "author": "chrisaga",
+    "hasSettings": false,
+    "parent": "default",
+    "loadParentCss": true,
+    "localHead": "local_head.latte",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\Hk3\\": "src/"
+        }
+    }
+}
