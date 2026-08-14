@@ -1,0 +1,21 @@
+{
+    "$schema": "https://raw.githubusercontent.com/darktorres/piwigo17/17.x-rewrite/docs/schemas/theme.schema.json",
+    "id": "pwg_theme_hpsam-wood",
+    "name": "Theme Hpsam Wood",
+    "version": "17.0.0",
+    "description": "Template with wood background for use with the yoga template.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\PwgThemeHpsamWood\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=61",
+    "author": "hpsam",
+    "authorUri": "http://leconte-sylvain.hpsam.info",
+    "hasSettings": false,
+    "parent": "default",
+    "loadParentCss": true,
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\PwgThemeHpsamWood\\": "src/"
+        }
+    }
+}
