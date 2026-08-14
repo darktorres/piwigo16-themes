@@ -1,0 +1,22 @@
+{
+    "$schema": "https://raw.githubusercontent.com/darktorres/piwigo17/17.x-rewrite/docs/schemas/theme.schema.json",
+    "id": "p0w0",
+    "name": "p0w0",
+    "version": "17.0.0",
+    "description": "'p0w0' is themed with blue. 'p0w0' was distributed in Piwigo core until removed from Piwigo 2.1.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\P0w0\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=362",
+    "author": "Piwigo team",
+    "authorUri": "https://piwigo.org",
+    "hasSettings": false,
+    "parent": "default",
+    "loadParentCss": true,
+    "colorscheme": "light",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\P0w0\\": "src/"
+        }
+    }
+}
