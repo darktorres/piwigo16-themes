@@ -119,6 +119,52 @@ formal policy but a real precedent both times). Verify end-to-end
 against a live `piwigo17-rewrite-sql` instance before calling a theme
 port done — the WIP `elegant_17.0.0` has not been verified this way yet.
 
+### Known gaps beyond one theme's lifecycle hooks
+
+Same methodology as `../piwigo16-plugins/CLAUDE.md`'s own "Known gaps"
+section: surveyed all 137 themes in this repo via a byte-level scan
+(not `grep` — same ISO-8859-1-encoding caveat as the plugins repo can
+apply here too), and adversarially checked against real dispatch code.
+Full per-theme breakdown: `THEME_PORTING_AUDIT.md`.
+
+- **Admin settings pages — the routing genuinely works, same as
+  plugins, and fatals the same way.** 35/137 themes (26%) ship their
+  own `admin/admin.inc.php` settings page. Read
+  `Controller\Admin\ThemeSubController::handle()` directly: it
+  validates the theme id against `ExtensionScanner`'s scan, then does
+  `include_once $this->currentConfig->themesPath . $theme .
+  '/admin/admin.inc.php'` — a real, live raw-include, not dead code
+  (its own docblock: "Replaces `admin/theme.php`'s own body... dynamically
+  includes that theme's own `admin/admin.inc.php`"). Same fatal as
+  plugins' `admin.php`: nothing in this fork ever sets
+  `$GLOBALS['template']`, so any `global $template; $template->assign(...)`
+  pattern fatals on a null method call. Only 3/35 admin pages use that
+  exact pattern here (themes are far lighter on `$template->assign()`
+  than plugin settings pages tend to be) — 32/35 (91%) are "risky" by
+  the broader check (any of `global $template`/`$conf`/`$user`/`$page`,
+  `pwg_query()`, `load_language()`), only 3/35 (9%) are "clean" by that
+  check, and even those aren't confirmed working, just not hitting the
+  most obvious breakage. This is the same gap category as `elegant_17.0.0`'s
+  own WIP already deferred (see below) — now quantified across the
+  whole catalog, not just elegant's own case.
+- **Raw DB access in maintain hooks**: 22/137 themes (16%) call
+  `pwg_query()` in `admin/maintain.inc.php` — `modus_16.3.0.1` (cited
+  above) is one concrete example, not the only one.
+- **Settings-delete gap is much rarer here than in plugins**: only
+  1/137 themes (`smartpocket_16.3.0`, cited above) calls
+  `conf_delete_param()` in its maintain hook — vs. 95/406 (23%) in
+  `../piwigo16-plugins`. Same gap, same fix needed, just far less
+  common in this catalog.
+- **Raw DB access live in `themeconf.inc.php`**: 7/137 themes (5%) —
+  smaller than plugins' 97/406, but real; check before assuming a
+  theme's own `themeconf.inc.php` is DB-free.
+- **`pwg_mail()`, `$_SESSION`, `ws_add_methods` — genuinely zero across
+  every theme in this repo**, confirmed independently (not a script
+  artifact — cross-checked with a separate plain `grep -rl '$_SESSION'`
+  across the whole repo, also zero). Unlike plugins, none of these are
+  a real concern for theme porting — themes are presentation-layer only
+  in this catalog.
+
 **Scope boundary, already deferred once**: `elegant_17.0.0`'s own
 WIP explicitly defers porting the theme's admin settings page
 (`admin/admin.inc.php` + `admin.tpl`) and keeps `hasSettings: false`
