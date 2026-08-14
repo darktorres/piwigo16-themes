@@ -1,0 +1,19 @@
+{
+    "id": "simple-black",
+    "name": "Simple Black",
+    "version": "17.0.0",
+    "description": "Black, very dark gray theme for the Simple template.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\SimpleBlack\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=347",
+    "author": "plg",
+    "hasSettings": false,
+    "parent": "simple",
+    "loadParentCss": true,
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\SimpleBlack\\": "src/"
+        }
+    }
+}
