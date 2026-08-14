@@ -1,0 +1,22 @@
+{
+    "id": "montblanc",
+    "name": "MontBlanc Theme",
+    "version": "17.0.0",
+    "description": "Based on the hk-3 theme by chrisaga, with Tango icons, a 640px image size limit, and an optional top drop-down menu.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\MontBlanc\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=127",
+    "author": "saimon",
+    "authorUri": "http://saimon.org",
+    "hasSettings": false,
+    "parent": "default",
+    "loadParentCss": true,
+    "localHead": "local_head.latte",
+    "iconDir": "themes/montblanc/icon",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\MontBlanc\\": "src/"
+        }
+    }
+}
