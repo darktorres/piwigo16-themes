@@ -1,0 +1,591 @@
+ <!-------------- MON THEME ------------------------->
+html, body{margin:0px;
+background:Transparent url(themes/stripped_cuise_bloc/images/cbmt.gif)  ;
+}
+BODY, html,#thePicturePage,  #imageHeaderBar {
+background:Transparent url(themes/stripped_cuise_bloc/images/cbmt.gif)  ;
+}
+#the_page, #content, .content, .thumbnailCategory{
+background:Transparent url(themes/stripped_cuise_bloc/images/cbmt.gif)  ;
+}
+
+#infoSwitcher{
+background:black;
+}
+.contentWithMenu, .contentWithMenu #theImage{
+background:grey url(themes/stripped_cuise_bloc/images/cbmt.gif)  ;
+
+
+}
+
+#comments{
+color:black;
+  background: url(themes/stripped_cuise_bloc/images/bp3.jpg) ;
+}
+
+#imageInfos{
+ background:url(themes/stripped_cuise_bloc/images/bp3.jpg) ;
+ /* opacity:0.5;
+  filter:alpha(opacity:50);*/
+
+}
+/* menubar ---*/
+
+#menubar {
+  z-index:950;
+  font-weight:bold;
+  background:url(themes/stripped_cuise_bloc/images/bp1.jpg) ;
+  margin-top:0px
+}
+#menubar:hover {
+  background:url(themes/stripped_cuise_bloc/images/bp3.jpg) ;
+
+}
+#menubar DT {
+background:url(themes/stripped_cuise_bloc/images/button-bg.png);
+}
+#menubar li {
+	list-style-position: inside;
+	list-style-image: url(themes/stripped_cuise_bloc/images/small_bullet_0.png);
+}
+#menubar li li {
+	list-style-position: inside;
+	list-style-image: url(themes/stripped_cuise_bloc/images/small_bullet_2.png);
+}
+#menubar li li li{
+	list-style-position: inside;
+	list-style-image: url(themes/stripped_cuise_bloc/images/small_bullet_vert.png);
+}
+#menubar li li li li{
+	list-style-position: inside;
+	list-style-image: url(themes/stripped_cuise_bloc/images/small_bullet_bleu.png);
+}
+/*--------- Categorie ---------------------*/
+
+.titrePage, .navigationBar, #imageHeaderBar,.calendarTitle {
+    background: url(themes/stripped_cuise_bloc/images/button-bg.png);
+}
+.calendarBar{
+ background: url(themes/stripped_cuise_bloc/images/button-bg.png);
+}
+#copyright{
+background:url(themes/stripped_cuise_bloc/images/button-bg.png);
+}
+#imageHeaderBar{background:url(themes/stripped_cuise_bloc/images/button-bg.png);}
+#theComments{background:url(themes/stripped_cuise_bloc/images/bph.png);}
+
+div ul.thumbnails SPAN.wrap2:hover {
+
+}
+.thumbnails .wrap2 {
+ display: table-cell;
+
+}
+.thumbnails .wrap2 img {
+margin-top:5px
+
+}
+
+.thumbnails span.thumbLegend{
+height:2em;
+}
+SPAN.wrap2 {cursor:pointer;
+  background:url(themes/stripped_cuise_bloc/images/bp3.jpg) ;
+   -moz-border-radius: 8px;  /* round corners with Geko */
+  border-radius: 8px 8px; /* round corners with CSS3 compliant browsers */
+
+}
+SPAN.wrap2:hover {cursor:pointer;
+  background:url(themes/stripped_cuise_bloc/images/bp0.jpg) ;
+}
+SPAN.wrap1 {
+  background:url(themes/stripped_cuise_bloc/images/bp3.jpg) ;
+   -moz-border-radius: 8px;  /* round corners with Geko */
+  border-radius: 8px 8px; /* round corners with CSS3 compliant browsers */
+}
+
+
+.thumbnailCategory{
+  background:url(themes/stripped_cuise_bloc/images/bph.png);
+
+}
+.thumbnailCategory:hover{
+  background:url(themes/stripped_cuise_bloc/images/bph.png);
+}
+
+
+#imageToolBar H2{
+                 backgroundColor:transparent;
+                 }
+.imageToolBarBg{background:url(themes/stripped_cuise_bloc/images/button-bg.png);}
+#navThumbPrevContainer{background:url(themes/stripped_cuise_bloc/images/bp3.jpg);background-position:center;}
+#navThumbNextContainer{background:url(themes/stripped_cuise_bloc/images/bp3.jpg); background-position:center;}
+
+ #navThumbNextContainer{ position: static
+}
+
+
+.infoTable{background:url(themes/stripped_cuise_bloc/images/bph.png)}
+
+INPUT[type="submit"], input[type="button"], input[type="reset"] {
+font-family:"Trebuchet MS";
+ background:url(themes/stripped_cuise_bloc/images/bp0.jpg);
+}
+
+fieldset { background:url(themes/stripped_cuise_bloc/images/bph.png);}
+
+fieldset legend {
+border:none;
+background:url(themes/stripped_cuise_bloc/images/bph.png);}
+
+#subContent{background:url(themes/stripped_cuise_bloc/images/cbmt.gif);}
+
+#theTabsContainer{ visibility:visible; background:url(themes/stripped_cuise_bloc/icon/1x1transp.gif) }
+#theMapListPage{ /*background:url(themes/stripped_cuise_bloc/icon/1x1transp.gif)*/ }
+ #irandompicinner{
+  width:60%;
+ }
+
+
+/*===========  Couleur ==================*/
+
+h1, h3, input.rateButtonSelected{
+color:#333;
+}
+div.errors {
+  background:#FFB0B0;
+  border:4px solid #802020;
+  color:#802020;
+}
+div.errors a {
+  color:#800000;
+}
+div.errors button {
+  color:#ffffff;
+  background:#802020;
+}
+div.errors button:hover {
+  color:#FFB0B0;
+}
+div.errors button:active {
+  color:#802020;
+  background:#ffffff;
+}
+div.infos {
+  background:#B0FFB0;
+  border:4px solid #208020;
+  color:#208020;
+
+}
+div.infos a {
+  color:#008000;
+
+}
+div.infos button {
+  color:#ffffff;
+  background:#208020;
+}
+div.infos button:hover {
+  color:#B0FFB0;
+}
+div.infos button:active {
+  color:#208020;
+  background:#ffffff;
+}
+
+
+div.ui-widget-overlay {
+  opacity:0.88;
+  filter:alpha(opacity:88);
+}
+
+/*
+ page
+*/
+body, #menubar {
+  color:#050505;
+
+}
+
+
+
+
+.additional_info {
+  border-right:1px #606060 dotted;
+
+}
+
+
+
+div.ui-widget-overlay ,#additional_infoTOP, #additional_infoBOTTOM{
+  background:Transparent;
+}
+
+
+
+#subContent h2 {
+  border-bottom:1px solid #606060;
+}
+
+.thumbnailCategory {
+  border-bottom: 1px #606060 solid;
+
+}
+
+.thumbnailCategory:hover {
+  background-color:#606060;
+}
+.illustration a img {
+  border:2px #606060 solid;
+}
+
+p.thumbCatDesc {
+  border-top:1px #606060 dotted;
+
+}
+
+div ul.thumbnails img, #linkPrev img, #linkNext img {
+  border:1px solid ;
+}
+
+
+
+
+
+.copyright {
+
+ background:yellow url(themes/stripped_cuise_bloc/images/bph.jpg) ;
+  border-top:1px #606060 solid;
+}
+
+
+#menubar {
+  border:1px #606060 solid;
+}
+
+#menubar dt {
+  background-color: #606060;
+  backgroundColor:transparent;
+}
+
+.calBackDate {
+  color:#000000;
+
+}
+.calForeDate {
+  color: #fff;
+
+}
+
+
+td.calDayCellEmpty {
+  color:#606060;
+
+}
+
+
+
+table.calMonth td.calDayCellFull:hover {
+  background-color:#ffffff;
+}
+
+
+
+/*
+  inputs
+*/
+input[type="text"], input[type="password"], select, textarea, file {
+
+ background: #f0f0f0;
+ color:#f3f3f3;
+
+}
+
+input:focus, select:focus {
+  background: #ffffff;
+  color:#000000;
+}
+
+input[type="submit"], input[type="button"], input[type="reset"], button {
+
+  border-bottom:1px #606060 solid;
+  border-right:1px #606060 solid;
+  border-top:1px #ffffff solid;
+  border-left:1px #ffffff solid;
+
+}
+
+input[type="submit"]:active, input[type="button"]:active, input[type="reset"]:active {
+  border-bottom:1px #ffffff solid;
+  border-right:1px #ffffff solid;
+  border-top:1px #606060 solid;
+  border-left:1px #606060 solid;
+}
+
+fieldset {
+  border:1px #606060 dotted;
+}
+
+fieldset legend {
+  backgroundColor:#000000;
+}
+/*  picture page*/
+.switchBox {
+
+  border: 1px solid #606060;
+
+ background:  url(themes/stripped_cuise_bloc/images/bgh.png);
+   background:url(themes/stripped_cuise_bloc/images/bp3.jpg) ;
+
+}
+
+#theImgHighBg {
+  background-color:#000000;
+  opacity:0.88;
+  filter:alpha(opacity:88);
+}
+
+
+.imageNumber {
+  border:1px #999999 solid;
+}
+
+#theImgContainer {
+  border:8px #606060 solid;
+}
+
+
+#imageToolBarContainer {
+  border-bottom:1px #606060 solid;
+}
+
+
+#imageToolBar h2 {
+  color:#f0f0f0;
+}
+
+
+.navThumbPrevContent a img, .navThumbNextContent a img {
+  border:1px #606060 solid;
+}
+
+.navThumbPrevContent a:hover img, .navThumbNextContent a:hover img {
+  border:1px #606060 solid;
+}
+
+
+
+.infoTable .label {
+  border-left:1px dotted #606060;
+}
+
+.infoTable tr:hover {
+  background-color:#606060;
+}
+.infoTable tr.emptyrow:hover {
+  background:transparent;
+}
+.commentDetail {
+  border-bottom:1px dotted #303030;
+}
+
+
+.commentDetail .description .author,
+.commentDetail .description .date {
+
+  color:#f0f0f0;
+}
+#titleComment h3:hover {
+  background:#606060;
+}
+/*
+ * tabs
+*/
+
+#theTabsBg {
+    background-position: center top;
+     background-repeat: repeat-x;
+  background-attachment: fixed;
+ background:url(themes/stripped_cuise_bloc/images/bph.png);
+}
+
+#theTabsheets li.tab {
+
+ background-color:Transparent;
+  background-position: center;
+  background:url(themes/stripped_cuise_bloc/images/bph.png);
+ // border:1px solid #303030;
+
+}
+
+
+
+
+/*
+  tags
+*/
+
+#fullTagCloud SPAN a:hover {
+  background:transparent;
+
+}
+
+
+
+
+.mandatorystar {
+  color:#A04040;
+}
+
+
+/*
+  help
+*/
+#thePopuphelpPage h1 {
+  background:#303030;
+}
+
+
+#iSimpleTipContent { background: #ffffff;
+  color: #606060;
+}
+div.content ul.categoryActions li.menuf ul.flag-pan .flags:hover, .menuf a img.flags {
+  border:1px solid #606060;
+}
+
+div.content ul.categoryActions li.menuf ul.flag-pan .flags {
+  border:1px solid #000000;
+}
+
+ul.flag-pan {
+
+  border:1px solid #606060;
+}
+
+div.content ul.categoryActions li.menuf ul li a,
+div.content ul.categoryActions li.menuf ul li.languageSwitchBoxTitle {
+  color:#050505;
+}
+div.content ul.categoryActions li.menuf ul li a:hover {
+  color:#4080FF;
+}
+
+
+/*
+ * Comment editor compatibility
+*/
+div#ce-content.content, div#ce-message-block.content  {
+
+  border:1px solid #303030;
+}
+ul.categoryActions li a{margin:0px;padding:0px;
+ /* vertical-align: middle;*/
+  text-align: center;
+  cursor:pointer
+}
+ul.categoryActions li {
+}
+
+.img_button{ height:25px;width:25px;
+ border:1px solid white;
+   -moz-border-radius: 3px;  /* round corners with Geko */
+  border-radius: 3px 3px; /* round corners with CSS3 compliant browsers */
+}
+#bp_cla {
+  background-position:-588px +28px;
+   height:23px;width:24px;
+ border:1px solid white;
+   -moz-border-radius: 3px;  /* round corners with Geko */
+  border-radius: 3px 3px; /* round corners with CSS3 compliant browsers */
+}
+#bp_cla.button:hover {
+  background-position:-588px +28px;
+}
+.pwg-icon-map{
+   background-image: url(themes/stripped_cuise_bloc/icon/map_s.png)
+}
+ #derivativeSwitchBox {color:"red",display:"block",z-index:100}
+   #derivativeSwitchBox a{color:"red",display:"block",z-index:100}
+
+   a.button, a.navButton, span.button, #icon_menu{
+    background-image: url(icon/buttons.png)
+   }
+
+
+ a {
+  color: #0f0f0f;
+}
+
+A:hover {
+  color: #4080FF;
+}
+
+#theHeader, #menuswitcher{
+color: #0f0f0f;
+}
+#menuswitcher:hover,h2 a:hover{
+color: #4080FF;
+}
+.browsePath, #theHeader, #imageTitle, .randomButtons, #footer_left, #copyright{
+color:#0f0f0f;
+}
+
+
+
+ul.categoryActions li a{
+color:#0f0f0f;
+}
+ul.categoryActions li a:hover{
+color: #4080FF;
+}
+/*==============================================================*/
+#theHeader *, h2 a , .titrePage a, .footer_login *, .navigationBar a, #tabZone *{
+color:#0f0f0f;
+}
+#theHeader *:hover, .titrePage a:hover, .footer_login *:hover, .navigationBar a:hover, #tabZone *:hover {
+color: #4080FF;
+}
+.browsePath, #theHeader, #imageTitle, .randomButtons, #footer_left, #copyright, #tabZone {
+border:0px;
+   background: url(themes/stripped_cuise_bloc/images/button-bg.png) ;
+color:#0f0f0f;
+}
+
+.titrePage .categoryActions {
+border:0px;
+top:0px;
+   background: url(themes/stripped_cuise_bloc/images/button-bg.png) ;
+     color:#0f0f0f;
+   }
+
+.gmapsMarkup {
+   background:  url(themes/stripped_cuise_bloc/images/bp3.jpg);
+min-width:300px;
+}
+.content bloc_stuff .isotope .isotope-item{
+         -moz-border-radius: 8px;  /* round corners with Geko */
+        border-radius: 8px 8px; /* round corners with CSS3 compliant browsers */
+      background:  url(themes/stripped_cuise_bloc/images/bp3.jpg) ;
+min-width:250px;
+width:auto;
+}
+.content_block, #the_page .middle_block,   .content_block .additional_info{
+        margin:0px; padding:5px;
+        border-color:#606060;
+        color:#0f0f0f;
+         -moz-border-radius: 8px;  /* round corners with Geko */
+        border-radius: 8px 8px; /* round corners with CSS3 compliant browsers */
+      background:  url(themes/stripped_cuise_bloc/images/bp3.jpg) ;
+
+   }
+ .titrePage img{
+ float:none;
+ width:10px;height:10px
+ }
+/*==============================================================*/
+#languageSwitchBox a{
+ color:#0f0f0f;
+}
+#languageSwitchBox a:hover{
+color: #4080FF;
+}
