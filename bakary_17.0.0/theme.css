@@ -1,0 +1,146 @@
+/* $Id: theme.css 1900 2007-03-12 22:33:53Z rub $ */
+
+/* text color */
+BODY, H1, H2, H3, DT,
+INPUT.rateButtonSelected /* <= why IE doesn't inherit this ? */ {
+	color: #000033; /* dimgray */
+}
+
+/* backgrounds */
+BODY, H2, H3, H4 .throw{
+   background-color: #FFFFcc;
+	background-image: url(images/bakary_802.png);
+	background-repeat: repeat-y;
+}
+
+H2, H3, H4{
+	font-family: Comic Sans MS;
+}
+
+#menubar DT{
+/*background-image: url(images/bakary_802_menu.png);*/
+background-color: #663300;
+font-family: Comic Sans MS;
+}
+
+#imageHeaderBar{
+/*background-color: #663300;*/
+}
+
+#imageToolBar{
+ /*background-color: #663300;*/
+}
+
+ A:hover{
+	/*background-color: #660000;*/
+	
+}
+
+.row1 {
+	/*background-color: #663300;*/
+}
+
+#menubar DL, #content, #imageToolBar, .header_notes, .content {
+  /*background-color: #eeeeee;*/
+}
+
+/* borders */
+#menubar DL{
+	border: 1px solid #99CCFF;
+}
+#content, #imageToolBar, #comments DIV.comment BLOCKQUOTE {
+	border: 1px solid #663300;
+}
+
+#theImage IMG {
+  border-color: #99ccff;
+}
+
+#content UL.thumbnail IMG {
+    border: 1px solid #99ccff;
+}
+
+FIELDSET, INPUT, SELECT, TEXTAREA,
+#content DIV.comment  A.illustration IMG, #infos,
+#content DIV.thumbnailCategory {
+  border: 1px solid #99ccff;
+}
+
+#comments DIV.comment BLOCKQUOTE {
+  border-left: 2px solid #696969;
+  background-color: #ffffcc;
+}
+
+#content UL.thumbnails SPAN.wrap2 {
+  border: 1px solid #99ccff;	/* thumbnails border color and style */
+  border-radius: 4px 4px;	/* round corners with CSS3 compliant browsers */
+}
+
+#content UL.thumbnails SPAN.wrap2:hover{
+	background-color: #6F3700;
+	border-color: #464600; /* thumbnails border color when mouse cursor is over it */
+	color: black;
+}
+
+#content UL.thumbnailCategories DIV.thumbnailCategory:hover, #content UL.thumbnailCategories DIV.thumbnailCategory:hover A {
+	background-color: #99CCFF;
+	border-color: #464600; /* thumbnails border color when mouse cursor is over it */
+	color: black;
+	border-radius: 4px 4px;	/* round corners with CSS3 compliant browsers */
+}
+	
+/* links */
+A, INPUT.rateButton {
+	color: #000033;
+	background: transparent;
+}
+
+A:hover, INPUT.rateButton:hover {
+	color: #ffffcc;
+}
+
+#imageToolBar A, #imageToolBar A:hover {
+    border-bottom: none;
+}
+
+A.navThumb, A.navThumb:hover {
+    border-bottom: none;
+}
+
+/* others */
+.pleaseNote {
+    background: #9c9c9c;
+    color: #ffff99;
+    padding: 1ex;
+    font-weight: bold;
+}
+
+/*calendar elements
+SPAN.calItemEmpty { color: silver; }
+
+SPAN.calItem, SPAN.calItemEmpty
+{
+  border: 1px solid silver;
+}
+
+/* nice looking month calendar
+TD.calDayCellEmpty, TD.calDayCellFull { border: 1px solid #7E7262;}
+
+TD.calDayCellEmpty { color: silver; }
+
+.calBackDate { color: #000; }
+.calForeDate { color: #fff; }
+.virtual_cat { background: #fff !important; }
+.qsearch { font-size: 80%; font-style: normal; }
+#mbMenu #quicksearch > p { text-align: left; }
+#qsearchInput { color: #d3d3d3; }
+#qsearchInput:focus { color: #005e89; }
+
+.tabsheet li,
+.tabsheet li a { color: #005e89; }
+.tabsheet li a:hover { color: #858460; }
+.tabsheet li { background-color: #fff; }
+.selected_tab { background-color: #d3d3d3 !important; }
+ul.tabsheet { border-color: #858460; }
+.tabsheet li { border: 1px solid #696969; }
+.tabsheet li:hover { border-color: #858460 !important; }*/
