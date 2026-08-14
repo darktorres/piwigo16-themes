@@ -1,0 +1,20 @@
+{
+    "id": "Moewp",
+    "name": "MoeWP Theme",
+    "version": "17.0.0",
+    "description": "Pink-toned modification of the default Sylvia theme, originally built for moewp.com.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\Moewp\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=526",
+    "author": "maramail",
+    "hasSettings": false,
+    "parent": "default",
+    "iconDir": "themes/Moewp/icon",
+    "mimeIconDir": "themes/Moewp/icon/mimetypes/",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\Moewp\\": "src/"
+        }
+    }
+}
