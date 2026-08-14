@@ -158,12 +158,65 @@ Full per-theme breakdown: `THEME_PORTING_AUDIT.md`.
 - **Raw DB access live in `themeconf.inc.php`**: 7/137 themes (5%) —
   smaller than plugins' 97/406, but real; check before assuming a
   theme's own `themeconf.inc.php` is DB-free.
-- **`pwg_mail()`, `$_SESSION`, `ws_add_methods` — genuinely zero across
-  every theme in this repo**, confirmed independently (not a script
-  artifact — cross-checked with a separate plain `grep -rl '$_SESSION'`
-  across the whole repo, also zero). Unlike plugins, none of these are
-  a real concern for theme porting — themes are presentation-layer only
-  in this catalog.
+- **`pwg_mail()`, `ws_add_methods` — genuinely zero across every theme
+  in this repo**, confirmed independently (not a script artifact —
+  cross-checked with a separate plain `grep`, also zero). Unlike
+  plugins, neither is a real concern for theme porting.
+- **`$_SESSION` is *not* actually zero — the literal-string scan missed
+  wrapper-function session access.** The static audit found zero
+  literal `$_SESSION` occurrences, but that only catches the raw
+  superglobal, not core's own `pwg_set_session_var()`/
+  `pwg_get_session_var()` wrapper functions, which never spell out
+  `$_SESSION` in the calling file. Found live during the 2026-08-14
+  migration run: `Versa_0.7` and `simpleng_15.b` both call
+  `pwg_set_session_var('show_metadata', true)` unconditionally at
+  `themeconf.inc.php` load time — a write to the same shared,
+  un-namespaced core session key `PictureController.php`/
+  `SessionService.php` still read/write in `piwigo17-rewrite-sql`
+  today. Same "check for the wrapper functions too" correction applies
+  to `../piwigo16-plugins/CLAUDE.md`'s own `$_SESSION` count.
+
+### New gap categories, found only by attempting a real migration (2026-08-14)
+
+Static grep/byte-scan pattern matching cannot detect these — they only
+surfaced when 101 "fully clean" themes were actually attempted (one
+real porting agent per theme, instructed to re-verify "clean" against
+the real source first, stop rather than guess on any real gap). Only
+50/101 (50%) turned out genuinely clean. Full breakdown, including
+every affected theme by name: `THEME_PORTING_AUDIT.md`'s own "Verified
+migration outcome" section.
+
+- **Legacy pre-2.5 "template family" shape — a structural mismatch,
+  not a missing accessor (13/101 themes).** `themeconf.inc.php`
+  declares `'template' => 'yoga'` (or another shared template package)
+  plus a `'template_dir'`, instead of the modern `'name'`/`'parent'`
+  self-contained shape this guide documents translating. These themes
+  ship zero page templates of their own and depend entirely on a
+  shared template package this fork doesn't have at all. There's no
+  documented translation for this shape — it isn't a gap in
+  `ExtensionContext`, it's a mismatch with the one-directory porting
+  model itself. Don't assume a theme with `none` in the Maintain column
+  is even the right shape to try porting before checking this first.
+- **Theme packs bundling multiple sub-themes in one directory (5/101
+  themes).** A single legacy directory containing several independent
+  `themeconf.inc.php`-bearing sub-theme folders (e.g. one pack held 6
+  color variants, each its own real theme). Each real sub-theme inside
+  needs its own separate port; the wrapping directory itself was never
+  a portable unit and the audit had no way to detect this from a
+  root-level scan.
+- **PhpWebGallery-era "themes" that aren't real Piwigo 2.x+ themes at
+  all (10/101 themes).** 2005-2006-era template packages (some with
+  `piwigo_compat` as low as `["1.4"]`) with zero PHP files anywhere,
+  predating `themeconf.inc.php` entirely — there's nothing to port
+  *from* in the shape this guide assumes.
+- **Smarty compile-time hooks (`set_prefilter()`/`set_extents()`) have
+  no equivalent at all — same gap as plugins.** `$template->
+  set_prefilter()` (a regex/callback rewrite of a template's own
+  source before it compiles) and `set_extents()` (remaps which
+  physical `.tpl` backs a template name) intervene in template
+  *compilation*, not rendered output — nothing in `ExtensionContext`/
+  `Template` hooks into that at all on this fork (which compiles Latte,
+  not Smarty). Affected 8 themes in the migration run.
 
 **Scope boundary, already deferred once**: `elegant_17.0.0`'s own
 WIP explicitly defers porting the theme's admin settings page
