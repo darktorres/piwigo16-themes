@@ -1,0 +1,64 @@
+{* Port of OS_glass_2.4.0/local_head.tpl (P27, piwigo17-rewrite-sql). See
+   src/Theme.php's own class docblock for why the tipTip init script was
+   moved out to tooltips-init.js rather than kept inline here. *}
+
+{capture $tmpFooterScript}
+var max_dim_width = 0;
+var max_dim_height = 0;
+jQuery(window).load(function() {
+  $(".thumbnails img").each(function () {
+    if (jQuery(this).height() > max_dim_height)
+      max_dim_height = jQuery(this).height() + 10;
+    if (jQuery(this).width() > max_dim_width)
+      max_dim_width = jQuery(this).width() + 10;
+
+    jQuery(".wrap2")
+      .css('width', max_dim_width+'px')
+      .css('height', max_dim_height+'px');
+  });
+});
+{/capture}
+{do footerScript($tmpFooterScript, 'jquery')}
+
+{do combineScript(id: 'jquery.tipTip.minified', load: 'header', require: 'jquery', path: 'themes/OS_glass/tiptip/jquery.tipTip.minified.js')}
+{do combineScript(id: 'OS_glass.tooltips', load: 'footer', require: 'jquery.tipTip.minified', path: 'themes/OS_glass/tooltips-init.js')}
+
+<!--[if lt IE 7]>
+<style>
+	#menubar dl, #section_in {
+	background:  #FFF!important;
+	}
+	/* contenu "section" */
+	#section_up_left, #section_up, #section_up_right, #section_left, #section_bottom_left, #section_bottom, #section_bottom_right, #section_right{
+	background:none!important;
+	}
+</style>
+<![endif]-->
+<!--[if IE 7]>
+<style>
+	#menubar dl, #section_in {
+	background:  #FFF!important;
+	}
+	/* contenu "section" */
+	#section_up_left, #section_up, #section_up_right, #section_left, #section_bottom_left, #section_bottom, #section_bottom_right, #section_right{
+	background:none!important;
+	}
+	BODY#theCommentsPage .content,
+	BODY#theUploadPage .content,
+	BODY#theRegisterPage .content,
+	BODY#theIdentificationPage .content,
+	BODY#theProfilePage .content,
+	BODY#theSearchPage .content,
+	BODY#theAboutPage .content,
+	BODY#thePopuphelpPage .content,
+	BODY#thePasswordPage .content,
+	BODY#theNotificationPage .content,
+	BODY#theTagsPage .content,
+	BODY#theNBMPage .content,
+	#action_pict,
+	#comments
+	{
+	background:  #FFF!important;
+	}
+</style>
+<![endif]-->
