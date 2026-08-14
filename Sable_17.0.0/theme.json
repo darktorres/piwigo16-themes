@@ -1,0 +1,24 @@
+{
+    "$schema": "https://raw.githubusercontent.com/darktorres/piwigo17/17.x-rewrite/docs/schemas/theme.schema.json",
+    "id": "Sable",
+    "name": "Sable",
+    "version": "17.0.0",
+    "description": "A sand/blue modification of the yoga/Sylvia theme.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\Sable\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=366",
+    "author": "pbra",
+    "authorUri": "http://www.brangier.com/piwigo/",
+    "hasSettings": false,
+    "parent": "default",
+    "loadParentCss": true,
+    "localHead": "local_head.latte",
+    "iconDir": "themes/Sable/icon",
+    "mimeIconDir": "themes/Sable/icon/mimetypes/",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\Sable\\": "src/"
+        }
+    }
+}
