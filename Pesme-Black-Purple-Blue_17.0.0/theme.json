@@ -1,0 +1,18 @@
+{
+    "id": "Pesme-Black-Purple-Blue",
+    "name": "Theme Pesme-Black-Purple-Blue",
+    "version": "17.0.0",
+    "description": "Skin based on yoga with black, purple and blue colors giving a good representation of pictures on the website.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\PesmeBlackPurpleBlue\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=68",
+    "author": "iguane39",
+    "hasSettings": false,
+    "localHead": "local_head.latte",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\PesmeBlackPurpleBlue\\": "src/"
+        }
+    }
+}
