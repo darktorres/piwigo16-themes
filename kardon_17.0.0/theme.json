@@ -1,0 +1,22 @@
+{
+    "$schema": "https://raw.githubusercontent.com/darktorres/piwigo17/17.x-rewrite/docs/schemas/theme.schema.json",
+    "id": "kardon",
+    "name": "Kardon",
+    "version": "17.0.0",
+    "description": "Sand-toned gallery theme with a photo-centered slideshow.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\Kardon\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=399",
+    "author": "plg",
+    "hasSettings": false,
+    "parent": "default",
+    "loadParentCss": true,
+    "loadParentLocalHead": false,
+    "iconDir": "themes/kardon/icon",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\Kardon\\": "src/"
+        }
+    }
+}
