@@ -1,0 +1,24 @@
+{
+    "id": "naive",
+    "name": "Naive",
+    "version": "17.0.0",
+    "description": "'Naïve' is a light and clean theme for Piwigo. It is derived from the 'simple' themes.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\Naive\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=593",
+    "author": "d-matt",
+    "authorUri": "https://github.com/d-matt/naive",
+    "hasSettings": false,
+    "parent": "default",
+    "loadParentCss": false,
+    "loadParentLocalHead": false,
+    "localHead": "local_head.latte",
+    "iconDir": "themes/naive/icon",
+    "mimeIconDir": "themes/default/icon/mimetypes/",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\Naive\\": "src/"
+        }
+    }
+}
