@@ -1,0 +1,21 @@
+{
+    "id": "Pure_grey",
+    "name": "Pure_grey",
+    "version": "17.0.0",
+    "description": "This theme is a subtle mix of grey with rounded corners and a slight glossy effect",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\PureGrey\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=445",
+    "author": "flop25",
+    "authorUri": "http://www.planete-flop.fr/",
+    "hasSettings": false,
+    "parent": "Pure_default",
+    "loadParentCss": true,
+    "colorscheme": "dark",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\PureGrey\\": "src/"
+        }
+    }
+}
