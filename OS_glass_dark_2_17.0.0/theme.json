@@ -1,0 +1,22 @@
+{
+    "id": "OS_glass_dark_2",
+    "name": "OS_glass_dark_2",
+    "version": "17.0.0",
+    "description": "Black/dark-blue glass-effect child theme of OS_default, with faded bars, rounded thumbnails, icon tooltips, a horizontal top menu, and a collapsible left-hand menu shown on every page except photo pages.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\OSGlassDark2\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=516",
+    "author": "flop25",
+    "authorUri": "http://www.planete-flop.fr",
+    "hasSettings": false,
+    "parent": "OS_default",
+    "localHead": "local_head.latte",
+    "iconDir": "themes/OS_default/icon",
+    "mimeIconDir": "themes/OS_default/icon/mimetypes/",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\OSGlassDark2\\": "src/"
+        }
+    }
+}
