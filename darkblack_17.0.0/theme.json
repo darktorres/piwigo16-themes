@@ -1,0 +1,17 @@
+{
+    "id": "darkblack",
+    "name": "yoga-darkblack",
+    "version": "17.0.0",
+    "description": "A black, grey and red theme for yoga. Inspired by yoga/dark.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\Darkblack\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=198",
+    "author": "Tael_",
+    "hasSettings": false,
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\Darkblack\\": "src/"
+        }
+    }
+}
