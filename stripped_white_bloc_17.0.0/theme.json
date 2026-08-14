@@ -1,0 +1,24 @@
+{
+    "id": "stripped_white_bloc",
+    "name": "White Stripped & Columns",
+    "version": "17.0.0",
+    "description": "White-background, color-inverted child skin of the Stripped & Columns theme; overrides only colors and block backgrounds, no layout CSS of its own.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\StrippedWhiteBloc\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=646",
+    "author": "JJF",
+    "authorUri": "http://fristersoft.dyndns.org",
+    "hasSettings": false,
+    "parent": "stripped_black_bloc",
+    "loadParentCss": true,
+    "loadParentLocalHead": true,
+    "iconDir": "themes/stripped/icon",
+    "imgDir": "themes/stripped_white_bloc/img",
+    "mimeIconDir": "themes/default/icon/mimetypes/",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\StrippedWhiteBloc\\": "src/"
+        }
+    }
+}
