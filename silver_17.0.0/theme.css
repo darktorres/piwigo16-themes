@@ -1,0 +1,135 @@
+/* $Id: theme.css 1516 2006-07-29 10:02:32Z chrisaga $ */
+
+/* text color */
+BODY, H1, H3, DT,
+INPUT.rateButtonSelected /* <= why IE doesn't inherit this ? */ {
+  color:#404040;
+}
+
+H2, #menubar DT, .throw {
+  color: #606060;
+}
+
+#content .navigationBar {
+  color: #aaaaaa;
+}
+#content .pageNumberSelected {
+  color: #000000;
+}
+
+/* backgrounds */
+BODY {
+  background-color: #D3DEE3	;
+}
+
+H3, #the_page, #imageHeaderBar, #imageToolBar A:hover, .row1  {
+  background-color: #EFF3F5;
+}
+
+#menubar DL, #content, #imageToolBar {
+  background-color: #D3DEE3;
+}
+
+H2, #menubar DT, .throw  {
+  background-image: url(images/tableh1_bg.png);
+}
+
+#imageHeaderBar H2 {
+  background-image: none;
+  background-color: transparent;
+  border: none;
+}
+
+#imageHeaderBar {
+  background-image: url(images/tableh2_bg.png);
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* borders */
+#menubar DL, #content,
+#comments DIV.comment BLOCKQUOTE {
+  border: 1px solid #000000;
+}
+
+#imageHeaderBar {
+  border-top: 1px solid #000000;
+}
+H2, #menubar DT, #imageToolBar {
+  border-bottom: 1px solid #000000;
+}
+
+#theImage IMG {
+  border-color: #000000;
+}
+
+#content UL.thumbnail IMG {
+  border: 1px solid #7D95B1;
+}
+
+FIELDSET, INPUT, SELECT, TEXTAREA,
+#content DIV.comment  A.illustration IMG, #infos,
+#content DIV.thumbnailCategory {
+  border: 1px solid #7D95B1;
+}
+
+#comments DIV.comment BLOCKQUOTE {
+  border-left: 2px solid #7D95B1;
+}
+
+#content UL.thumbnails SPAN.wrap2 {
+  border: 1px solid silver;	/* thumbnails border color and style */
+  -moz-border-radius: 4px;	/* round corners with Geko */
+  border-radius: 4px 4px;	/* round corners with CSS3 compliant browsers */
+}
+#content UL.thumbnails SPAN.wrap2:hover {
+  border-color: #7794AD;		/* thumbnails border color when mouse cursor is over it */
+}
+
+/* links */
+A, INPUT.rateButton {
+  color: #296593;
+}
+
+A:hover {
+  color: #1D405B;
+}
+
+#imageToolBar A, #imageToolBar A:hover {
+  border-bottom: none;
+}
+
+A.navThumb, A.navThumb:hover {
+  border-bottom: none;
+}
+
+/* others */
+.pleaseNote {
+  background: #9c9c9c;
+  color: #ffff99;
+  padding: 1ex;
+  font-weight: bold;
+}
+#the_page {
+  border: 1px solid #e0e0e0;
+  padding-top: 5px;
+  padding-bottom:30px;
+  text-align:center;
+  display:block;
+}
+
+/*calendar elements*/
+SPAN.calItemEmpty { color: #C0C0FF; }
+
+SPAN.calItem, SPAN.calItemEmpty
+{
+  border: 0px solid gray;
+}
+
+/* nice looking month calendar*/
+TD.calDayCellEmpty, TD.calDayCellFull { border: 1px solid #C9B057;}
+
+TD.calDayCellEmpty { color: #C0C0FF; }
+
+.calBackDate { color: #000; }
+.calForeDate { color: #fff; }
