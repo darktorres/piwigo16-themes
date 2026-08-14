@@ -1,0 +1,21 @@
+{
+    "id": "gpa",
+    "name": "Theme gpa",
+    "version": "17.0.0",
+    "description": "Blue is the main color for this Yoga graphical theme.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\Gpa\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=114",
+    "author": "Grand-Pa",
+    "hasSettings": false,
+    "parent": "default",
+    "loadParentCss": true,
+    "localHead": "local_head.latte",
+    "iconDir": "themes/gpa/icon",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\Gpa\\": "src/"
+        }
+    }
+}
