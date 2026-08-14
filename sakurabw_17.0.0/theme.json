@@ -1,0 +1,21 @@
+{
+    "id": "sakurabw",
+    "name": "Sakura BW",
+    "version": "17.0.0",
+    "description": "Dark background, mainly using gray levels. Fixed width. Compatible for Piwigo v2.4+",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\Sakurabw\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=486",
+    "author": "matthias",
+    "authorUri": "https://piwigo.org",
+    "hasSettings": false,
+    "parent": "default",
+    "iconDir": "themes/sakurabw/icon",
+    "mimeIconDir": "themes/sakurabw/icon/mimetypes/",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\Sakurabw\\": "src/"
+        }
+    }
+}
