@@ -1,0 +1,22 @@
+{
+    "$schema": "https://raw.githubusercontent.com/darktorres/piwigo17/17.x-rewrite/docs/schemas/theme.schema.json",
+    "id": "Pepito",
+    "name": "Pepito",
+    "version": "17.0.0",
+    "description": "Here is the first draft of my theme 'Pepito.' It was made from the theme 'sakurabw'. Your feedback is welcome!",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\Pepito\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=576",
+    "author": "alahel76",
+    "hasSettings": false,
+    "parent": "default",
+    "loadParentCss": true,
+    "iconDir": "themes/Pepito/icon",
+    "mimeIconDir": "themes/Pepito/icon/mimetypes/",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\Pepito\\": "src/"
+        }
+    }
+}
