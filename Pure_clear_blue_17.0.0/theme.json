@@ -1,0 +1,22 @@
+{
+    "$schema": "https://raw.githubusercontent.com/darktorres/piwigo17/17.x-rewrite/docs/schemas/theme.schema.json",
+    "id": "Pure_clear_blue",
+    "name": "Pure_clear_blue",
+    "version": "17.0.0",
+    "description": "This is my first style. Rounded corners, a tranquil blue - a very peaceful, like-able theme.",
+    "license": "GPL-2.0-or-later",
+    "minPiwigo": "17.0.0",
+    "main": "Piwigo\\Theme\\PureClearBlue\\Theme",
+    "homepage": "https://piwigo.org/ext/extension_view.php?eid=383",
+    "author": "flop25",
+    "authorUri": "http://www.planete-flop.fr/",
+    "hasSettings": false,
+    "parent": "Pure_default",
+    "loadParentCss": true,
+    "colorscheme": "light",
+    "autoload": {
+        "psr-4": {
+            "Piwigo\\Theme\\PureClearBlue\\": "src/"
+        }
+    }
+}
