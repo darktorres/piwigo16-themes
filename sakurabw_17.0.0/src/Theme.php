@@ -32,18 +32,10 @@ use Piwigo\PluginConfig\ExtensionInterface;
  * install should confirm the 'default' parent theme's base CSS still
  * loads underneath sakurabw's own overrides; if not, add
  * "loadParentCss": true to theme.json.
- *
- * boot() stores the context for interface-contract consistency, even
- * though nothing here currently reads from it.
  */
 final class Theme implements ExtensionInterface
 {
-    private ExtensionContext $context;
-
-    public function boot(ExtensionContext $context): void
-    {
-        $this->context = $context;
-    }
+    public function boot(ExtensionContext $context): void {}
 
     public function install(): void {}
 

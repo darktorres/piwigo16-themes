@@ -58,12 +58,7 @@ use Piwigo\PluginConfig\ExtensionInterface;
  */
 final class Theme implements ExtensionInterface
 {
-    private ExtensionContext $context;
-
-    public function boot(ExtensionContext $context): void
-    {
-        $this->context = $context;
-    }
+    public function boot(ExtensionContext $context): void {}
 
     public function install(): void {}
 
