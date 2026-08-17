@@ -3,10 +3,10 @@
 A PEM-mirror catalog of legacy Piwigo themes: `manifest.json` (one entry
 per theme/revision) plus one directory + zip per theme, downloaded from
 `piwigo.org/ext`. Sibling to `../piwigo16-plugins`, which already has its
-own porting guide for `../piwigo17-rewrite-sql` — read that first if
+own porting guide for `../piwigo17-rewrite` — read that first if
 you haven't; this guide only documents where themes genuinely differ.
 
-## Porting a theme to piwigo17-rewrite-sql (P27)
+## Porting a theme to piwigo17-rewrite (P29)
 
 Themes use the **same shared `Piwigo\PluginConfig\ExtensionInterface`**
 plugins do — there is no separate `ThemeInterface`. `ThemeRegistry` has
@@ -14,12 +14,25 @@ zero knowledge of `themeconf.inc.php`, so an unported theme simply can't
 be activated (`ThemeRegistry::loadManifest()` throws `ThemeValidationException`,
 "no validated manifest," for anything without a real `theme.json`).
 
-No theme port has been committed yet. `elegant_17.0.0/` exists on disk
-with a complete-looking `theme.json` + `src/Theme.php`, but it is
-**uncommitted work-in-progress** (untracked, `git status` dirty) — read
-it for reference, but verify and finish it (including a real live
-install) before treating it as done. Untouched targets:
-`modus_16.3.0.1`, `smartpocket_16.3.0`.
+50 themes are ported and committed as of 2026-08-14
+(`THEME_PORTING_AUDIT.md`'s "Verified migration outcome" table has the
+full list; e.g. `bakary_17.0.0/`, `white_17.0.0/`). Remaining
+first-party/bundled theme targets, still unstarted in the target repo's
+own `themes/` directory (P29.6): `modus_16.3.0.1`, `smartpocket_16.3.0`.
+(An earlier `elegant_17.0.0/` WIP port existed only as an uncommitted
+working-tree state in a prior session and is gone — not on disk, never
+committed, no history of it anywhere in this repo. Don't reference it as
+prior art; if `elegant` needs porting again, start fresh.)
+
+**Target-repo churn breaks already-ported extensions silently — see
+`../piwigo16-plugins/CLAUDE.md`'s own warning about this.** The 2026-08-16
+event-system rework (return value no longer read by `dispatch()`,
+every `Piwigo\Event\Lifecycle\*`/`Location\*`/etc. class renamed and
+relocated) hit all 26 ported plugins; none of the 50 ported themes
+happened to reference an event class, so none were affected this time
+— but that's luck, not a guarantee for future theme ports. Cross-check
+any event import against `../piwigo17-rewrite/docs/events-legacy-map.md`
+before trusting it.
 
 ### What's different from plugins
 
@@ -35,7 +48,7 @@ has: `parent` (parent theme id for inheritance), `loadParentCss`,
 `loadParentLocalHead`, `assets`, `localHead` (a template fragment
 injected into `<head>`), `colorscheme`, `useStandardPages`, `iconDir`,
 `imgDir`, `mimeIconDir`. Schema:
-`../piwigo17-rewrite-sql/docs/schemas/theme.schema.json`. Same hard
+`../piwigo17-rewrite/docs/schemas/theme.schema.json`. Same hard
 requirement as plugins: `id` must equal the installed directory
 basename, or `ThemeRegistry::loadManifest()` throws.
 
@@ -62,8 +75,8 @@ basename, or `ThemeRegistry::loadManifest()` throws.
   recognized at all — there's no 2.7-style `.class.php` check for
   themes the way plugins have one. Don't assume such a file is
   load-bearing; only the `admin/maintain.inc.php` path counts. 29 real
-  themes in this repo have one, including `smartpocket_16.3.0` and
-  `modus_16.3.0.1` (2 of the 3 remaining targets).
+  themes in this repo have one, including both remaining P29.6 theme
+  targets, `smartpocket_16.3.0` and `modus_16.3.0.1`.
 - The base `ThemeMaintain` class
   (`piwigo16/include/functions_plugins.inc.php:73-95`) only declares
   **3 hooks**, not 5: `activate($theme_version): array`,
@@ -104,20 +117,20 @@ raw SQL (`DELETE FROM config WHERE param="modus_theme"`), hitting the
 same "no raw DB access at all" gap the plugins guide documents.
 `smartpocket_16.3.0/admin/maintain.inc.php`'s `smartpocket_maintain
 extends ThemeMaintain` class calls `conf_delete_param('smartpocket')`
-in `delete()` — the same settings-delete gap (`ExtensionContext` has no
-`deleteSetting()` yet).
+in `delete()` — maps directly onto `ExtensionContext::deleteSetting()`,
+which now exists.
 
 **Everything else is unchanged from the plugins guide**: `boot()` timing
 caveats, the `ExtensionContext` accessor list (including that it's
-extensible on demand), the `$template->assign()` → `template()->concat()`
-rebuild, the zip-repackaging requirement (bare `<id>` internal folder,
-verified on `elegant_16.3.0.zip` → `elegant_16.3.0/` vs. the WIP
-`elegant_17.0.0.zip` → `elegant/`), and the `manifest.json`
-`<id>_17.0.0` bookkeeping (`revision_id: "local-<id>-<version>"` — now
-used twice, language_switch committed + elegant's WIP entry, still not
-formal policy but a real precedent both times). Verify end-to-end
-against a live `piwigo17-rewrite-sql` instance before calling a theme
-port done — the WIP `elegant_17.0.0` has not been verified this way yet.
+extensible on demand), the mutate-in-place `dispatch()` contract for any
+filter event a theme does subscribe to, the event-class lookup via
+`docs/events-legacy-map.md`, the `$template->assign()` →
+`template()->concat()` rebuild, the zip-repackaging requirement (bare
+`<id>` internal folder, e.g. `bakary_17.0.0.zip` → `bakary/`), and the
+`manifest.json` `<id>_17.0.0` bookkeeping (`revision_id:
+"local-<id>-<version>"`, now a real precedent across all 50 ported
+themes, still not formal policy). Verify end-to-end against a live
+`piwigo17-rewrite` instance before calling a theme port done.
 
 ### Known gaps beyond one theme's lifecycle hooks
 
@@ -127,41 +140,34 @@ section: surveyed all 137 themes in this repo via a byte-level scan
 apply here too), and adversarially checked against real dispatch code.
 Full per-theme breakdown: `THEME_PORTING_AUDIT.md`.
 
-- **Admin settings pages — the routing genuinely works, same as
-  plugins, and fatals the same way.** 35/137 themes (26%) ship their
-  own `admin/admin.inc.php` settings page. Read
-  `Controller\Admin\ThemeSubController::handle()` directly: it
-  validates the theme id against `ExtensionScanner`'s scan, then does
-  `include_once $this->currentConfig->themesPath . $theme .
-  '/admin/admin.inc.php'` — a real, live raw-include, not dead code
-  (its own docblock: "Replaces `admin/theme.php`'s own body... dynamically
-  includes that theme's own `admin/admin.inc.php`"). Same fatal as
-  plugins' `admin.php`: nothing in this fork ever sets
-  `$GLOBALS['template']`, so any `global $template; $template->assign(...)`
-  pattern fatals on a null method call. Only 3/35 admin pages use that
-  exact pattern here (themes are far lighter on `$template->assign()`
-  than plugin settings pages tend to be) — 32/35 (91%) are "risky" by
-  the broader check (any of `global $template`/`$conf`/`$user`/`$page`,
-  `pwg_query()`, `load_language()`), only 3/35 (9%) are "clean" by that
-  check, and even those aren't confirmed working, just not hitting the
-  most obvious breakage. This is the same gap category as `elegant_17.0.0`'s
-  own WIP already deferred (see below) — now quantified across the
-  whole catalog, not just elegant's own case.
-- **Raw DB access in maintain hooks**: 22/137 themes (16%) call
-  `pwg_query()` in `admin/maintain.inc.php` — `modus_16.3.0.1` (cited
-  above) is one concrete example, not the only one.
-- **Settings-delete gap is much rarer here than in plugins**: only
-  1/137 themes (`smartpocket_16.3.0`, cited above) calls
-  `conf_delete_param()` in its maintain hook — vs. 95/406 (23%) in
-  `../piwigo16-plugins`. Same gap, same fix needed, just far less
-  common in this catalog.
+- **Admin settings pages — same as plugins: no raw-include path exists
+  at all anymore, every one needs a real rewrite.** 35/137 themes (26%)
+  ship their own `admin/admin.inc.php` settings page. `Controller\
+  Admin\ThemeSubController` used to `include_once` a theme's raw
+  `admin/admin.inc.php`, which fataled for the 3/35 using `global
+  $template; $template->assign(...)` and wasn't confirmed working for
+  the other 32/35 either. That raw-include mechanism is gone outright
+  (P29.15) — see `../piwigo16-plugins/CLAUDE.md`'s own "Admin settings
+  pages" entry for the replacement `SettingsPageInterface` mechanism,
+  which applies identically to themes via `ThemeRegistry::
+  bootForSettingsPage()`.
+- **Raw DB access in maintain hooks — still fully open**: 22/137 themes
+  (16%) call `pwg_query()` in `admin/maintain.inc.php` —
+  `modus_16.3.0.1` (cited above) is one concrete example, not the only
+  one. `ExtensionContext` still has no general DB surface.
+- **Settings-delete — closed, same as plugins.** Only 1/137 themes
+  (`smartpocket_16.3.0`, cited above) calls `conf_delete_param()` in its
+  maintain hook — vs. 95/406 (23%) in `../piwigo16-plugins` — but
+  `ExtensionContext::deleteSetting()` now covers it either way.
 - **Raw DB access live in `themeconf.inc.php`**: 7/137 themes (5%) —
   smaller than plugins' 97/406, but real; check before assuming a
   theme's own `themeconf.inc.php` is DB-free.
 - **`pwg_mail()`, `ws_add_methods` — genuinely zero across every theme
   in this repo**, confirmed independently (not a script artifact —
   cross-checked with a separate plain `grep`, also zero). Unlike
-  plugins, neither is a real concern for theme porting.
+  plugins, neither is a real concern for theme porting (and
+  `ExtensionContext::mail()` now covers `pwg_mail()` regardless, should
+  a future theme need it).
 - **`$_SESSION` is *not* actually zero — the literal-string scan missed
   wrapper-function session access.** The static audit found zero
   literal `$_SESSION` occurrences, but that only catches the raw
@@ -172,7 +178,7 @@ Full per-theme breakdown: `THEME_PORTING_AUDIT.md`.
   `pwg_set_session_var('show_metadata', true)` unconditionally at
   `themeconf.inc.php` load time — a write to the same shared,
   un-namespaced core session key `PictureController.php`/
-  `SessionService.php` still read/write in `piwigo17-rewrite-sql`
+  `SessionService.php` still read/write in `piwigo17-rewrite`
   today. Same "check for the wrapper functions too" correction applies
   to `../piwigo16-plugins/CLAUDE.md`'s own `$_SESSION` count.
 
@@ -218,9 +224,9 @@ migration outcome" section.
   `Template` hooks into that at all on this fork (which compiles Latte,
   not Smarty). Affected 8 themes in the migration run.
 
-**Scope boundary, already deferred once**: `elegant_17.0.0`'s own
-WIP explicitly defers porting the theme's admin settings page
-(`admin/admin.inc.php` + `admin.tpl`) and keeps `hasSettings: false`
-rather than build it. A theme's admin settings UI is a separate,
-unsolved piece of work — don't assume it's covered by the pattern
-above.
+**Scope boundary**: a theme with an `admin/admin.inc.php` settings page
+needs `SettingsPageInterface::handleSettingsRequest()` actually
+implemented, or `hasSettings: false` and the settings UI dropped
+entirely — don't assume a theme port is done just because
+`theme.json`/`Theme.php` exist if the legacy theme shipped its own
+settings page.
