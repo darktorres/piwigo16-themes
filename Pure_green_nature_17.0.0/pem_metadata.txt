@@ -1,4 +1,0 @@
-File automatically created from SVN or Git repository.
-
-URL: https://github.com/flop25/Pure_green_nature/ 
-Revision: 586a3760d1446cb9756a5293753ea1c756983984 (Sun Mar 14 18:54:38 2021 +0100)

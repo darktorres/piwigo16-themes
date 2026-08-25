@@ -1,4 +1,0 @@
-File automatically created from SVN or Git repository.
-
-URL: https://github.com/flop25/Pure_grey_plastic/ 
-Revision: b2e7bad4a1b18e17b81a8ed9df0c9dbcad75597b (Sun Mar 14 18:54:56 2021 +0100)

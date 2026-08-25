@@ -10,6 +10,16 @@ meant in practice for themes specifically.
 
 ## Verified migration outcome (2026-08-14)
 
+**Reverted 2026-08-25.** The "genuinely clean" verdict below turned out not
+to mean bug-free in practice, the same lesson learned the hard way on the
+plugin side (see `../piwigo16-plugins/PLUGIN_PORTING_AUDIT.md`'s own note).
+All 51 `*_17.0.0/` port directories and zips (50 from this table plus one
+entry with no matching directory), and their `manifest.json` entries, were
+deleted; re-porting starts fresh. The table below is kept as a record of
+what this audit's static pattern-matching *thought* was clean -- it was not
+a reliable predictor, so don't treat a "Ported" row here as license to skip
+verification on the next attempt.
+
 All 101 themes this audit flagged "fully clean" were actually attempted, one
 real porting agent per theme, each instructed to re-verify the "clean"
 classification against the theme's real source before writing anything. (A

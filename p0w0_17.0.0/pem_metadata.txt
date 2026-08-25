@@ -1,4 +1,0 @@
-File automatically created from SVN repository.
-
-URL: http://piwigo.org/svn/extensions/p0w0 
-Revision: 29802

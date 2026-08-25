@@ -14,11 +14,17 @@ zero knowledge of `themeconf.inc.php`, so an unported theme simply can't
 be activated (`ThemeRegistry::loadManifest()` throws `ThemeValidationException`,
 "no validated manifest," for anything without a real `theme.json`).
 
-50 themes are ported and committed as of 2026-08-14
-(`THEME_PORTING_AUDIT.md`'s "Verified migration outcome" table has the
-full list; e.g. `bakary_17.0.0/`, `white_17.0.0/`). Remaining
-first-party/bundled theme targets, still unstarted in the target repo's
-own `themes/` directory (P29.6): `modus_16.3.0.1`, `smartpocket_16.3.0`.
+**Reverted 2026-08-25: zero themes are ported right now.** The 51
+`*_17.0.0/` ports that existed (50 from the 2026-08-14 "Verified
+migration outcome" table below, plus one entry with no matching
+directory) were found not to have been ported properly, the same
+quality problem as `../piwigo16-plugins`'s ports — see that repo's
+`CLAUDE.md` for the concrete AdminTools example. All port directories
+and zips, and their `manifest.json` entries, were deleted; re-porting
+starts fresh, this time with more rigorous verification before calling
+anything done. Remaining first-party/bundled theme targets, still
+unstarted in the target repo's own `themes/` directory (P29.6):
+`elegant_16.3.0`, `modus_16.3.0.1`, `smartpocket_16.3.0`.
 (An earlier `elegant_17.0.0/` WIP port existed only as an uncommitted
 working-tree state in a prior session and is gone — not on disk, never
 committed, no history of it anywhere in this repo. Don't reference it as

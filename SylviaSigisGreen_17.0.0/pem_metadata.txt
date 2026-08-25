@@ -1,4 +1,0 @@
-File automatically created from SVN repository.
-
-URL: http://sigis.ym.lt 
-Revision: 0.1

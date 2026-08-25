@@ -1,4 +1,0 @@
-File automatically created from SVN repository.
-
-URL: http://piwigo.org/svn/extensions/floPure/Pure_tr_clear_blue/ 
-Revision: 30087
