@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/darktorres/piwigo17/17.x-rewrite/docs/schemas/theme.schema.json",
   "id": "MockTestTheme",
   "name": "Mock Test Theme",
-  "version": "1.0.0",
+  "version": "17.0.0",
   "description": "A deliberately minimal theme that exists so a 17.x install's theme catalog is not empty. Not a port of anything and renders nothing of its own -- it inherits default entirely, and is here so admin.php?page=themes&tab=new has a row to render in tests.",
   "license": "GPL-2.0-or-later",
   "minPiwigo": "17.0.0",

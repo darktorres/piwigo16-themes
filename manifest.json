@@ -2557,18 +2557,18 @@
         "2.0"
       ]
     },
-    "MockTestTheme_1.0.0": {
-      "filename": "MockTestTheme_1.0.0.zip",
+    "MockTestTheme_17.0.0": {
+      "filename": "MockTestTheme_17.0.0.zip",
       "extension_id": "990002",
       "extension_name": "Mock Test Theme",
       "revision_id": "990002",
-      "revision_name": "1.0.0",
+      "revision_name": "17.0.0",
       "revision_date": "2026-07-15 12:00:00",
       "author_name": "Piwigo test fixtures",
       "extension_description": "A deliberately minimal theme that exists so a 17.x install's theme catalog is not empty. Not a port of anything and renders nothing of its own -- it inherits default entirely, and is here so admin.php?page=themes&tab=new has a row to render in tests.",
       "revision_description": "Initial fixture revision.",
-      "file_url": "http://localhost/piwigo16-themes/MockTestTheme_1.0.0.zip",
-      "download_url": "http://localhost/piwigo16-themes/MockTestTheme_1.0.0.zip",
+      "file_url": "http://localhost/piwigo16-themes/MockTestTheme_17.0.0.zip",
+      "download_url": "http://localhost/piwigo16-themes/MockTestTheme_17.0.0.zip",
       "piwigo_compat": [
         "17.0"
       ],
@@ -2579,7 +2579,7 @@
         "201": "theme",
         "202": "fixture"
       },
-      "thumbnail": "MockTestTheme_1.0.0.png"
+      "thumbnail": "MockTestTheme_17.0.0.png"
     }
   }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Piwigo\Theme\MockTestTheme;
 
+use Closure;
 use Piwigo\PluginConfig\ExtensionContext;
 use Piwigo\PluginConfig\ExtensionInterface;
 
@@ -33,7 +34,7 @@ final class Theme implements ExtensionInterface
     public function update(string $oldVersion, string $newVersion): void {}
 
     /**
-     * @return array<string, string>
+     * @return array<class-string, Closure|list<Closure>>
      */
     public function subscribedEvents(): array
     {
