@@ -39,19 +39,23 @@ final class Theme implements ExtensionInterface
     public function install(): void {}
 
     /**
-     * Seeds the real `'modus_theme'` config blob (legacy's own
-     * `$conf['modus_theme']` key, `ExtensionContext::getSetting()`'s
-     * own docblock) with `ModusThemeSettings::defaults()` -- idempotent,
-     * never overwrites an existing value (re-activating after a
-     * deactivate() must not reset a webmaster's saved skin/settings).
+     * Real `'modus_theme'` config blob (legacy's own `$conf
+     * ['modus_theme']` key, `ExtensionContext::getSetting()`'s own
+     * docblock) is always re-normalized and re-persisted -- matches
+     * `admin/maintain.inc.php`'s own real `theme_activate()`
+     * (`array_merge($default_conf, $my_conf)` then
+     * `array_intersect_key($my_conf, $default_conf)`, unconditionally
+     * written back on every activation, not just when unset), which
+     * backfills any field a newer version might add and drops any
+     * stale/unknown key, while still keeping every already-valid field's
+     * own current value (`ModusThemeSettings::fromArray()` already does
+     * exactly this same fallback-per-field normalization).
      */
     #[Override]
     public function activate(): void
     {
-        $context = $this->requireContext();
-        if ($context->getSetting('modus_theme') === null) {
-            $context->setSetting('modus_theme', ModusThemeSettings::defaults()->toArray());
-        }
+        $this->requireContext()
+            ->setSetting('modus_theme', $this->currentSettings()->toArray());
     }
 
     #[Override]
@@ -60,7 +64,8 @@ final class Theme implements ExtensionInterface
     #[Override]
     public function uninstall(): void
     {
-        $this->requireContext()->deleteSetting('modus_theme');
+        $this->requireContext()
+            ->deleteSetting('modus_theme');
     }
 
     #[Override]
@@ -85,7 +90,8 @@ final class Theme implements ExtensionInterface
      */
     public function onGetColorscheme(GetColorscheme $event): GetColorscheme
     {
-        $event->colorscheme = $this->currentSkin()->colorscheme;
+        $event->colorscheme = $this->currentSkin()
+            ->colorscheme;
 
         return $event;
     }
@@ -99,7 +105,8 @@ final class Theme implements ExtensionInterface
 
     private function currentSettings(): ModusThemeSettings
     {
-        $value = $this->requireContext()->getSetting('modus_theme');
+        $value = $this->requireContext()
+            ->getSetting('modus_theme');
 
         return ModusThemeSettings::fromArray(is_array($value) ? $value : []);
     }
