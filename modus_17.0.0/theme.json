@@ -9,7 +9,7 @@
   "authorUri": "http://www.modusoptimus.com",
   "license": "GPL-2.0-or-later",
   "minPiwigo": "17.0.0",
-  "hasSettings": false,
+  "hasSettings": true,
   "main": "Piwigo\\Theme\\Modus\\Theme",
   "autoload": {
     "psr-4": {

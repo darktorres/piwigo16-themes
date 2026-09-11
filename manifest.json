@@ -2590,7 +2590,7 @@
       "revision_date": "2026-09-11 00:00:00",
       "author_name": "rvelices, hannah",
       "extension_description": "- responsive layout, retina aware\r\n- comes with several color flavors (including clear and dark colors)\r\n- horizontal menu (becomes vertical on mobile devices and small screens)\r\n- automatic photo size selection on photo page (retina aware, graceful degradation on non javascript browsers, active from the first hit ...)\r\n- thumbnails full row layout (no space lost, à la plugin GThumb, retina aware)",
-      "revision_description": "Ported to piwigo17-rewrite's ExtensionInterface contract (P29.6). Initial scaffold: theme.json, Theme.php (activate/uninstall via ExtensionContext::getSetting()/setSetting()/deleteSetting(), GetColorscheme override), Skin/SkinCatalog (18 real skins), ModusThemeSettings. No admin settings page yet.",
+      "revision_description": "Ported to piwigo17-rewrite's ExtensionInterface contract (P29.6). Scaffold (theme.json, Theme.php, Skin/SkinCatalog, ModusThemeSettings) plus a real admin settings page (ModusSettingsView/modus_admin.latte, skin picker with colorbox screenshot preview, square-thumbs slider, derivative-size selects, page-banner toggle, real CSRF check -- legacy had none) and its own bundled JS (js/settings.ts, built via piwigo17-rewrite's build:ported-extensions into dist/settings.js). Still to come: modus's own template overrides, CSS/skins, remaining JS (menuh/masonry/photo-autosize), i18n, packaging refinement.",
       "file_url": "http://localhost/piwigo16-themes/modus_17.0.0.zip",
       "download_url": "http://localhost/piwigo16-themes/modus_17.0.0.zip",
       "piwigo_compat": [

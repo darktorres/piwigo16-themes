@@ -1,0 +1,127 @@
+{templateType Piwigo\Theme\Modus\ModusSettingsView}
+
+<h2>{='Modus theme config'|translate}</h2>
+
+<form method="post" action="" id="modus-config">
+  <fieldset class="fieldsetModusConfig">
+    <legend class="legendModusConfig">{='Skin'|translate}</legend>
+    <div class="themeBoxes font-checkbox">
+      <div
+        n:foreach="$skins as $skin"
+        class="themeBoxModusConfig {if $skin->id === $currentSkinId}themeDefault{/if}"
+      >
+        <label class="font-checkbox">
+          <div class="themeNameModusConfig">
+            <span class="icon-dot-circled"></span>
+            <input
+              type="radio"
+              name="skin"
+              value="{$skin->id}"
+              {if $skin->id === $currentSkinId}
+              checked
+              {/if}
+            >
+            {$skin->label()}
+          </div>
+          <div class="themeShot">
+            <img
+              src="{$ROOT_URL}themes/modus/skins/{$skin->id}-screenshot.jpg"
+              width="280"
+            >
+          </div>
+        </label>
+        <a
+          href="{$ROOT_URL}themes/modus/skins/{$skin->id}-screenshot.jpg"
+          class="icon-zoom-in"
+          title="{$skin->label()}"
+        >{='Preview'|translate}</a>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{='Album thumbnails'|translate}</legend>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input
+        type="checkbox"
+        name="use_album_square_thumbs"
+        {if $useSquareThumbs}
+        checked
+        {/if}
+      >
+      <b>{='Use square thumbs'|translate}</b>
+    </label>
+
+    <div
+      id="album_square_thumbs"
+      {if !$useSquareThumbs}
+      style="display:none"
+      {/if}
+    >
+      <div id="album_thumb_size" data-value="{$albumThumbSize}"></div>
+      <span id="album_thumb_size_info">{='%d pixels'|translate|sprintf:$albumThumbSize}</span>
+      <input type="hidden" name="album_thumb_size" value="{$albumThumbSize}">
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{='Default sizes'|translate}</legend>
+
+    <label>{='Default size for thumbnails'|translate}
+      <select name="index_photo_deriv">
+        <option
+          n:foreach="$availableDerivatives as $type => $label"
+          value="{$type}"
+          {if $type === $indexPhotoDeriv}
+          selected
+          {/if}
+        >{$label}</option>
+      </select>
+    </label>
+    <br>
+    <label>{='Default size for thumbnails on high density display (retina)'|translate}
+      <select name="index_photo_deriv_hdpi">
+        <option
+          n:foreach="$availableDerivatives as $type => $label"
+          value="{$type}"
+          {if $type === $indexPhotoDerivHdpi}
+          selected
+          {/if}
+        >{$label}</option>
+      </select>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>{='Page banner'|translate}</legend>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input
+        type="checkbox"
+        name="display_page_banner"
+        {if $displayPageBanner}
+        checked
+        {/if}
+      >
+      <b>{='Display page banner'|translate}</b>
+    </label>
+  </fieldset>
+
+  <div class="savebar-footer">
+    <div class="savebar-footer-start"></div>
+    <div class="savebar-footer-end">
+      <div n:if="$saveSuccess" class="savebar-footer-block">
+        <div class="badge info-message">
+          <i class="icon-ok"></i>{='Information data registered in database'|translate}
+        </div>
+      </div>
+      <div class="savebar-footer-block">
+        <button class="buttonLike" type="submit">
+          <i class="icon-floppy"></i> {='Save Settings'|translate}
+        </button>
+      </div>
+    </div>
+    <input type="hidden" name="pwg_token" value="{$csrfToken}">
+  </div>
+</form>
