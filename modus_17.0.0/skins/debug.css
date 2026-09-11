@@ -1,0 +1,30 @@
+/* P29.6 Phase 5: generated from modus_16.3.0.1/skins/debug.inc.php's real
+   $skin array -- see theme.css's own docblock for the var()-fallback design.
+   Declared colorscheme: (inherited) */
+@layer theme-skin {
+
+:root {
+	--modus-body-bg: #fff;
+	--modus-body-color: #000;
+	--modus-a-color: #00f;
+	--modus-a-hover-color: #000;
+	--modus-dropdowns-bg: #0f0;
+	--modus-menubar-bg: #C33219;
+	--modus-menubar-gradient: linear-gradient(to bottom, #E64522, #C33219);
+	--modus-menubar-color: #bbb;
+	--modus-menubar-link-color: #ddd;
+	--modus-menubar-linkhover-color: #fff;
+	--modus-pagetitle-bg: #2B4170;
+	--modus-pagetitle-gradient: linear-gradient(to bottom, #3B5998, #2B4170);
+	--modus-pagetitle-color: #bbb;
+	--modus-pagetitle-link-color: #ddd;
+	--modus-pagetitle-linkhover-color: #fff;
+	--modus-picturebar-bg: #ccc;
+	--modus-widepicturebar-bg: #dca;
+	--modus-picturewideinfotable-bg: #ccc;
+	--modus-comment-bg: #ccc;
+	--modus-albumlegend-color: #fff;
+	--modus-formalbumselector-bg: #fff;
+}
+
+}

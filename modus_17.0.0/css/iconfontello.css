@@ -1,0 +1,39 @@
+@import "fontello/modus.css";
+
+A:hover .pwg-icon:before {
+	text-decoration: none !important;
+}
+
+.pwg-icon {
+	font-size: 24px;
+}
+
+.pwg-button-text {
+	display: none;
+}
+
+.pwg-state-disabled .pwg-icon {
+	opacity: 0.5;
+}
+
+.pwg-button {
+	display: inline-block;
+	vertical-align: top;
+	cursor: pointer;
+}
+
+.pwg-icon-slideshow:before { content: '\e832'; }
+.pwg-icon-favorite-del:before { content: '\e831'; }
+.pwg-icon-category-edit:before { content: '\e84f'; }
+.pwg-icon-edit:before { content: '\e84f'; }
+.pwg-icon-caddie-add:before { content: '\e812'; }
+.pwg-icon-representative { content: '\e80b'; }
+
+/* legacy renders one of two identical `\e81b` calendar glyphs depending
+   on $conf['index_posted_date_icon']/index_created_date_icon (both
+   branches set the SAME content) and only lights up the second,
+   camera-calendar glyph when both flags are true -- defining both
+   unconditionally is harmless since the markup that would use
+   pwg-icon-camera-calendar is itself gated by those same core flags. */
+.pwg-icon-calendar:before { content: '\e81b'; }
+.pwg-icon-camera-calendar:before { content: '\e81c'; }

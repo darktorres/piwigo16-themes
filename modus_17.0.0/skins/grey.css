@@ -1,0 +1,22 @@
+/* P29.6 Phase 5: generated from modus_16.3.0.1/skins/grey.inc.php's real
+   $skin array -- see theme.css's own docblock for the var()-fallback design.
+   Declared colorscheme: (inherited) */
+@layer theme-skin {
+
+:root {
+	--modus-body-bg: #3f3f3f;
+	--modus-body-color: #bbb;
+	--modus-a-color: #ddd;
+	--modus-a-hover-color: #fff;
+	--modus-dropdowns-bg: #333333;
+	--modus-controls-bg: #d3d3d3;
+	--modus-controls-color: #000;
+	--modus-controls-border: 1px solid gray;
+	--modus-controls-focus-bg: #f3f3f3;
+	--modus-menubar-bg: #333333;
+	--modus-pagetitle-bg: #333333;
+	--modus-picturewideinfotable-bg: #333333;
+	--modus-comment-bg: #333333;
+}
+
+}

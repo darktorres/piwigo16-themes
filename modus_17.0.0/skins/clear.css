@@ -1,0 +1,26 @@
+/* P29.6 Phase 5: generated from modus_16.3.0.1/skins/clear.inc.php's real
+   $skin array -- see theme.css's own docblock for the var()-fallback design.
+   Declared colorscheme: clear */
+@layer theme-skin {
+
+:root {
+	--modus-body-bg: #eee;
+	--modus-body-color: #444;
+	--modus-a-color: #222;
+	--modus-a-hover-color: #000;
+	--modus-dropdowns-bg: #ccc;
+	--modus-menubar-bg: #ccc;
+	--modus-menubar-color: #444;
+	--modus-menubar-link-color: #222;
+	--modus-menubar-linkhover-color: #000;
+	--modus-pagetitle-bg: #ccc;
+	--modus-pagetitle-color: #444;
+	--modus-pagetitle-link-color: #222;
+	--modus-pagetitle-linkhover-color: #000;
+	--modus-picturebar-bg: #ccc;
+	--modus-picturewideinfotable-bg: #ccc;
+	--modus-comment-bg: #ccc;
+	--modus-albumlegend-color: #fff;
+}
+
+}
