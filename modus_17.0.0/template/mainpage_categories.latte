@@ -11,3 +11,60 @@
   title="{$iconTsTitle}"
 >{if $iconTsByChild}✻{else}✽{/if}</span>
 {/block}
+
+{varType ?int $MODUS_ALBUM_THUMB_SIZE}
+{varType array<int|string, array{url: string, style: string}> $MODUS_ALBUM_ILLUSTRATIONS}
+
+{*
+  Real legacy mainpage_categories.tpl fidelity (P29.6 Phase 8, item 38):
+  when the settings page's own album thumb size is set, every category
+  listing crops to a fixed square around its representative's own center
+  of interest (Theme::onIndexCategoryThumbnailsRendered()'s own crop
+  math) instead of default's aspect-preserving illustration + separate
+  description panel -- a genuinely different <li> shape, not just an
+  illustration swap, hence overriding the whole categoryList block
+  rather than a narrower seam.
+
+  Caption text reuses $cat->captionNbImages verbatim (already combines
+  nb_images/nb_categories with a <br> separator) instead of reproducing
+  legacy's own separate comma+tooltip formatting for this mode
+  specifically -- same information, simpler markup; a deliberate
+  simplification, not a missed detail.
+*}
+{block categoryList}
+  {if $MODUS_ALBUM_THUMB_SIZE === null}
+    {include parent}
+  {else}
+    <ul class="albThumbs" id="rv-at">
+      {foreach $categoryThumbnails as $cat}
+        {var $illustration = $MODUS_ALBUM_ILLUSTRATIONS[$cat->id] ?? null}
+        <li>{spaceless}
+          <a href="{$cat->url}">
+            <img
+              class="albImg"
+              {if $illustration !== null}
+              src="{$illustration['url']}"
+              {if $illustration['style'] !== ''}
+              style="{$illustration['style']}"
+              {/if}
+              {else}
+              src="{$ROOT_URL}{$themeconf['icon_dir']}/img_small.png"
+              {/if}
+              alt="{$cat->tnAlt}"
+            >
+            <div class="albLegend">
+              <h4>{$cat->name}</h4>
+              <div n:if="$cat->iconTs !== null" class="albLegendRight">
+                <span
+                  class="albSymbol"
+                  title="{$cat->iconTs?->title}"
+                >{if $cat->iconTs?->isChildDate}✻{else}✽{/if}</span>
+              </div>
+              <div>{$cat->captionNbImages}</div>
+            </div>
+          </a>
+        {/spaceless}</li>
+      {/foreach}
+    </ul>
+  {/if}
+{/block}

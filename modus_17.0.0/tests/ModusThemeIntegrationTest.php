@@ -6,6 +6,7 @@ namespace Piwigo\Tests\PortedExtensions\Modus;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
+use Latte\Runtime\Html;
 use LogicException;
 use Override;
 use Piwigo\Asset\Event\GetPageAssets;
@@ -14,6 +15,8 @@ use Piwigo\Auth\CookieService;
 use Piwigo\Caddie\CaddieRepository;
 use Piwigo\Category\CategoryRepository;
 use Piwigo\Category\CategoryService;
+use Piwigo\Category\Event\IndexCategoryThumbnailsRendered;
+use Piwigo\Category\Projection\CategoryThumbnail;
 use Piwigo\Common\ValueObject\ThemeId;
 use Piwigo\Config\ConfigEntry;
 use Piwigo\Config\ConfigLoader;
@@ -415,6 +418,101 @@ final class ModusThemeIntegrationTest extends IntegrationTestCase
 
         $context = $this->contextFactory->build(ThemeId::from('modus'));
         self::assertSame([2.5, 1024, 768], $context->session()->get('caps'));
+    }
+
+    /**
+     * Real legacy modus_index_category_thumbnails() port (P29.6 Phase 8,
+     * item 38): albumThumbSize === null (masonry off) must leave every
+     * thumbnail alone -- no illustrations computed, template falls
+     * through to default's own rendering (mainpage_categories.latte's
+     * own {if $MODUS_ALBUM_THUMB_SIZE === null}{include parent}{/if}).
+     */
+    public function testIndexCategoryThumbnailsRenderedAssignsNullThumbSizeWhenMasonryOff(): void
+    {
+        $registry = $this->realRegistry();
+        $registry->install('modus');
+        $registry->activate('modus');
+
+        $context = $this->contextFactory->build(ThemeId::from('modus'));
+        // 0 is legacy's own "off" sentinel -- ModusThemeSettings::
+        // fromArray() converts it to null (its own real default, absent
+        // any saved value, is 250 -- masonry ON).
+        $context->setSetting('modus_theme', [
+            'album_thumb_size' => 0,
+        ]);
+
+        $this->buildTemplateForRenderElementContent();
+        $registry->bootCurrent(ThemeId::from('modus'));
+
+        $thumbnail = new CategoryThumbnail(
+            id: 1,
+            name: 'Test',
+            url: 'index.php?/category/1',
+            tnAlt: 'Test',
+            captionNbImages: new Html('3 photos'),
+            representative: null,
+            description: null,
+        );
+        $this->eventDispatcher->dispatch(new IndexCategoryThumbnailsRendered([$thumbnail]));
+
+        $template = CurrentTemplateTestFactory::get()
+            ->get();
+        self::assertNull($template->getTemplateVars('MODUS_ALBUM_THUMB_SIZE'));
+        self::assertSame([], $template->getTemplateVars('MODUS_ALBUM_ILLUSTRATIONS'));
+    }
+
+    /**
+     * The real fallback branch (no standard derivative type matches
+     * albumThumbSize exactly, or the source isn't landscape/square): a
+     * plain centered custom square derivative, matching legacy's own
+     * `intval($wh-$dsize[0])/2` centering exactly.
+     */
+    public function testIndexCategoryThumbnailsRenderedComputesACenteredSquareCropForThePortraitFallback(): void
+    {
+        $registry = $this->realRegistry();
+        $registry->install('modus');
+        $registry->activate('modus');
+
+        $context = $this->contextFactory->build(ThemeId::from('modus'));
+        // 250 matches no real standard type's own max_height() exactly --
+        // forces the fallback branch (custom getCustom(250,250,...)
+        // derivative), not the alt_params exact-match branch.
+        $context->setSetting('modus_theme', [
+            'album_thumb_size' => 250,
+        ]);
+
+        $this->buildTemplateForRenderElementContent();
+        $registry->bootCurrent(ThemeId::from('modus'));
+
+        // Portrait source: src_size[0] >= src_size[1] is false, so the
+        // alt_params branch is skipped regardless of whether one exists.
+        $srcImage = new SrcImage(SrcImageInfo::fromRow([
+            'id' => 1,
+            'path' => 'upload/2026/08/01/photo.jpg',
+            'file' => 'photo.jpg',
+            'width' => 200,
+            'height' => 400,
+        ]));
+        $thumbnail = new CategoryThumbnail(
+            id: 7,
+            name: 'Test',
+            url: 'index.php?/category/7',
+            tnAlt: 'Test',
+            captionNbImages: new Html('3 photos'),
+            representative: $srcImage,
+            description: null,
+            coi: 'TLBR',
+        );
+
+        $this->eventDispatcher->dispatch(new IndexCategoryThumbnailsRendered([$thumbnail]));
+
+        $template = CurrentTemplateTestFactory::get()
+            ->get();
+        self::assertSame(250, $template->getTemplateVars('MODUS_ALBUM_THUMB_SIZE'));
+        $illustrations = $template->getTemplateVars('MODUS_ALBUM_ILLUSTRATIONS');
+        self::assertIsArray($illustrations);
+        self::assertArrayHasKey(7, $illustrations);
+        self::assertStringContainsString('.jpg', $illustrations[7]['url']);
     }
 
     /**

@@ -11,9 +11,12 @@ use Piwigo\Asset\Event\GetPageAssets;
 use Piwigo\Asset\LoadMode;
 use Piwigo\Auth\CookieService;
 use Piwigo\Controller\Event\RenderElementContent;
+use Piwigo\Category\Event\IndexCategoryThumbnailsRendered;
 use Piwigo\Core\StringHelper;
 use Piwigo\Core\View;
+use Piwigo\Image\DerivativeImage;
 use Piwigo\Image\Event\GetIndexDerivativeParams;
+use Piwigo\Image\ImageRect;
 use Piwigo\Image\ImageStdParams;
 use Piwigo\PluginConfig\ExtensionContext;
 use Piwigo\PluginConfig\ExtensionInterface;
@@ -114,6 +117,7 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
             GetPageAssets::class => $this->onGetPageAssets(...),
             RenderElementContent::class => $this->onRenderElementContent(...),
             GetIndexDerivativeParams::class => $this->onGetIndexDerivativeParams(...),
+            IndexCategoryThumbnailsRendered::class => $this->onIndexCategoryThumbnailsRendered(...),
         ];
     }
 
@@ -229,6 +233,101 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
 
         $event->params = $context->imageStdParams()
             ->getByType($type);
+
+        return $event;
+    }
+
+    /**
+     * Real legacy `modus_index_category_thumbnails()` port (P29.6 Phase
+     * 8, item 38): when the settings page's own `albumThumbSize` is set,
+     * every category's representative crops to a fixed `wh x wh` square
+     * around its own center of interest (landscape/square sources reuse
+     * an existing standard derivative type at exactly that height when
+     * one is defined and large enough, matching legacy's own
+     * `$alt_params` search -- otherwise falls back to a custom square
+     * derivative, centered rather than COI-cropped, exactly as legacy
+     * does for the fallback case too). `mainpage_categories.latte`'s own
+     * override reads the computed per-category URL/style off the ambient
+     * `ModusAlbumThumbsPageContext` this assigns -- `CategoryThumbnail`
+     * has no field for theme-specific crop data (P29.6's own new `$coi`
+     * field is the one piece that *did* need adding, see its own
+     * docblock).
+     */
+    public function onIndexCategoryThumbnailsRendered(IndexCategoryThumbnailsRendered $event): IndexCategoryThumbnailsRendered
+    {
+        $context = $this->requireContext();
+        $wh = $this->currentSettings()->albumThumbSize;
+
+        if ($wh === null) {
+            $context->template()
+                ->assignContext(new ModusAlbumThumbsPageContext(null));
+
+            return $event;
+        }
+
+        $imageStdParams = $context->imageStdParams();
+        $config = $context->config();
+        $defParams = $imageStdParams->getCustom($wh, $wh, 1, $wh, $wh);
+
+        $altParams = null;
+        foreach ($imageStdParams->getDefinedTypeMap() as $params) {
+            if ($params->maxHeight() === $wh) {
+                $altParams = $params;
+            }
+        }
+
+        $illustrations = [];
+        foreach ($event->tplThumbnailsVar as $thumbnail) {
+            if ($thumbnail->representative === null) {
+                continue;
+            }
+            $srcImage = $thumbnail->representative;
+            $srcSize = $srcImage->getSize();
+            if ($srcSize === null) {
+                continue;
+            }
+
+            $left = 0.0;
+            $top = 0.0;
+            $derivative = null;
+
+            if ($altParams !== null && $srcSize->width >= $srcSize->height) {
+                $dsize = $altParams->computeFinalSize($srcSize);
+                if ($dsize->width >= $wh && $dsize->height >= $wh) {
+                    $derivative = new DerivativeImage($altParams, $srcImage, $config);
+                    $rect = new ImageRect($dsize);
+                    $rect->cropH((int) ($dsize->width - $wh), $thumbnail->coi);
+                    $rect->cropV((int) ($dsize->height - $wh), $thumbnail->coi);
+                    $left = -$rect->l;
+                    $top = -$rect->t;
+                }
+            }
+
+            if ($derivative === null) {
+                $derivative = new DerivativeImage($defParams, $srcImage, $config);
+                $dsize = $derivative->getSize();
+                if ($dsize !== null) {
+                    $left = ($wh - $dsize->width) / 2;
+                    $top = ($wh - $dsize->height) / 2;
+                }
+            }
+
+            $styles = [];
+            if ($left < -1 || $left > 1) {
+                $styles[] = 'left:' . (100 * $left / $wh) . '%';
+            }
+            if ($top < -1 || $top > 1) {
+                $styles[] = 'top:' . $top . 'px';
+            }
+
+            $illustrations[$thumbnail->id] = [
+                'url' => $derivative->getUrl(),
+                'style' => implode(';', $styles),
+            ];
+        }
+
+        $context->template()
+            ->assignContext(new ModusAlbumThumbsPageContext($wh, $illustrations));
 
         return $event;
     }
