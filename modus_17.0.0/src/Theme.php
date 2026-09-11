@@ -116,6 +116,19 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
             loadMode: LoadMode::Footer,
             version: '17.0.0',
         );
+        // Legacy only ever loads modus.async.js on the 2 pages whose
+        // markup it patches in (index.tpl's categoryActions, picture.tpl's
+        // actionButtons) -- there's no per-View asset hook this theme can
+        // reach for core's own IndexView/PictureView, so this loads on
+        // every page instead; modus-async.ts itself no-ops when neither
+        // switcher element exists, so this is a deliberate, harmless
+        // simplification, not a behavior change.
+        $event->assets[] = AssetContribution::script(
+            'modus-async',
+            'themes/modus/dist/modus-async.js',
+            loadMode: LoadMode::Footer,
+            version: '17.0.0',
+        );
         $this->requireContext()
             ->template()
             ->assignContext(new ModusPageBannerVisibilityPageContext($this->currentSettings()->displayPageBanner));
