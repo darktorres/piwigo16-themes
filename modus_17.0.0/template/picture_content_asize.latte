@@ -1,0 +1,90 @@
+{templateType Piwigo\Theme\Modus\ModusPictureContentAsizeView}
+{*
+  Real legacy picture_content_asize.tpl port (P29.6 Phase 6, item 31).
+  photo-autosize.ts (Phase 7, item 35) reads rvas_derivatives/rvas_pending/
+  rvas_cookie_path off this view's own exposedPageData() and calls its
+  own choose-best-derivative logic once on load -- replacing legacy's
+  inline {footer_script}rvas_choose([1]){/footer_script} call, which this
+  port has no equivalent of (and needs none: photo-autosize.ts already
+  knows, from rvas_pending alone, whether to call itself in relaxed mode).
+*}
+{if $rvasPending}
+  <noscript>
+    <img
+      src="{$selectedDerivative->getUrl()}"
+      {$selectedDerivative->getSizeHtm()|noescape}
+      alt="{$altImg}"
+      id="theMainImage"
+      usemap="#map{$selectedDerivative->getType()}"
+      title="{if isset($COMMENT_IMG)}{$COMMENT_IMG|replace:'"',' '|stripTags}{else}{$current->title} - {$altImg}{/if}"
+    >
+  </noscript>
+{/if}
+
+{if $current->pathExt === 'pdf' and $current->image->filesize < $pdfViewerFilesizeThreshold}
+  <div>
+    <embed
+      src="{$ROOT_URL}{$current->image->path}"
+      type="application/pdf"
+    />
+  </div>
+{else}
+  <img
+    class="file-ext-{$current->fileExt} path-ext-{$current->pathExt}"
+    {if $current->pathExt === 'svg'}
+    src="{$current->image->path}"
+    {elseif $selectedDerivative->isCached()}
+    src="{$selectedDerivative->getUrl()}"
+    {$selectedDerivative->getSizeHtm()|noescape}
+    {else}
+    src="{$ROOT_URL}{$themeconf['img_dir']}/ajax_loader.gif"
+    style="width:auto;height:auto"
+    data-src="{$selectedDerivative->getUrl()}"
+    {/if}
+    alt="{$altImg}"
+    id="theMainImage"
+    usemap="#map{$selectedDerivative->getType()}"
+    title="{if isset($COMMENT_IMG)}{$COMMENT_IMG|replace:'"',' '|stripTags}{else}{$current->title} - {$altImg}{/if}"
+  >
+  <img class="img-loader-derivatives" src="{$ROOT_URL}{$themeconf['img_dir']}/ajax_loader.gif" style="width:auto;height:auto">
+
+  <div
+    n:if="$current->pathExt === 'pdf' and $current->image->filesize > $pdfViewerFilesizeThreshold"
+    class="pdf-too-heavy"
+  >
+    {='The PDF you requested is too large to display on this page.'|translate}
+    <a
+      href="{$ROOT_URL}{$current->image->path}"
+      target="_blank"
+    >{='Click here to display it'|translate}</a>
+  </div>
+{/if}
+
+{foreach $uniqueDerivatives as $derivative}{spaceless}
+    {var $size = $derivative->getSize()}
+    <map n:if="$size !== null" name="map{$derivative->getType()}">
+      <area
+        n:if="isset($previous)"
+        shape="rect"
+        coords="0,0,{($size->width / 4)|intval},{$size->height}"
+        href="{$previous->imgUrl}"
+        title="{='Previous'|translate} : {$previous->element->title}"
+        alt="{$previous->element->title}"
+      >
+      <area
+        shape="rect"
+        coords="{($size->width / 4)|intval},0,{($size->width / 1.34)|intval},{($size->height / 4)|intval}"
+        href="{$U_UP}"
+        title="{='Thumbnails'|translate}"
+        alt="{='Thumbnails'|translate}"
+      >
+      <area
+        n:if="isset($next)"
+        shape="rect"
+        coords="{($size->width / 1.33)|intval},0,{$size->width},{$size->height}"
+        href="{$next->imgUrl}"
+        title="{='Next'|translate} : {$next->element->title}"
+        alt="{$next->element->title}"
+      >
+    </map>
+  {/spaceless}{/foreach}

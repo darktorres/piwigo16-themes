@@ -9,7 +9,11 @@ use Override;
 use Piwigo\Asset\AssetContribution;
 use Piwigo\Asset\Event\GetPageAssets;
 use Piwigo\Asset\LoadMode;
+use Piwigo\Auth\CookieService;
+use Piwigo\Controller\Event\RenderElementContent;
+use Piwigo\Core\StringHelper;
 use Piwigo\Core\View;
+use Piwigo\Image\ImageStdParams;
 use Piwigo\PluginConfig\ExtensionContext;
 use Piwigo\PluginConfig\ExtensionInterface;
 use Piwigo\PluginConfig\SettingsPageInterface;
@@ -83,6 +87,7 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
         return [
             GetColorscheme::class => $this->onGetColorscheme(...),
             GetPageAssets::class => $this->onGetPageAssets(...),
+            RenderElementContent::class => $this->onRenderElementContent(...),
         ];
     }
 
@@ -146,6 +151,139 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
     {
         $event->colorscheme = $this->currentSkin()
             ->colorscheme;
+
+        return $event;
+    }
+
+    /**
+     * Real legacy `modus_picture_content()` port (P29.6 Phase 6, item 31):
+     * replaces core's own picture-page `<img>` rendering with the RVAS
+     * (responsive viewport auto-size) bootstrap `photo-autosize.ts`
+     * (Phase 7, item 35) reads off `ModusPictureContentAsizeView::
+     * exposedPageData()`. Registered via `subscribedEvents()` -- wired
+     * onto the dispatcher during `ThemeRegistry::bootCurrent()`, well
+     * before `PictureController::__invoke()` registers its own
+     * `defaultPictureContent()` handler inline mid-request -- so this
+     * always runs first (both at the same default priority 50; Symfony's
+     * dispatcher preserves insertion order for ties) and
+     * `defaultPictureContent()`'s own "someone hooked us, skip" guard
+     * (`$event->content` already non-empty) means it never actually runs.
+     *
+     * The `caps` cookie/session fallback legacy's own `$available_size`
+     * computation falls back to when the `phavsz` cookie isn't set yet
+     * (`themeconf.inc.php`'s own boot-time cookie-to-session promotion) is
+     * deliberately not ported here -- its only real writer is legacy's
+     * masonry `thumb.arrange.js` (Phase 8, not yet built in this port).
+     * RVAS is fully correct without it: `phavsz` alone drives every
+     * subsequent view once `photo-autosize.ts` sets it on its first
+     * resize/load, so dropping the fallback only affects the very first
+     * picture-page view of a session, before that cookie exists.
+     *
+     * Also deliberately not ported: legacy's own `rvas_display_size`/
+     * `rvas_natural_size` template assigns and its `U_PREFETCH` rewrite for
+     * the *next* picture -- neither is ever read by
+     * `picture_content_asize.tpl` itself (dead relative to this template),
+     * and `U_PREFETCH` is already computed independently by core's own
+     * `PictureController::__invoke()` regardless of which
+     * `RenderElementContent` handler ran.
+     */
+    public function onRenderElementContent(RenderElementContent $event): RenderElementContent
+    {
+        if ($event->content !== '') {// someone hooked us - so we skip
+            return $event;
+        }
+
+        $context = $this->requireContext();
+        $current = $event->currentPicture;
+
+        if (isset($_COOKIE['picture_deriv'])) {
+            $cookieDeriv = $_COOKIE['picture_deriv'];
+            if (is_string($cookieDeriv) && array_key_exists($cookieDeriv, $context->imageStdParams()->getDefinedTypeMap())) {
+                $context->setCorePictureDeriv($cookieDeriv);
+            }
+            setcookie('picture_deriv', '', [
+                'expires' => 0,
+                'path' => new CookieService()->cookiePath(),
+            ]);
+        }
+
+        $definedTypeMap = $context->imageStdParams()->getDefinedTypeMap();
+        $derivType = $context->corePictureDeriv() ?? $context->config()->derivativeDefaultSize;
+
+        $uniqueDerivatives = [];
+        $added = [];
+        foreach ($current->derivatives as $type => $derivative) {
+            if ($type === ImageStdParams::SQUARE || $type === ImageStdParams::THUMB) {
+                continue;
+            }
+            if (! array_key_exists($type, $definedTypeMap)) {
+                continue;
+            }
+            $url = $derivative->getUrl();
+            if (isset($added[$url])) {
+                continue;
+            }
+            $added[$url] = 1;
+            $uniqueDerivatives[$type] = $derivative;
+        }
+
+        // phavsz is namespaced ('pwg_ext_modus_phavsz') via
+        // ExtensionCookie -- unlike 'picture_deriv' above, this cookie has
+        // no core contract to interop with: photo-autosize.ts is both its
+        // only writer and only reader.
+        $availableSize = null;
+        $phavsz = $context->cookies()->get('phavsz');
+        if ($phavsz !== null) {
+            $parts = explode('x', $phavsz);
+            if (count($parts) === 3 && is_numeric($parts[0]) && is_numeric($parts[1]) && is_numeric($parts[2])) {
+                $availableSize = [(int) $parts[0], (int) $parts[1], (float) $parts[2]];
+            }
+        }
+
+        $selectedDerivative = null;
+        if ($availableSize !== null) {
+            foreach ($uniqueDerivatives as $derivative) {
+                $size = $derivative->getSize();
+                if ($size === null) {
+                    break;
+                }
+                if ($size->width <= $availableSize[0] and $size->height <= $availableSize[1]) {
+                    $selectedDerivative = $derivative;
+                } else {
+                    if ($availableSize[2] > 1 || $selectedDerivative === null) {
+                        $selectedDerivative = $derivative;
+                    }
+                    break;
+                }
+            }
+        }
+
+        $rvasPending = false;
+        if ($selectedDerivative === null) {
+            $rvasPending = true;
+            $selectedDerivative = $current->derivatives[$derivType];
+        }
+
+        $pdfViewerFilesizeThreshold = null;
+        if (strtolower(StringHelper::getExtension($current->image->file)) === 'pdf') {
+            $pdfViewerFilesizeThreshold = $context->config()->pdfViewerFilesizeThreshold * 1024;
+        }
+
+        $view = new ModusPictureContentAsizeView(
+            altImg: $current->image->file,
+            cookiePath: new CookieService()->cookiePath(),
+            pdfViewerFilesizeThreshold: $pdfViewerFilesizeThreshold,
+            current: $current,
+            selectedDerivative: $selectedDerivative,
+            uniqueDerivatives: $uniqueDerivatives,
+            rvasPending: $rvasPending,
+            rootUrl: $context->url()
+                ->getRootUrl(),
+            iconDir: $context->template()
+                ->themeConf('icon_dir'),
+        );
+
+        $event->content = (string) $context->render($view);
 
         return $event;
     }
