@@ -1,0 +1,17 @@
+{layout $ROOT_PATH . 'themes/default/template/index.latte'}
+
+{* legacy functions.inc.php's modus_smarty_prefilter(): inserts the
+   #albumActionsSwitcher mobile toggle right before <ul class=
+   "categoryActions"> only when that list has more than 2 <li> items
+   -- a static, template-authored count (substr_count on the compiled
+   Smarty source, not request data), not a runtime condition. Real
+   default index.latte content has always had well over 2 action
+   buttons (search-in-set/related-tags/sort-order/derivative-switch),
+   so this always renders for real content -- hardcoded rather than
+   re-deriving a brittle literal <li>-count check with no clean runtime
+   equivalent. modus.async.js (Phase 7) wires the click handler. *}
+{block categoryActionsSwitcher}
+<a id="albumActionsSwitcher" class="pwg-button">
+  <span class="pwg-icon pwg-icon-ellipsis"></span>
+</a>
+{/block}
