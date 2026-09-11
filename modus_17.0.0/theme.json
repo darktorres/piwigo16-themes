@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/darktorres/piwigo17/17.x-rewrite/docs/schemas/theme.schema.json",
+  "id": "modus",
+  "name": "modus",
+  "version": "16.3.0.1",
+  "description": "Responsive, horizontal menu, retina aware, no lost space.",
+  "homepage": "https://piwigo.org/ext/extension_view.php?eid=728",
+  "author": "rvelices",
+  "authorUri": "http://www.modusoptimus.com",
+  "license": "GPL-2.0-or-later",
+  "minPiwigo": "17.0.0",
+  "hasSettings": false,
+  "main": "Piwigo\\Theme\\Modus\\Theme",
+  "autoload": {
+    "psr-4": {
+      "Piwigo\\Theme\\Modus\\": "src/"
+    }
+  },
+  "parent": "default",
+  "loadParentCss": false,
+  "colorscheme": "dark"
+}

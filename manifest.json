@@ -2,7 +2,7 @@
   "generated": "2026-04-29",
   "source": "https://piwigo.org/ext",
   "category_id": 10,
-  "count": 137,
+  "count": 138,
   "extensions": {
     "aqua-1-1-2": {
       "filename": "aqua-1-1-2.zip",
@@ -2580,6 +2580,23 @@
         "202": "fixture"
       },
       "thumbnail": "MockTestTheme_17.0.0.png"
+    },
+    "modus_17.0.0": {
+      "filename": "modus_17.0.0.zip",
+      "extension_id": "728",
+      "extension_name": "modus",
+      "revision_id": "local-modus-17.0.0",
+      "revision_name": "17.0.0",
+      "revision_date": "2026-09-11 00:00:00",
+      "author_name": "rvelices, hannah",
+      "extension_description": "- responsive layout, retina aware\r\n- comes with several color flavors (including clear and dark colors)\r\n- horizontal menu (becomes vertical on mobile devices and small screens)\r\n- automatic photo size selection on photo page (retina aware, graceful degradation on non javascript browsers, active from the first hit ...)\r\n- thumbnails full row layout (no space lost, à la plugin GThumb, retina aware)",
+      "revision_description": "Ported to piwigo17-rewrite's ExtensionInterface contract (P29.6). Initial scaffold: theme.json, Theme.php (activate/uninstall via ExtensionContext::getSetting()/setSetting()/deleteSetting(), GetColorscheme override), Skin/SkinCatalog (18 real skins), ModusThemeSettings. No admin settings page yet.",
+      "file_url": "http://localhost/piwigo16-themes/modus_17.0.0.zip",
+      "download_url": "http://localhost/piwigo16-themes/modus_17.0.0.zip",
+      "piwigo_compat": [
+        "17.0"
+      ],
+      "thumbnail": "modus_17.0.0.png"
     }
   }
 }
