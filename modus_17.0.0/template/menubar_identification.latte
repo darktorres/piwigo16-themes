@@ -1,0 +1,62 @@
+{templateType Piwigo\Menu\Projection\MenubarIdentificationView}
+{* Real legacy menubar.tpl:95-149 override -- the horizontal menu's own
+   identification markup is structurally different from default's unified
+   dt/dd block, not just a reskin: guest and logged-in each get their own
+   float:right dl, the logged-in case has no dd at all, and the guest case
+   never says "Hello" (that greeting only exists once a real username is
+   known). *}
+{if $guest !== null}
+  <dl style="float:right;margin-top:3px">
+    <dt style="font-size:100%;font-weight:normal;padding-left:15px">
+      <a href="{$guest->loginUrl}" rel="nofollow">{='Login'|translate}</a>
+    </dt>
+    <dd style="right:0">
+      {spaceless}
+        <ul>
+          <li><a href="{$guest->loginUrl}" rel="nofollow">{='Login'|translate}</a></li>
+          <li n:if="$guest->registerUrl !== null"><a
+              href="{$guest->registerUrl}"
+              title="{='Create a new account'|translate}"
+              rel="nofollow"
+            >{='Register'|translate}</a></li>
+          <li><a href="{$guest->lostPasswordUrl}" title="{='Forgot your password?'|translate}" rel="nofollow">{='Forgot your password?'|translate}</a></li>
+        </ul>
+      {/spaceless}
+      {spaceless}
+        <form method="post" action="{$guest->loginUrl}" id="quickconnect">
+          <fieldset>
+            <legend>{='Quick connect'|translate}</legend>
+            <p>
+              <label for="username">{='Username'|translate}</label><br>
+              <input type="text" name="username" id="username" value="" class="quickconnect-input">
+            </p>
+            <p>
+              <label for="password">{='Password'|translate}</label><br>
+              <input type="password" name="password" id="password" class="quickconnect-input">
+            </p>
+            <p n:if="$guest->authorizeRemembering"><label>
+                {='Auto login'|translate}&nbsp;<input type="checkbox" name="remember_me" value="1">
+              </label></p>
+            <p>
+              <input type="hidden" name="redirect" value="{$loginRedirect|urlencode}">
+              <input type="submit" name="login" value="{='Submit'|translate}">
+            </p>
+          </fieldset>
+        </form>
+      {/spaceless}
+    </dd>
+  </dl>
+{elseif $user !== null}
+  <dl style="float:right;margin-top:3px">
+    <dt style="font-size:100%;font-weight:normal">
+      {if $user->username !== '' && $user->profileUrl !== null}
+        {='Hello'|translate} <a href="{$user->profileUrl}">{$user->username}</a> ! &nbsp;
+      {elseif $user->username !== ''}
+        {='Hello'|translate} {$user->username} ! &nbsp;
+      {/if}
+      <a n:if="$user->logoutUrl !== null" href="{$user->logoutUrl}">{='Logout'|translate}</a>
+      <a n:if="$user->profileUrl !== null" id="mbProfile" href="{$user->profileUrl}" title="{='edit user preferences'|translate}">{='Profile'|translate}</a>
+      <a n:if="$user->adminUrl !== null" href="{$user->adminUrl}" title="{='available for administrators only'|translate}">{='Administration'|translate}</a>
+    </dt>
+  </dl>
+{/if}
