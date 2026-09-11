@@ -1,0 +1,12 @@
+{layout $ROOT_PATH . 'themes/default/template/thumbnails.latte'}
+
+{* Same glyph-span replacement as mainpage_categories.latte's own
+   override -- thumbnails.tpl's real legacy version has no by-child
+   variant (functions.inc.php's second regex, thumbnail.icon_ts). *}
+{block albSymbol}
+<span
+  n:if="$hasIconTs"
+  class="albSymbol"
+  title="{$iconTsTitle}"
+>✽</span>
+{/block}

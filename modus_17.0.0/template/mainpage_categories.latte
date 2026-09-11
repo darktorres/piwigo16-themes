@@ -1,0 +1,13 @@
+{layout $ROOT_PATH . 'themes/default/template/mainpage_categories.latte'}
+
+{* legacy functions.inc.php's modus_smarty_prefilter(): replaces the
+   <img src=".../recent[_by_child].png"> "recently updated" icon with a
+   plain glyph span (MODUS_STR_RECENT/MODUS_STR_RECENT_CHILD --
+   themeconf.inc.php's own real UTF-8 constants, U+273D/U+273B). *}
+{block albSymbol}
+<span
+  n:if="$hasIconTs"
+  class="albSymbol"
+  title="{$iconTsTitle}"
+>{if $iconTsByChild}✻{else}✽{/if}</span>
+{/block}
