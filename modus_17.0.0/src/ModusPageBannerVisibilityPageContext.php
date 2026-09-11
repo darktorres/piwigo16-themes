@@ -14,10 +14,13 @@ use Piwigo\Core\TemplatePageContext;
  * `!empty($PAGE_BANNER) && $MODUS_DISPLAY_PAGE_BANNER` (the second half
  * a real, webmaster-configurable admin-settings checkbox, not a core
  * value), assigned once per request from `themeconf.inc.php`'s
- * `loc_begin_page_header` hook. `Theme::onGetColorscheme()` is the
- * nearest v17 equivalent hook point (dispatched from
- * `Template::setTheme()`, same per-request timing, and already the
- * point at which `ExtensionContext::template()` is safe to call).
+ * `loc_begin_page_header` hook. `Theme::onGetPageAssets()` is the v17
+ * hook point used here -- not `onGetColorscheme()`, even though that
+ * event also fires once per request: `GetColorscheme` is dispatched
+ * from inside `Template`'s own constructor, before `CurrentTemplate`
+ * is set, so `ExtensionContext::template()` throws from there (a real
+ * bug this port's own `composer test:ported-extensions` caught).
+ * `GetPageAssets` fires from `Renderer::render()`, safely after.
  */
 final readonly class ModusPageBannerVisibilityPageContext implements TemplatePageContext
 {

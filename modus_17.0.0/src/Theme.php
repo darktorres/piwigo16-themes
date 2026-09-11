@@ -6,6 +6,9 @@ namespace Piwigo\Theme\Modus;
 
 use Closure;
 use Override;
+use Piwigo\Asset\AssetContribution;
+use Piwigo\Asset\Event\GetPageAssets;
+use Piwigo\Asset\LoadMode;
 use Piwigo\Core\View;
 use Piwigo\PluginConfig\ExtensionContext;
 use Piwigo\PluginConfig\ExtensionInterface;
@@ -79,7 +82,45 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
     {
         return [
             GetColorscheme::class => $this->onGetColorscheme(...),
+            GetPageAssets::class => $this->onGetPageAssets(...),
         ];
+    }
+
+    /**
+     * `menuh.js` (Phase 7) wires up the horizontal-menu's mobile
+     * switcher/dropdown toggles on every page modus renders -- unlike
+     * `ModusSettingsView::pageAssets()`, this isn't scoped to one View,
+     * so it's contributed via the theme-wide `GetPageAssets` event
+     * instead (dispatched once per page by `Template::
+     * dispatchPageAssetsOnce()`, only for whichever theme is currently
+     * active).
+     *
+     * Also the safe place to assign `$MODUS_DISPLAY_PAGE_BANNER` (see
+     * `ModusPageBannerVisibilityPageContext`'s own docblock) -- real bug
+     * caught by `composer test:ported-extensions`, not just reasoned
+     * about: `GetColorscheme` (this class's *other* subscribed event)
+     * fires from inside `Template`'s own constructor
+     * (`RequestBootstrap::finalize()` calls `new Template(...)` *before*
+     * `CurrentTemplate::set($template)`), so `ExtensionContext::
+     * template()` throws from an `onGetColorscheme()` handler in the
+     * real pipeline, not only in a test that dispatches the event
+     * directly. `GetPageAssets` is dispatched from `Renderer::render()`,
+     * well after `CurrentTemplate` is set, so `template()` is genuinely
+     * safe to call from here.
+     */
+    public function onGetPageAssets(GetPageAssets $event): GetPageAssets
+    {
+        $event->assets[] = AssetContribution::script(
+            'modus-menuh',
+            'themes/modus/dist/menuh.js',
+            loadMode: LoadMode::Footer,
+            version: '17.0.0',
+        );
+        $this->requireContext()
+            ->template()
+            ->assignContext(new ModusPageBannerVisibilityPageContext($this->currentSettings()->displayPageBanner));
+
+        return $event;
     }
 
     /**
@@ -92,24 +133,8 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
     {
         $event->colorscheme = $this->currentSkin()
             ->colorscheme;
-        $this->assignPageBannerVisibility();
 
         return $event;
-    }
-
-    /**
-     * `GetColorscheme` (dispatched once per request from
-     * `Template::setTheme()`) is unrelated to this assignment in
-     * substance, but it's the one event modus already subscribes to
-     * that fires at a point where `ExtensionContext::template()` is
-     * safe to call (unlike `boot()`) -- see
-     * `ModusPageBannerVisibilityPageContext`'s own docblock.
-     */
-    private function assignPageBannerVisibility(): void
-    {
-        $this->requireContext()
-            ->template()
-            ->assignContext(new ModusPageBannerVisibilityPageContext($this->currentSettings()->displayPageBanner));
     }
 
     /**
