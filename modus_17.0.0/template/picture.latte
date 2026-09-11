@@ -1,0 +1,28 @@
+{layout $ROOT_PATH . 'themes/default/template/picture.latte'}
+
+{* legacy functions.inc.php's modus_smarty_prefilter(): (1) adds
+   class=titrePage to #imageHeaderBar, (2) moves the imageNumber div
+   from #imageToolBar into #imageHeaderBar, (3) wraps .actionButtons in
+   a new .actionButtonsWrapper + #imageActionsSwitch toggle button
+   (modus.async.js wires the click handler; Phase 7). *}
+{block imageHeaderBar}
+<div class="titrePage" id="imageHeaderBar">
+  <div class="imageNumber">{$photo}</div>
+  <div class="browsePath">
+    {$sectionTitle}<span
+      class="browsePathSeparator"
+    >{$levelSeparator}</span><h2>{$navCurrent->element->title}</h2>
+  </div>
+</div>
+{/block}
+
+{block toolBarImageNumber}{/block}
+
+{block actionButtons}
+<div class="actionButtonsWrapper">
+  <a id="imageActionsSwitch" class="pwg-button">
+    <span class="pwg-icon pwg-icon-ellipsis"></span>
+  </a>
+  {include parent}
+</div>
+{/block}

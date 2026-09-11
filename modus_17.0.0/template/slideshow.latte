@@ -1,0 +1,23 @@
+{layout $ROOT_PATH . 'themes/default/template/slideshow.latte'}
+
+{* Same class=titrePage + imageNumber move as picture.latte's own
+   override (legacy's modus_smarty_prefilter() applies uniformly to any
+   compiled template containing #imageHeaderBar/#imageToolBar) --
+   slideshow.tpl never has a .actionButtons div, so no actionButtons
+   seam override here (confirmed against the real legacy slideshow.tpl,
+   piwigo17-rewrite's docs/PLAN.md P29.6-Q/R). *}
+{block imageHeaderBar}
+<div class="titrePage" id="imageHeaderBar">
+  <div class="imageNumber">{$photo}</div>
+  <div class="browsePath">
+    {if isset($uSlideshowStop)}
+      [ <a
+        href="{$uSlideshowStop}"
+      >{='stop the slideshow'|translate}</a> ]
+    {/if}
+    <h2 class="showtitle">{$navCurrent->element->title}</h2>
+  </div>
+</div>
+{/block}
+
+{block toolBarImageNumber}{/block}
