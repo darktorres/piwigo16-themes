@@ -20,6 +20,9 @@ use Piwigo\Config\ConfigLoader;
 use Piwigo\Config\ConfigRepository;
 use Piwigo\Config\ConfigService;
 use Piwigo\Config\CurrentConfig;
+use Piwigo\Controller\Event\RenderElementContent;
+use Piwigo\Controller\Projection\PictureElement;
+use Piwigo\Controller\Projection\PictureHeaderPageContext;
 use Piwigo\Core\AdminContext;
 use Piwigo\Core\ApiContext;
 use Piwigo\Core\HtmlRenderingInterface;
@@ -36,6 +39,8 @@ use Piwigo\Db\TypedRepository;
 use Piwigo\Image\ImageRepository;
 use Piwigo\Image\ImageService;
 use Piwigo\Image\ImageStdParams;
+use Piwigo\Image\Projection\SrcImageInfo;
+use Piwigo\Image\SrcImage;
 use Piwigo\Mail\MailService;
 use Piwigo\PluginConfig\EventDispatcher;
 use Piwigo\PluginConfig\ExtensionContextFactory;
@@ -55,6 +60,7 @@ use Piwigo\Tests\Support\CurrentConfigServiceTestFactory;
 use Piwigo\Tests\Support\CurrentConfigTestFactory;
 use Piwigo\Tests\Support\CurrentTemplateTestFactory;
 use Piwigo\Tests\Support\DbTransactionTestOverride;
+use Piwigo\Tests\Support\PictureElementTestFactory;
 use Piwigo\Tests\Support\TemplateTestFactory;
 use Piwigo\Theme\Modus\SkinCatalog;
 use Piwigo\Users\CurrentUser;
@@ -125,6 +131,17 @@ final class ModusThemeIntegrationTest extends IntegrationTestCase
 
         parent::setUp();
         $this->setUpConnectionFromEnv();
+
+        // modus's own theme.json declares no imgDir (inherits default's) --
+        // ThemeChain::resolve()'s real parent-chain walk needs a real
+        // sibling `default/` theme directory to inherit from, exactly like
+        // a real themes/ directory has both side by side. Symlinked, not
+        // copied: removeDirRecursive() above is symlink-aware specifically
+        // so tearDown() never recurses into (and deletes) the real source.
+        $defaultThemeSource = rtrim($this->containerGet(Paths::class)->root, '/') . '/themes/default';
+        if (is_dir($defaultThemeSource)) {
+            symlink($defaultThemeSource, $this->extractedThemesDir . '/default');
+        }
 
         if (! self::$fixtureReady) {
             $this->reimportFixtureIfSharedStateUnknown(rtrim($this->containerGet(Paths::class)->root, '/') . '/tests/Fixtures/piwigo-17.0.sql');
@@ -224,7 +241,17 @@ final class ModusThemeIntegrationTest extends IntegrationTestCase
                 continue;
             }
             $path = $dir . '/' . $item;
-            is_dir($path) ? self::removeDirRecursive($path) : unlink($path);
+            // is_link() first: is_dir() follows a symlink and would recurse
+            // straight into the real themes/default source tree this test
+            // symlinks in below (setUp()'s own $defaultThemeSource), deleting
+            // real repo content instead of the throwaway extraction dir.
+            if (is_link($path)) {
+                unlink($path);
+            } elseif (is_dir($path)) {
+                self::removeDirRecursive($path);
+            } else {
+                unlink($path);
+            }
         }
         rmdir($dir);
     }
@@ -338,6 +365,124 @@ final class ModusThemeIntegrationTest extends IntegrationTestCase
         self::assertSame('themes/modus/dist/menuh.js', $byId['modus-menuh']->path);
         self::assertArrayHasKey('modus-async', $byId, 'Theme::onGetPageAssets() must contribute the modus-async script');
         self::assertSame('themes/modus/dist/modus-async.js', $byId['modus-async']->path);
+    }
+
+    /**
+     * Real bug this kind of test exists to catch (see
+     * testGetPageAssetsContributesMenuhScriptWithoutThrowing()'s own
+     * docblock): dispatching RenderElementContent through a real,
+     * bootCurrent()-registered handler is the only way to exercise
+     * Theme::onRenderElementContent()'s full real path -- service
+     * resolution off ExtensionContext, the new ModusPictureContentAsizeView
+     * actually compiling/rendering through the real Latte pipeline, and
+     * the cookie-to-session picture_deriv promotion this handler
+     * duplicates from core's own (unreachable from here)
+     * defaultPictureContent().
+     */
+    public function testRenderElementContentReplacesCorePictureContentWithRvasBootstrap(): void
+    {
+        $registry = $this->realRegistry();
+        $registry->install('modus');
+        $registry->activate('modus');
+
+        $this->buildTemplateForRenderElementContent();
+
+        $registry->bootCurrent(ThemeId::from('modus'));
+
+        $picture = $this->pictureElementWithDimensions();
+        $event = $this->eventDispatcher->dispatch(new RenderElementContent('', $picture));
+
+        self::assertNotSame('', $event->content, 'Theme::onRenderElementContent() must replace the empty default content');
+        self::assertStringContainsString('id="theMainImage"', $event->content);
+    }
+
+    /**
+     * SessionService::setPictureDeriv()/ExtensionContext::
+     * setCorePictureDeriv() only exist because this handler duplicates
+     * defaultPictureContent()'s own cookie-to-session promotion (that
+     * method is private, unreachable from here) -- proves the real,
+     * shared `pwg_picture_deriv` session key core's own
+     * PictureController::selectDerivatives() reads is what actually gets
+     * written, not a namespaced/private copy.
+     */
+    public function testRenderElementContentPromotesThePictureDerivCookieIntoTheRealSharedSessionKey(): void
+    {
+        $registry = $this->realRegistry();
+        $registry->install('modus');
+        $registry->activate('modus');
+
+        $this->buildTemplateForRenderElementContent();
+
+        $registry->bootCurrent(ThemeId::from('modus'));
+
+        $picture = $this->pictureElementWithDimensions();
+        $validType = array_key_first($this->containerGet(ImageStdParams::class)->getDefinedTypeMap());
+        self::assertIsString($validType);
+
+        // SessionService::setSessionVar()'s own isset($_SESSION) guard --
+        // no real session_start() needed, same as SessionServiceTest.php's
+        // own Unit-suite tests.
+        $_SESSION = [];
+        $_COOKIE['picture_deriv'] = $validType;
+        try {
+            $this->eventDispatcher->dispatch(new RenderElementContent('', $picture));
+        } finally {
+            unset($_COOKIE['picture_deriv']);
+        }
+
+        self::assertSame($validType, $this->containerGet(SessionService::class)->getPictureDeriv());
+    }
+
+    /**
+     * PictureElementTestFactory::build()'s default SrcImage has no
+     * width/height (SrcImageInfo::fromRow() only sets them when both keys
+     * are present in the row) -- fine for tests that never touch a
+     * derivative's own getSize(), but ModusPictureContentAsizeView's RVAS
+     * bootstrap needs real sizes for every derivative it lists.
+     */
+    /**
+     * Builds and registers a real Template the same way
+     * testGetPageAssetsContributesMenuhScriptWithoutThrowing() does, plus
+     * the one ambient var picture_content_asize.latte's real `<map>`
+     * `<area href>` needs (`$U_UP`, real production's own
+     * PictureHeaderPageContext -- assigned by PictureController::
+     * __invoke(), which this narrow RenderElementContent-only dispatch
+     * never runs).
+     */
+    private function buildTemplateForRenderElementContent(): void
+    {
+        $template = TemplateTestFactory::build(
+            root: rtrim($this->extractedThemesDir, '/'),
+            theme: 'modus',
+        );
+        CurrentTemplateTestFactory::get()
+            ->set($template);
+
+        $template->assignContext(new PictureHeaderPageContext(
+            navFirst: null,
+            navPrevious: null,
+            navNext: null,
+            navLast: null,
+            uUp: 'index.php',
+            commentImg: null,
+            infoAuthor: null,
+            infoFile: '',
+            uPrefetch: null,
+            relatedTags: null,
+        ));
+    }
+
+    private function pictureElementWithDimensions(): PictureElement
+    {
+        $srcImage = new SrcImage(SrcImageInfo::fromRow([
+            'id' => 42,
+            'path' => 'upload/2026/08/01/photo.jpg',
+            'file' => 'photo.jpg',
+            'width' => 200,
+            'height' => 150,
+        ]));
+
+        return PictureElementTestFactory::build(srcImage: $srcImage);
     }
 
     private function realRegistry(): ThemeRegistry
