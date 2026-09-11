@@ -1,0 +1,34 @@
+{templateType Piwigo\Menu\Projection\MenubarLinksView}
+{* Real legacy menubar.tpl:20-35 fidelity: a single external link collapses
+   to a bare dt (no dropdown at all) instead of the generic multi-link
+   dt+dd shape -- $links is never empty (see MenubarLinksView's own
+   docblock), so the only branch is exactly-one vs. more-than-one. *}
+{if count($links) === 1}
+  {var $link = $links[0]}
+  <dt><a
+      href="{$link->url}"
+      class="external"
+      {if $link->windowName !== null}
+      data-window-name="{$link->windowName}"
+      data-window-features="{$link->windowFeatures}"
+      {/if}
+    >{$link->label}</a></dt>
+{else}
+  <dt><a>{='Links'|translate}</a></dt>
+  <dd>
+    <ul>{spaceless}
+        <li n:foreach="$links as $link">
+          <a
+            href="{$link->url}"
+            class="external"
+            {if $link->windowName !== null}
+            data-window-name="{$link->windowName}"
+            data-window-features="{$link->windowFeatures}"
+            {/if}
+          >
+            {$link->label}
+          </a>
+        </li>
+      {/spaceless}</ul>
+  </dd>
+{/if}

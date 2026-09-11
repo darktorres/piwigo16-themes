@@ -1,0 +1,35 @@
+{templateType Piwigo\Menu\Projection\MenubarSpecialsView}
+{varType list<Piwigo\Menu\Projection\MenubarMenuRow> $MENUBAR_MENU_LINKS}
+{* Real legacy menubar.tpl:54-69 fidelity: the horizontal menu's own
+   "Explore" dropdown absorbs mbMenu's links (Tags/Search/Comments/About/
+   Notification/plugin items) after an <hr> -- mbMenu never gets its own
+   dl in this theme's menubar.latte override, which is why its rows only
+   reach this template through the ambient MENUBAR_MENU_LINKS context
+   (Piwigo\Menu\Projection\MenubarSpecialsPageContext), not through this
+   view's own $specials. *}
+<dt>{='Explore'|translate}</dt>
+<dd>
+  <ul>{spaceless}
+      <li n:foreach="$specials as $link"><a
+          href="{$link->url}"
+          title="{$link->title}"
+          {if $link->noFollow}
+          rel="nofollow"
+          {/if}
+        >{$link->name}</a></li>
+      {if $MENUBAR_MENU_LINKS !== []}
+        <hr>
+        {foreach $MENUBAR_MENU_LINKS as $link}
+          <li><a
+              href="{$link->url}"
+              {if $link->title !== null}
+              title="{$link->title}"
+              {/if}
+              {if $link->rel !== null}
+              rel="{$link->rel}"
+              {/if}
+            >{$link->name}</a>{if $link->counter !== null} ({$link->counter}){/if}</li>
+        {/foreach}
+      {/if}
+    {/spaceless}</ul>
+</dd>

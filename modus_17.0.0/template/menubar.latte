@@ -1,0 +1,54 @@
+{templateType Piwigo\Menu\Projection\MenubarView}
+{varType list<Piwigo\Menu\Projection\MenubarSpecialRow> $MENUBAR_SPECIALS}
+{varType ?string $QUERY_SEARCH}
+{varType string $ROOT_URL}
+{*
+  Real legacy menubar.tpl fidelity (horizontal-menu-specific structure, not
+  a reskin of default's own generic per-block loop):
+   - mbMenu never gets its own dl -- its rows are absorbed into mbSpecials's
+     own dropdown instead (see this theme's menubar_specials.latte
+     override), so it is skipped here entirely; its raw_content is computed
+     but unused, same as legacy leaving $blocks.mbMenu's own template render
+     unused while still reading $blocks.mbMenu->data.
+   - mbIdentification is excluded from the generic id-wrapped <dl> loop --
+     this theme's own menubar_identification.latte override renders its
+     own complete, separately-floated <dl> element(s) (one for guest, one
+     for a logged-in user), which would double-nest inside <dl
+     id="mbIdentification"> if left in the generic loop.
+   - most_visited/best_rated are hoisted into their own always-visible
+     top-level dl (menuh.css.tpl's own #mbMostVisited/#mbBestRated,
+     already ported to theme.css), duplicating what's still also listed
+     inside mbSpecials's own "Explore" dropdown -- both real, both
+     intentional (legacy's own menubar.tpl:81-89).
+   - quicksearch is its own standalone dl, not sourced from mbMenu's own
+     quickSearch flag (mbMenu is never rendered stand-alone in this
+     theme).
+*}
+{if $blocks !== []}
+  <aside id="menubar">
+    {foreach $blocks as $id => $block}
+      {if $id !== 'mbIdentification' && $id !== 'mbMenu'}
+        <dl id="{$id}">
+          {$block->raw_content}
+        </dl>
+      {/if}
+    {/foreach}
+    {foreach $MENUBAR_SPECIALS as $special}
+      {if $special->kind === Piwigo\Menu\MenubarSpecialKind::MostVisited}
+        <dl id="mbMostVisited"><dt><a href="{$special->url}" title="{$special->title}">{$special->name}</a></dt></dl>
+      {elseif $special->kind === Piwigo\Menu\MenubarSpecialKind::BestRated}
+        <dl id="mbBestRated"><dt><a href="{$special->url}" title="{$special->title}">{$special->name}</a></dt></dl>
+      {elseif $special->kind === Piwigo\Menu\MenubarSpecialKind::RecentPics}
+        <dl><dt><a href="{$special->url}" title="{$special->title}">{$special->name}</a></dt></dl>
+      {/if}
+    {/foreach}
+    <dl style="float:none">
+      <form style="margin:0;display:inline" action="{$ROOT_URL}qsearch.php" method="get" id="quicksearch" onsubmit="return this.q.value!='';">
+        <input type="text" name="q" id="qsearchInput" placeholder="{='Search'|translate}..." {if $QUERY_SEARCH !== null && $QUERY_SEARCH !== ''}value="{$QUERY_SEARCH}"{/if}>
+      </form>
+    </dl>
+    {if isset($blocks['mbIdentification'])}
+      {$blocks['mbIdentification']->raw_content}
+    {/if}
+  </aside><div id="menuSwitcher"></div>
+{/if}
