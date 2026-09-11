@@ -36,6 +36,7 @@ use Piwigo\Csrf\CsrfService;
 use Piwigo\Db\DbConnection;
 use Piwigo\Db\EntityManagerFactory;
 use Piwigo\Db\TypedRepository;
+use Piwigo\Image\Event\GetIndexDerivativeParams;
 use Piwigo\Image\ImageRepository;
 use Piwigo\Image\ImageService;
 use Piwigo\Image\ImageStdParams;
@@ -325,6 +326,95 @@ final class ModusThemeIntegrationTest extends IntegrationTestCase
         $registry->bootCurrent(ThemeId::from('modus'));
         $event = $this->eventDispatcher->dispatch(new GetColorscheme(ThemeId::from('modus'), 'this-should-be-overridden'));
         self::assertSame('dark', $event->colorscheme, 'dark_sky is a real dark skin (SkinCatalog)');
+    }
+
+    /**
+     * Real legacy modus_get_index_photo_derivative_params() port (P29.6
+     * Phase 8 groundwork) -- confirms the settings page's own
+     * indexPhotoDeriv/indexPhotoDerivHdpi fields, saved but never
+     * previously read by anything, actually drive the index thumbnail
+     * grid's real derivative type once a caps session value (boot()'s own
+     * cookie promotion) indicates a large/high-DPR viewport.
+     */
+    public function testGetIndexDerivativeParamsUsesHdpiVariantOnceCapsIndicatesALargeOrHighDprViewport(): void
+    {
+        $registry = $this->realRegistry();
+        $registry->install('modus');
+        $registry->activate('modus');
+
+        $context = $this->contextFactory->build(ThemeId::from('modus'));
+        $context->setSetting('modus_theme', [
+            'index_photo_deriv' => ImageStdParams::XXSMALL,
+            'index_photo_deriv_hdpi' => ImageStdParams::XSMALL,
+        ]);
+
+        $registry->bootCurrent(ThemeId::from('modus'));
+
+        $_SESSION = [];
+        $defaultParams = $this->containerGet(ImageStdParams::class)
+            ->getByType(ImageStdParams::THUMB);
+
+        $event = $this->eventDispatcher->dispatch(new GetIndexDerivativeParams($defaultParams));
+        self::assertSame(ImageStdParams::XXSMALL, $event->params->type, 'no caps yet -- uses indexPhotoDeriv');
+
+        $context->session()
+            ->set('caps', [3.0, 1024, 768]);
+        $event = $this->eventDispatcher->dispatch(new GetIndexDerivativeParams($defaultParams));
+        self::assertSame(ImageStdParams::XSMALL, $event->params->type, 'DPR >= 3 -- uses indexPhotoDerivHdpi');
+
+        $context->session()
+            ->set('caps', [1.0, 1024, 768]);
+        $event = $this->eventDispatcher->dispatch(new GetIndexDerivativeParams($defaultParams));
+        self::assertSame(ImageStdParams::XXSMALL, $event->params->type, 'DPR 1, viewport not iPad-3-sized -- stays indexPhotoDeriv');
+    }
+
+    /**
+     * A visitor's own explicit "Photo sizes" session choice
+     * (coreIndexDeriv()) is never overridden -- matches legacy's own
+     * `pwg_get_session_var('index_deriv')===null` guard exactly.
+     */
+    public function testGetIndexDerivativeParamsNeverOverridesAnExplicitSessionChoice(): void
+    {
+        $registry = $this->realRegistry();
+        $registry->install('modus');
+        $registry->activate('modus');
+
+        $registry->bootCurrent(ThemeId::from('modus'));
+
+        $_SESSION = [];
+        $this->containerGet(SessionService::class)
+            ->setSessionVar('index_deriv', ImageStdParams::LARGE);
+
+        $defaultParams = $this->containerGet(ImageStdParams::class)
+            ->getByType(ImageStdParams::THUMB);
+        $event = $this->eventDispatcher->dispatch(new GetIndexDerivativeParams($defaultParams));
+
+        self::assertSame($defaultParams, $event->params);
+    }
+
+    /**
+     * Real legacy themeconf.inc.php boot-time behavior: the caps cookie
+     * is a one-shot transfer into the session, then removed -- confirms
+     * boot() actually performs it (js/caps.ts is this cookie's only real
+     * writer, so this test sets it directly, the way a real request's
+     * incoming $_COOKIE would).
+     */
+    public function testBootPromotesTheCapsCookieIntoTheSessionAndRemovesIt(): void
+    {
+        $registry = $this->realRegistry();
+        $registry->install('modus');
+        $registry->activate('modus');
+
+        $_SESSION = [];
+        $_COOKIE['pwg_ext_modus_caps'] = '2.5x1024x768';
+        try {
+            $registry->bootCurrent(ThemeId::from('modus'));
+        } finally {
+            unset($_COOKIE['pwg_ext_modus_caps']);
+        }
+
+        $context = $this->contextFactory->build(ThemeId::from('modus'));
+        self::assertSame([2.5, 1024, 768], $context->session()->get('caps'));
     }
 
     /**

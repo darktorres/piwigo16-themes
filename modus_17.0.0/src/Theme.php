@@ -13,6 +13,7 @@ use Piwigo\Auth\CookieService;
 use Piwigo\Controller\Event\RenderElementContent;
 use Piwigo\Core\StringHelper;
 use Piwigo\Core\View;
+use Piwigo\Image\Event\GetIndexDerivativeParams;
 use Piwigo\Image\ImageStdParams;
 use Piwigo\PluginConfig\ExtensionContext;
 use Piwigo\PluginConfig\ExtensionInterface;
@@ -36,10 +37,34 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
 {
     private ?ExtensionContext $context = null;
 
+    /**
+     * Real legacy `themeconf.inc.php` boot-time cookie-to-session
+     * promotion (P29.6 Phase 8 groundwork): a device-capability probe
+     * (`[dpr, viewport width, viewport height]`, written client-side --
+     * see `js/caps.ts`) that `onGetIndexDerivativeParams()`/the category-
+     * listing crop math (item 38) both read via `$context->session()`.
+     * `boot()` runs on every request the theme is active for (matching
+     * legacy's own `themeconf.inc.php` inclusion timing), and neither
+     * `cookies()` nor `session()` has `template()`'s "not safe before
+     * `CurrentTemplate::set()`" restriction -- both are plain superglobal
+     * facades.
+     */
     #[Override]
     public function boot(ExtensionContext $context): void
     {
         $this->context = $context;
+
+        $caps = $context->cookies()
+            ->get('caps');
+        if ($caps !== null) {
+            $context->cookies()
+                ->remove('caps');
+            $parts = explode('x', $caps);
+            if (count($parts) === 3 && is_numeric($parts[0]) && is_numeric($parts[1]) && is_numeric($parts[2])) {
+                $context->session()
+                    ->set('caps', [(float) $parts[0], (int) $parts[1], (int) $parts[2]]);
+            }
+        }
     }
 
     #[Override]
@@ -88,6 +113,7 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
             GetColorscheme::class => $this->onGetColorscheme(...),
             GetPageAssets::class => $this->onGetPageAssets(...),
             RenderElementContent::class => $this->onRenderElementContent(...),
+            GetIndexDerivativeParams::class => $this->onGetIndexDerivativeParams(...),
         ];
     }
 
@@ -134,9 +160,26 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
             loadMode: LoadMode::Footer,
             version: '17.0.0',
         );
-        $this->requireContext()
-            ->template()
+        $context = $this->requireContext();
+        $context->template()
             ->assignContext(new ModusPageBannerVisibilityPageContext($this->currentSettings()->displayPageBanner));
+
+        // Real legacy modus_on_end_index()'s own inline cookie-writer
+        // script, unconditional here for the same reason modus-menuh/
+        // modus-async are (no per-View, index-only asset hook this theme
+        // can reach) -- caps.ts itself only ever writes the cookie when
+        // the session doesn't already have a value, via the page-data flag
+        // set below.
+        $event->assets[] = AssetContribution::script(
+            'modus-caps',
+            'themes/modus/dist/caps.js',
+            loadMode: LoadMode::Footer,
+            version: '17.0.0',
+        );
+        $context->template()
+            ->exposeData('modus_caps_needed', $context->session()->get('caps') === null);
+        $context->template()
+            ->exposeData('modus_caps_cookie_path', new CookieService()->cookiePath());
 
         return $event;
     }
@@ -151,6 +194,41 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
     {
         $event->colorscheme = $this->currentSkin()
             ->colorscheme;
+
+        return $event;
+    }
+
+    /**
+     * Real legacy `modus_get_index_photo_derivative_params()` port
+     * (P29.6 Phase 8 groundwork) -- wires the settings page's own
+     * `indexPhotoDeriv`/`indexPhotoDerivHdpi` fields (already saved,
+     * never previously read by anything) to the index thumbnail grid's
+     * real derivative size, switching to the HDPI variant once `boot()`'s
+     * own `caps` promotion reports a large and/or high-DPR viewport.
+     * Never overrides a visitor's own explicit "Photo sizes" session
+     * choice (`coreIndexDeriv()`), matching legacy's own
+     * `pwg_get_session_var('index_deriv')===null` guard.
+     */
+    public function onGetIndexDerivativeParams(GetIndexDerivativeParams $event): GetIndexDerivativeParams
+    {
+        $context = $this->requireContext();
+        if ($context->coreIndexDeriv() !== null) {
+            return $event;
+        }
+
+        $settings = $this->currentSettings();
+        $type = $settings->indexPhotoDeriv;
+
+        $caps = $context->session()
+            ->get('caps');
+        if (is_array($caps) && isset($caps[0], $caps[1]) && is_numeric($caps[0]) && is_numeric($caps[1])
+            // iPad 3 always reports clientWidth 768 regardless of orientation.
+            && (((float) $caps[0] >= 2 && (int) $caps[1] >= 768) || (float) $caps[0] >= 3)) {
+            $type = $settings->indexPhotoDerivHdpi;
+        }
+
+        $event->params = $context->imageStdParams()
+            ->getByType($type);
 
         return $event;
     }
