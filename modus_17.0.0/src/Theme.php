@@ -92,8 +92,24 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
     {
         $event->colorscheme = $this->currentSkin()
             ->colorscheme;
+        $this->assignPageBannerVisibility();
 
         return $event;
+    }
+
+    /**
+     * `GetColorscheme` (dispatched once per request from
+     * `Template::setTheme()`) is unrelated to this assignment in
+     * substance, but it's the one event modus already subscribes to
+     * that fires at a point where `ExtensionContext::template()` is
+     * safe to call (unlike `boot()`) -- see
+     * `ModusPageBannerVisibilityPageContext`'s own docblock.
+     */
+    private function assignPageBannerVisibility(): void
+    {
+        $this->requireContext()
+            ->template()
+            ->assignContext(new ModusPageBannerVisibilityPageContext($this->currentSettings()->displayPageBanner));
     }
 
     /**

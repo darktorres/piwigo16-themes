@@ -1,0 +1,13 @@
+{layout $ROOT_PATH . 'themes/default/template/layout.latte'}
+
+{varType bool $MODUS_DISPLAY_PAGE_BANNER}
+
+{* legacy header.tpl: `{if !empty($PAGE_BANNER) && $MODUS_DISPLAY_PAGE_BANNER}` --
+   $MODUS_DISPLAY_PAGE_BANNER is this theme's own admin-settings checkbox
+   (ModusThemeSettings::$displayPageBanner), not a core value; default's
+   own block renders the div unconditionally since an empty div is
+   harmless there, but modus's own CSS/layout expects the div to be
+   entirely absent when unused. *}
+{block pageBanner}
+{if (string) $PAGE_BANNER !== '' && $MODUS_DISPLAY_PAGE_BANNER}<div id="theHeader">{$PAGE_BANNER}</div>{/if}
+{/block}
