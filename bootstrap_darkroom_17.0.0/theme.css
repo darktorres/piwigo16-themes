@@ -77,4 +77,159 @@
     color: var(--darkroom-color-emphasis);
     text-decoration: none;
   }
+
+  /**
+   * P61 Phase 5: the menubar family -- a horizontal navbar with native
+   * `<details>/<summary>` dropdowns replacing legacy's own Bootstrap
+   * JS-driven `.dropdown`/`data-toggle="dropdown"` behavior entirely (no
+   * JS needed for open/close at all). `--darkroom-level` (set inline per
+   * row by menubar_categories.latte/menubar_related_categories.latte) is
+   * this port's own replacement for BOTH legacy's JS-computed
+   * padding-left hack (`show.bs.dropdown` handlers in
+   * menubar_categories.tpl/menubar_related_categories.tpl) and
+   * `default`'s own nested `<ul>/<li>` tree-building -- one flat list of
+   * rows, indent computed once, in CSS.
+   */
+  .darkroom-navbar {
+    background: var(--darkroom-color-accent);
+  }
+
+  .darkroom-navbar-nav {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding-inline-start: 0;
+  }
+
+  .darkroom-nav-item {
+    position: relative;
+  }
+
+  .darkroom-dropdown-summary {
+    display: block;
+    padding: 0.8rem 1rem;
+    color: var(--darkroom-color-text);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .darkroom-dropdown-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .darkroom-dropdown-summary:hover,
+  .darkroom-dropdown-summary:focus {
+    color: var(--darkroom-color-emphasis);
+  }
+
+  .darkroom-dropdown[open] > .darkroom-dropdown-summary {
+    color: var(--darkroom-color-emphasis);
+  }
+
+  .darkroom-dropdown-menu {
+    position: absolute;
+    inset-inline-start: 0;
+    z-index: var(--z-dropdown, 1000);
+    min-width: 12rem;
+    max-height: 80vh;
+    overflow: hidden auto;
+    background: var(--darkroom-color-surface);
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.3);
+  }
+
+  .darkroom-dropdown-right > .darkroom-dropdown-menu {
+    inset-inline: auto 0;
+  }
+
+  .darkroom-dropdown-item,
+  .darkroom-dropdown-header {
+    display: block;
+    padding: 0.5rem 1rem;
+    padding-inline-start: calc(1rem + (var(--darkroom-level, 0) * 1rem));
+    color: var(--darkroom-color-text);
+  }
+
+  .darkroom-dropdown-item:hover,
+  .darkroom-dropdown-item:focus,
+  .darkroom-dropdown-item.is-selected {
+    color: var(--darkroom-color-emphasis);
+    background: var(--darkroom-color-bg);
+  }
+
+  .darkroom-total-photos {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    color: var(--darkroom-color-text-muted);
+  }
+
+  .darkroom-badge {
+    display: inline-block;
+    margin-inline-start: 0.5rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: var(--radius-sm, 0.1875rem);
+    background: var(--darkroom-color-accent);
+    color: var(--darkroom-color-text);
+    font-size: 0.75rem;
+  }
+
+  .darkroom-badge-categories {
+    background: var(--darkroom-color-bg);
+  }
+
+  .darkroom-icon-btn {
+    display: inline-block;
+    color: inherit;
+  }
+
+  /* real values, themes/default/theme.css's own tagLevel1-5 scale
+     (excluded here by loadParentCss: false, so re-declared) */
+  .darkroom-tag-level5 {
+    font-size: 150%;
+  }
+
+  .darkroom-tag-level4 {
+    font-size: 140%;
+  }
+
+  .darkroom-tag-level3 {
+    font-size: 120%;
+  }
+
+  .darkroom-tag-level2 {
+    font-size: 100%;
+  }
+
+  .darkroom-tag-level1 {
+    font-size: 90%;
+  }
+
+  .darkroom-quicksearch input,
+  .darkroom-quickconnect-input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .darkroom-checkbox-label {
+    display: block;
+  }
+
+  .darkroom-btn {
+    background: var(--darkroom-color-bg);
+    color: var(--darkroom-color-text);
+    border: 1px solid var(--darkroom-color-surface);
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+  }
+
+  .darkroom-btn:hover,
+  .darkroom-btn:focus {
+    color: var(--darkroom-color-emphasis);
+  }
+
+  @media (width <= 768px) {
+    .darkroom-dropdown-menu {
+      max-height: 50vh;
+    }
+  }
 }

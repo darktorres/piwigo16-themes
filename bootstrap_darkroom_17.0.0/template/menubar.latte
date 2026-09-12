@@ -1,0 +1,22 @@
+{templateType Piwigo\Menu\Projection\MenubarView}
+{*
+  P61 Phase 5: a horizontal navbar shell replacing `default`'s own
+  vertical sidebar `<dl>` list -- legacy's own `menubar.tpl` real
+  structure (`<ul class="navbar-nav">`, one `<li class="nav-item
+  dropdown">` per block). Legacy additionally merges the `mbMenu`/
+  `mbSpecials` blocks into one combined "Discover" dropdown and pushes
+  `mbIdentification` to always render last regardless of `$blocks`'
+  own iteration order -- both dropped as a deliberate simplification:
+  no setting in `BootstrapDarkroomThemeSettings` controls that merge
+  (it never existed in this port's own ~18-field settings VO), and
+  `default`'s own shell already renders every block as its own
+  independent unit in `$blocks`' natural order, which this file
+  matches instead.
+*}
+{if $blocks !== []}
+  <nav class="darkroom-navbar" aria-label="{='Menu'|translate}">
+    <ul class="darkroom-navbar-nav">
+      <li n:foreach="$blocks as $id => $block" id="{$id}" class="darkroom-nav-item">{$block->raw_content}</li>
+    </ul>
+  </nav>
+{/if}

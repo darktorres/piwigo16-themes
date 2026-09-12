@@ -1,0 +1,66 @@
+{templateType Piwigo\Menu\Projection\MenubarIdentificationView}
+<details class="darkroom-dropdown darkroom-dropdown-right">
+  <summary class="darkroom-dropdown-summary">
+    {if $user !== null}{$user->username}{else}{='Login'|translate}{/if}
+  </summary>
+  <div class="darkroom-dropdown-menu">
+    <p n:if="$user !== null" class="darkroom-dropdown-header">{='Hello'|translate} {$user->username} !</p>
+    <a
+      n:if="$guest !== null and $guest->registerUrl !== null"
+      href="{$guest->registerUrl}"
+      title="{='Create a new account'|translate}"
+      rel="nofollow"
+      class="darkroom-dropdown-item"
+    >{='Register'|translate}</a>
+    <a
+      n:if="$user !== null and $user->profileUrl !== null"
+      href="{$user->profileUrl}"
+      title="{='edit user preferences'|translate}"
+      class="darkroom-dropdown-item"
+    >{='Profile'|translate}</a>
+    <a
+      n:if="$user !== null and $user->adminUrl !== null"
+      href="{$user->adminUrl}"
+      title="{='available for administrators only'|translate}"
+      class="darkroom-dropdown-item"
+    >{='Administration'|translate}</a>
+    <a
+      n:if="$user !== null and $user->logoutUrl !== null"
+      href="{$user->logoutUrl}"
+      class="darkroom-dropdown-item"
+    >{='Logout'|translate}</a>
+
+    {if $guest !== null}
+      <form method="post" action="{$guest->loginUrl}" id="quickconnect" class="darkroom-quickconnect">
+        <fieldset>
+          <legend>{='Quick connect'|translate}</legend>
+          <label for="username">{='Username'|translate}</label>
+          <input type="text" name="username" id="username" value="" class="darkroom-quickconnect-input">
+
+          <label for="password">{='Password'|translate}</label>
+          <input type="password" name="password" id="password" class="darkroom-quickconnect-input">
+
+          <label n:if="$guest->authorizeRemembering" class="darkroom-checkbox-label">
+            <input type="checkbox" name="remember_me" id="remember_me" value="1">
+            {='Auto login'|translate}
+          </label>
+
+          <input type="hidden" name="redirect" value="{$loginRedirect|urlencode}">
+          <button type="submit" name="login" class="darkroom-btn">{='Submit'|translate}</button>
+          <a
+            n:if="$guest->registerUrl !== null"
+            href="{$guest->registerUrl}"
+            title="{='Create a new account'|translate}"
+            class="darkroom-icon-btn"
+            rel="nofollow"
+          ><span class="pwg-icon pwg-icon-register"></span></a>
+          <a
+            href="{$guest->lostPasswordUrl}"
+            title="{='Forgot your password?'|translate}"
+            class="darkroom-icon-btn"
+          ><span class="pwg-icon pwg-icon-lost-password"></span></a>
+        </fieldset>
+      </form>
+    {/if}
+  </div>
+</details>

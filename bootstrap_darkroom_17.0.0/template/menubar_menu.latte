@@ -1,0 +1,45 @@
+{templateType Piwigo\Menu\Projection\MenubarMenuView}
+{*
+  P61 Phase 5: quick search always renders inside this dropdown here.
+  `BootstrapDarkroomThemeSettings::$quicksearchNavbar` (default `true`)
+  is legacy's own toggle for moving this same form OUT of the "Menu"
+  dropdown into an always-visible slot directly on the navbar row
+  (`menubar_menu.tpl`'s own `!$theme_config->quicksearch_navbar` gate) --
+  not wired here: `MenubarMenuView` only ever renders into this one
+  block's own `raw_content`, with no channel back to `Theme.php`'s own
+  settings or a way to relocate part of that already-rendered HTML into
+  a sibling slot on `menubar.latte`'s shell. Real support would need a
+  core `Menu\Event\BlockManagerPrepareDisplay` subscriber reshaping
+  which block the quicksearch form belongs to, not a template-only
+  change -- left as a known, documented gap (docs/PLAN.md's P61 Phase 5
+  entry), not silently dropped.
+*}
+<details class="darkroom-dropdown">
+  <summary class="darkroom-dropdown-summary">{='Menu'|translate}</summary>
+  <div class="darkroom-dropdown-menu">
+    {if $quickSearch}
+      <form action="{$rootUrl}qsearch.php" method="get" id="quicksearch" class="darkroom-quicksearch">
+        <input
+          type="text"
+          name="q"
+          id="qsearchInput"
+          placeholder="{='Quick search'|translate}"
+          {if $querySearch !== null && $querySearch !== ''}
+          value="{$querySearch}"
+          {/if}
+        >
+      </form>
+    {/if}
+    <a
+      n:foreach="$links as $link"
+      href="{$link->url}"
+      {if $link->title !== null}
+      title="{$link->title}"
+      {/if}
+      {if $link->rel !== null}
+      rel="{$link->rel}"
+      {/if}
+      class="darkroom-dropdown-item"
+    >{$link->name}{if $link->counter !== null} <span class="darkroom-badge">{$link->counter}</span>{/if}</a>
+  </div>
+</details>

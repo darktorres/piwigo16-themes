@@ -1,0 +1,41 @@
+{templateType Piwigo\Menu\Projection\MenubarRelatedCategoriesView}
+{* P61 Phase 5: see menubar_categories.latte's own comment -- same
+   flat-list + `--darkroom-level` custom-property indent, no JS. *}
+<details class="darkroom-dropdown">
+  <summary class="darkroom-dropdown-summary">{='Related albums'|translate}</summary>
+  <div class="darkroom-dropdown-menu">
+    {foreach $categories as $cat}
+      {*
+        No url means this row only carries the tree's shape: an
+        ancestor holding none of the current page's own items, so
+        there is nothing to filter to -- renders as plain text, not a
+        clickable, page-reloading `<a href="">` (matching `default`'s
+        own already-established fix for this exact legacy footgun).
+      *}
+      {if $cat->url === null}
+        <span
+          class="darkroom-dropdown-item"
+          style="--darkroom-level: {$cat->level - 1}"
+        >{$cat->name}</span>
+      {else}
+        <a
+          href="{$cat->url}"
+          {if $cat->title !== null}
+          title="{$cat->title}"
+          {/if}
+          rel="nofollow"
+          class="darkroom-dropdown-item"
+          style="--darkroom-level: {$cat->level - 1}"
+        >{$cat->name}<span
+            n:if="$cat->countImages !== null and $cat->countImages > 0"
+            class="darkroom-badge"
+            title="{$cat->countImages|translate_dec:'%d photo','%d photos'}"
+          >{$cat->countImages}</span><span
+            n:if="$cat->countCategories !== null and $cat->countCategories > 0"
+            class="darkroom-badge darkroom-badge-categories"
+            title="{='sub-albums'|translate}"
+          >{$cat->countCategories}</span></a>
+      {/if}
+    {/foreach}
+  </div>
+</details>

@@ -1,0 +1,15 @@
+{templateType Piwigo\Menu\Projection\MenubarSpecialsView}
+<details class="darkroom-dropdown">
+  <summary class="darkroom-dropdown-summary">{='Specials'|translate}</summary>
+  <div class="darkroom-dropdown-menu">
+    <a
+      n:foreach="$specials as $link"
+      href="{$link->url}"
+      title="{$link->title}"
+      {if $link->noFollow}
+      rel="nofollow"
+      {/if}
+      class="darkroom-dropdown-item"
+    >{$link->name}</a>
+  </div>
+</details>

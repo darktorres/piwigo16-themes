@@ -1,0 +1,15 @@
+{templateType Piwigo\Menu\Projection\MenubarLinksView}
+<details class="darkroom-dropdown">
+  <summary class="darkroom-dropdown-summary">{='Links'|translate}</summary>
+  <div class="darkroom-dropdown-menu">
+    <a
+      n:foreach="$links as $link"
+      href="{$link->url}"
+      class="darkroom-dropdown-item darkroom-external"
+      {if $link->windowName !== null}
+      data-window-name="{$link->windowName}"
+      data-window-features="{$link->windowFeatures}"
+      {/if}
+    >{$link->label}</a>
+  </div>
+</details>

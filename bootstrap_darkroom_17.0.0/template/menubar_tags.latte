@@ -1,0 +1,12 @@
+{templateType Piwigo\Menu\Projection\MenubarTagsView}
+<details class="darkroom-dropdown">
+  <summary class="darkroom-dropdown-summary">{='Tags'|translate}</summary>
+  <div class="darkroom-dropdown-menu">
+    <a
+      n:foreach="$tags as $tag"
+      class="darkroom-dropdown-item darkroom-tag-level{$tag->level}"
+      href="{$tag->url}"
+      title="{='display photos linked to this tag'|translate}"
+    >{$tag->name}</a>
+  </div>
+</details>

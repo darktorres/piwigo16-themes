@@ -1,0 +1,54 @@
+{templateType Piwigo\Menu\Projection\MenubarCategoriesView}
+{*
+  P61 Phase 5: a native `<details>/<summary>` disclosure replacing both
+  Bootstrap's JS-driven `.dropdown`/`data-toggle="dropdown"` (legacy's
+  own `menubar_categories.tpl`) and `default`'s own nested `<ul>/<li>`
+  tree-building `rawHtml`/`closeTags` dance -- needs no JS at all
+  (unlike legacy's own `show.bs.dropdown` handler, which computed each
+  row's indent in JS). The category tree renders as one flat list of
+  `<a>` rows instead, each carrying its own real `$cat->level` as an
+  inline `--darkroom-level` custom property that `theme.css`'s own CSS
+  alone turns into the correct indent -- no JS, no raw-HTML tag
+  bookkeeping.
+*}
+<details class="darkroom-dropdown">
+  <summary class="darkroom-dropdown-summary">
+    {='Albums'|translate}
+    <a
+      n:if="$startFilterUrl !== null"
+      href="{$startFilterUrl}"
+      class="darkroom-icon-btn"
+      title="{='display only recently posted photos'|translate}"
+      rel="nofollow"
+    ><span class="pwg-icon pwg-icon-filter"></span></a>
+    <a
+      n:if="$stopFilterUrl !== null"
+      href="{$stopFilterUrl}"
+      class="darkroom-icon-btn"
+      title="{='return to the display of all photos'|translate}"
+    ><span class="pwg-icon pwg-icon-filter-del"></span></a>
+  </summary>
+  <div class="darkroom-dropdown-menu">
+    <a
+      n:foreach="$categories as $cat"
+      href="{$cat->url}"
+      {if $cat->isUppercat}
+      rel="up"
+      {/if}
+      title="{$cat->title}"
+      class="darkroom-dropdown-item{if $cat->selected} is-selected{/if}"
+      style="--darkroom-level: {$cat->level - 1}"
+    >{$cat->name}<span
+        n:if="$cat->countImages > 0"
+        class="darkroom-badge"
+        title="{$cat->title}"
+      >{$cat->countImages}</span><img
+        n:if="$cat->recentIcon !== null"
+        title="{$cat->recentIcon->title}"
+        src="{$rootUrl}{$iconDir}/recent{if $cat->recentIcon->isChildDate}_by_child{/if}.png"
+        class="icon"
+        alt="(!)"
+      ></a>
+    <p class="darkroom-total-photos">{=$totalPhotos|translate_dec:'%d photo','%d photos'}</p>
+  </div>
+</details>
