@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/darktorres/piwigo17/17.x-rewrite/docs/schemas/theme.schema.json",
+  "id": "bootstrap_darkroom",
+  "name": "bootstrap_darkroom",
+  "version": "16.0-d",
+  "description": "A mobile-ready photography theme with a fullscreen lightbox and video support.",
+  "homepage": "https://piwigo.org/ext/extension_view.php?eid=831",
+  "author": "Thomas Kuther",
+  "authorUri": "https://github.com/tkuther/piwigo-bootstrap-darkroom",
+  "license": "Apache-2.0",
+  "minPiwigo": "17.0.0",
+  "hasSettings": false,
+  "main": "Piwigo\\Theme\\BootstrapDarkroom\\Theme",
+  "autoload": {
+    "psr-4": {
+      "Piwigo\\Theme\\BootstrapDarkroom\\": "src/"
+    }
+  },
+  "parent": "default",
+  "loadParentCss": false,
+  "colorscheme": "dark"
+}
