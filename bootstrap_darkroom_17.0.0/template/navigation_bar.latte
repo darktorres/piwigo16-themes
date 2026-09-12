@@ -1,0 +1,29 @@
+{templateType Piwigo\Controller\Projection\NavigationBarView}
+<nav class="darkroom-pagination" aria-label="{='Page navigation'|translate}">
+  {if $navbar->urlFirst !== null}
+    <a href="{$navbar->urlFirst}" rel="first" class="darkroom-page-link">{='First'|translate}</a>
+    <a href="{$navbar->urlPrev}" rel="prev" class="darkroom-page-link">{='Previous'|translate}</a>
+  {else}
+    <span class="darkroom-page-link is-disabled">{='First'|translate}</span>
+    <span class="darkroom-page-link is-disabled">{='Previous'|translate}</span>
+  {/if}
+
+  {var $prev_page = 0}
+  {foreach $navbar->pages as $page => $url}
+    <span n:if="$page > $prev_page + 1" class="darkroom-page-link is-disabled">&hellip;</span>
+    {if $page === $navbar->currentPage}
+      <span class="darkroom-page-link is-current">{$page}</span>
+    {else}
+      <a href="{$url}" class="darkroom-page-link">{$page}</a>
+    {/if}
+    {var $prev_page = $page}
+  {/foreach}
+
+  {if $navbar->urlNext !== null}
+    <a href="{$navbar->urlNext}" rel="next" class="darkroom-page-link">{='Next'|translate}</a>
+    <a href="{$navbar->urlLast}" rel="last" class="darkroom-page-link">{='Last'|translate}</a>
+  {else}
+    <span class="darkroom-page-link is-disabled">{='Next'|translate}</span>
+    <span class="darkroom-page-link is-disabled">{='Last'|translate}</span>
+  {/if}
+</nav>

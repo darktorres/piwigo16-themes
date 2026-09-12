@@ -1,0 +1,13 @@
+{templateType Piwigo\Bootstrap\Projection\RedirectView}
+{layout 'layout.latte'}
+{block content}
+  <div class="darkroom-redirect-message">
+    {$redirectMsg}
+  </div>
+
+  <p class="darkroom-redirect-fallback-link">
+    <a href="{$refreshUrl}">
+      {='Click here if your browser does not automatically forward you'|translate}
+    </a>
+  </p>
+{/block}

@@ -1,0 +1,16 @@
+{templateType Piwigo\Html\Projection\InfosErrorsView}
+{*
+  P61 Phase 5: real override -- legacy's own `infos_errors.tpl` wraps
+  each message in a dismissible Bootstrap alert (`data-dismiss="alert"`,
+  needs Bootstrap's own JS). Dismissal is dropped as a non-essential
+  cosmetic nicety (not core functionality) rather than half-wired ahead
+  of Phase 7's JS work -- messages simply stay visible for the page's
+  own lifetime, same as `default`'s own behavior today.
+*}
+<div n:if="isset($errors)" class="darkroom-alert darkroom-alert-danger">
+  <p n:foreach="$errors as $error">{$error}</p>
+</div>
+
+<div n:if="isset($infos)" class="darkroom-alert darkroom-alert-info">
+  <p n:foreach="$infos as $info">{$info}</p>
+</div>

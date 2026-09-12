@@ -232,4 +232,82 @@
       max-height: 50vh;
     }
   }
+
+  /* P61 Phase 5: content-area shell (about/notification/redirect/...) */
+  .darkroom-content {
+    padding: 1rem;
+  }
+
+  .darkroom-page-title h2 {
+    margin-block-end: 1rem;
+  }
+
+  .darkroom-page-title a {
+    color: var(--darkroom-color-link);
+  }
+
+  .darkroom-card {
+    background: var(--darkroom-color-surface);
+    border-radius: var(--radius-md, 0.3125rem);
+    overflow: hidden;
+  }
+
+  .darkroom-card-header {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    background: var(--darkroom-color-accent);
+  }
+
+  .darkroom-card-body {
+    padding: 1rem;
+  }
+
+  .darkroom-alert {
+    margin-block-end: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm, 0.1875rem);
+  }
+
+  .darkroom-alert p {
+    margin: 0;
+  }
+
+  .darkroom-alert-danger {
+    background: oklch(40% 0.15 25);
+    color: var(--darkroom-color-white);
+  }
+
+  .darkroom-alert-info {
+    background: var(--darkroom-color-accent);
+    color: var(--darkroom-color-text);
+  }
+
+  .darkroom-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-block-start: 2rem;
+    justify-content: center;
+  }
+
+  .darkroom-page-link {
+    padding: 0.375rem 0.75rem;
+    background: var(--darkroom-color-surface);
+    color: var(--darkroom-color-text);
+  }
+
+  .darkroom-page-link.is-current {
+    background: var(--darkroom-color-accent);
+    color: var(--darkroom-color-emphasis);
+  }
+
+  .darkroom-page-link.is-disabled {
+    color: var(--darkroom-color-text-muted);
+  }
+
+  .darkroom-redirect-message,
+  .darkroom-redirect-fallback-link {
+    padding: 1rem;
+    text-align: center;
+  }
 }

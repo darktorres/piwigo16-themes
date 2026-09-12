@@ -1,0 +1,31 @@
+{templateType Piwigo\Controller\Projection\AboutView}
+{*
+  P61 Phase 5: the real public "About" page override -- a bare
+  `about.latte`, correctly scoped to `template/` (not `template/
+  darkroom_*.latte`) since this genuinely IS the same page core's own
+  `Piwigo\Controller\Projection\AboutView` resolves through the theme
+  chain by that bare name. Not to be confused with
+  `BootstrapDarkroomAboutView`'s own `darkroom_about.latte` (this
+  theme's unrelated admin settings-tab "about" panel) -- see that
+  class's own docblock for the real collision this naming avoids.
+*}
+{layout 'layout.latte'}
+{block content}
+  {if isset($MENUBAR)}{$MENUBAR}{/if}
+  <div id="content" class="darkroom-content{if isset($MENUBAR)} darkroom-content-with-menu{/if}">
+    <div class="darkroom-page-title">
+      <h2><a href="{$U_HOME}">{='Home'|translate}</a>{$LEVEL_SEPARATOR}{='About'|translate}</h2>
+    </div>
+
+    {include 'infos_errors.latte'}
+
+    <div class="darkroom-card">
+      <div class="darkroom-card-body">
+        {$aboutMessage}
+        <ul n:if="isset($themeAbout)">
+          <li>{$themeAbout}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+{/block}

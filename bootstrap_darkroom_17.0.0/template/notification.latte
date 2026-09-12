@@ -1,0 +1,21 @@
+{templateType Piwigo\Controller\Projection\NotificationView}
+{layout 'layout.latte'}
+{block content}
+  {if isset($MENUBAR)}{$MENUBAR}{/if}
+  <div id="content" class="darkroom-content{if isset($MENUBAR)} darkroom-content-with-menu{/if}">
+    <div class="darkroom-page-title">
+      <h2><a href="{$U_HOME}">{='Home'|translate}</a>{$LEVEL_SEPARATOR}{='Notification'|translate}</h2>
+    </div>
+
+    {include 'infos_errors.latte'}
+
+    <div class="darkroom-card">
+      <h4 class="darkroom-card-header">{='Notification'|translate}</h4>
+      <div class="darkroom-card-body">
+        <p>{='The RSS notification feed provides notification on news from this website : new photos, updated albums, new comments. Use a RSS feed reader.'|translate}</p>
+        <p><a href="{$feedImageOnlyUrl}">{='Photos only RSS feed'|translate}</a></p>
+        <p><a href="{$feedUrl}">{='Complete RSS feed (photos, comments)'|translate}</a></p>
+      </div>
+    </div>
+  </div>
+{/block}
