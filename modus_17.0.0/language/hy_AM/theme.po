@@ -1,0 +1,52 @@
+# Piwigo translation — hy_AM
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hy_AM\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d ալբոմ"
+msgstr[1] "%d ալբոմ"
+
+msgid "%d pixels"
+msgstr "%d պիկսել"
+
+msgid "Admin"
+msgstr "Ադմին"
+
+msgid "Album thumbnails"
+msgstr "Ալբոմի մանրապատկերներ"
+
+msgid "Default size for thumbnails"
+msgstr "Մանրապատկերների default չափը"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Մանրապատկերների default չափը բարձր խտության էկրանին (retina)"
+
+msgid "Default sizes"
+msgstr "Default չափեր"
+
+msgid "Display page banner"
+msgstr "Ցուցադրել էջի կայքավահանակը"
+
+msgid "Explore"
+msgstr "Ուսումնասիրել"
+
+msgid "Modus theme config"
+msgstr "Modus թեմայի կազմաձևում"
+
+msgid "Skin"
+msgstr "Սքին"
+
+msgid "Use square thumbs"
+msgstr "Օգտագործել քառակուսի պատկեր"
+
+msgid "modus_theme"
+msgstr "Մոդուս թեմա"
+

@@ -1,0 +1,52 @@
+# Piwigo translation — ru_RU
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru_RU\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Explore"
+msgstr "Исследовать"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d альбом"
+msgstr[1] "Альбомов: %d"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "%d pixels"
+msgstr "%d пикселей"
+
+msgid "Album thumbnails"
+msgstr "Альбом миниатюр"
+
+msgid "Default size for thumbnails"
+msgstr "Размеры миниатюр по умолчанию"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Размеры миниатюр по умолчанию для экранов с высоким разрешением (retina)"
+
+msgid "Default sizes"
+msgstr "Размеры по умолчанию"
+
+msgid "Modus theme config"
+msgstr "Настройка темы Modus"
+
+msgid "Skin"
+msgstr "Скины "
+
+msgid "Use square thumbs"
+msgstr "Использовать квадратные миниатюры"
+
+msgid "Display page banner"
+msgstr "Отображать баннер на странице"
+
+msgid "Admin"
+msgstr "Админ"
+

@@ -1,0 +1,52 @@
+# Piwigo translation — bg_BG
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: bg_BG\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "Explore"
+msgstr "Преглед"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d албум"
+msgstr[1] "%d албуми"
+
+msgid "%d pixels"
+msgstr "%d пиксела"
+
+msgid "Album thumbnails"
+msgstr "Миниатюри на албум"
+
+msgid "Default size for thumbnails"
+msgstr "Размер по подразбиране за миниатюрите"
+
+msgid "Use square thumbs"
+msgstr "Използвай квадратни миниатюри"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Размер по подразбиране на миниатюрите за HD екрани (ретина)"
+
+msgid "Default sizes"
+msgstr "Размер по подразбиране"
+
+msgid "Modus theme config"
+msgstr "Настройки на темата"
+
+msgid "Skin"
+msgstr "Изглед"
+
+msgid "Display page banner"
+msgstr "Показване на банер"
+
+msgid "Admin"
+msgstr "Администратор"
+

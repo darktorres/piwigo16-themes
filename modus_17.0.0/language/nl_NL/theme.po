@@ -1,0 +1,52 @@
+# Piwigo translation — nl_NL
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl_NL\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Explore"
+msgstr "Onderzoek"
+
+msgid "modus_theme"
+msgstr "modus_thema"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d album"
+msgstr[1] "%d albums"
+
+msgid "%d pixels"
+msgstr "%d pixels"
+
+msgid "Album thumbnails"
+msgstr "Album klikplaatjes"
+
+msgid "Default size for thumbnails"
+msgstr "Standaard klikplaatjes-formaat"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Standaard klikplaatjes-formaat op scherm met hoge dichtheid (retina)"
+
+msgid "Default sizes"
+msgstr "Standaard formaten"
+
+msgid "Modus theme config"
+msgstr "Configuratie Modus thema "
+
+msgid "Skin"
+msgstr "Uiterlijk"
+
+msgid "Use square thumbs"
+msgstr "Gebruik vierkante klikplaatjes"
+
+msgid "Display page banner"
+msgstr "Toon pagina bovenschrift"
+
+msgid "Admin"
+msgstr "Beheer"
+

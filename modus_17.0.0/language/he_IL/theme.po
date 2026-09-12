@@ -1,0 +1,52 @@
+# Piwigo translation — he_IL
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he_IL\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 2 ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d pixels"
+msgstr "%d פיקסלים"
+
+msgid "Album thumbnails"
+msgstr "צלמיות אלבום"
+
+msgid "Default size for thumbnails"
+msgstr "גודל ברירת מחדל לצלמיות"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "גודל ברירת מחדל לצלמיות ברזולוציה גבוהה (רטינה)"
+
+msgid "Default sizes"
+msgstr "גדלים ברירת מחדל"
+
+msgid "Display page banner"
+msgstr "הצג כותרת מעוצבת של העמוד"
+
+msgid "Explore"
+msgstr "סייר"
+
+msgid "Modus theme config"
+msgstr "קינפוג ערכת נושא modus"
+
+msgid "Skin"
+msgstr "סקין"
+
+msgid "Use square thumbs"
+msgstr "השתמש בצלמיות מרובעות"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "אלבום %d"
+msgstr[1] "%d אלבומים"
+
+msgid "Admin"
+msgstr "מנהל"
+

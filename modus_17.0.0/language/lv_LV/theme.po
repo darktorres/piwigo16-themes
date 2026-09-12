@@ -1,0 +1,49 @@
+# Piwigo translation — lv_LV
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: lv_LV\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= 19 ? 0 : n % 10 == 1 && n % 100 != 11 ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Explore"
+msgstr "izpētīt"
+
+msgid "modus_theme"
+msgstr "modus_tēma"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d albūms"
+msgstr[1] "%d albūmi"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Sīkbilšu izmērs pēc noklusējuma augstas izšīrtspējas attēlā (retina)"
+
+msgid "Use square thumbs"
+msgstr "Lietot kvadrātiskas sīkbildes"
+
+msgid "Modus theme config"
+msgstr "Modus tēmas konfigurācija"
+
+msgid "Skin"
+msgstr "Izskats"
+
+msgid "Default sizes"
+msgstr "Izmērs pēc noklusējuma"
+
+msgid "Default size for thumbnails"
+msgstr "Sīkbilžu izmērs pēc noklusējuma"
+
+msgid "Album thumbnails"
+msgstr "Albūma sīkbildes"
+
+msgid "%d pixels"
+msgstr "%d pikseļi"
+
+msgid "Display page banner"
+msgstr "Parādīt lapas baneri"
+

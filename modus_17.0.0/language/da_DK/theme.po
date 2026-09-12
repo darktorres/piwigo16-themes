@@ -1,0 +1,52 @@
+# Piwigo translation — da_DK
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: da_DK\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d album"
+msgstr[1] "%d albummer"
+
+msgid "Explore"
+msgstr "Udforsk"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "%d pixels"
+msgstr "%d pixels"
+
+msgid "Album thumbnails"
+msgstr "Albumminiaturebilleder"
+
+msgid "Default size for thumbnails"
+msgstr "Miniaturebilleders standardstørrelse "
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Miniaturebilleders standardstørrelse på high density-skærme (retina)"
+
+msgid "Default sizes"
+msgstr "Standardstørrelser"
+
+msgid "Modus theme config"
+msgstr "Opsæt af Modus-temaet"
+
+msgid "Skin"
+msgstr "Skind"
+
+msgid "Use square thumbs"
+msgstr "Anvend kvadratiske miniaturebilleder"
+
+msgid "Display page banner"
+msgstr "Vis sidebanner"
+
+msgid "Admin"
+msgstr "Admin"
+

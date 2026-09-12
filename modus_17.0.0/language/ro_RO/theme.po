@@ -1,0 +1,49 @@
+# Piwigo translation — ro_RO
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ro_RO\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 0 || n != 1 && n % 100 >= 1 && n % 100 <= 19 ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "Explore"
+msgstr "Exploreaza"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d album"
+msgstr[1] "%d albume"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Dimensiunea standard a pictogramelor pe ecran de inalta denstate (retina)"
+
+msgid "Use square thumbs"
+msgstr "Foloseste pictograme patrate"
+
+msgid "Skin"
+msgstr "Tema"
+
+msgid "Modus theme config"
+msgstr "Configuratia temei Modus"
+
+msgid "Default sizes"
+msgstr "Dimensiunile standard"
+
+msgid "Default size for thumbnails"
+msgstr "Dimensiunea standard a pictogramelor"
+
+msgid "Album thumbnails"
+msgstr "Pictogramele albumului"
+
+msgid "%d pixels"
+msgstr "%d pixeli"
+
+msgid "Display page banner"
+msgstr "Afiseaza banner-ul paginii"
+

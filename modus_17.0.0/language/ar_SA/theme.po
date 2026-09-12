@@ -1,0 +1,22 @@
+# Piwigo translation — ar_SA
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar_SA\n"
+"Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 && n % 100 <= 99 ? 4 : 5);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "Explore"
+msgstr "استكشاف"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d الألبوم"
+msgstr[1] "%d الألبومات"
+

@@ -1,0 +1,28 @@
+# Piwigo translation — km_KH
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: km_KH\n"
+"Plural-Forms: nplurals=1; plural=(0);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Default size for thumbnails"
+msgstr "ទំហំលំនាំដើមសម្រាប់រូបភាពតំណាង"
+
+msgid "Admin"
+msgstr "អ្នកគ្រប់គ្រង"
+
+msgid "%d pixels"
+msgstr "%d ភីកសែល"
+
+msgid "Album thumbnails"
+msgstr "រូបភាពតំណាងអាល់ប៊ុម"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "អាល់ប៊ុម %d"
+msgstr[1] "អាល់ប៊ុម %d"
+

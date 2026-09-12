@@ -1,0 +1,49 @@
+# Piwigo translation — eo_EO
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: eo_EO\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d fotaro"
+msgstr[1] "%d fotaroj"
+
+msgid "Explore"
+msgstr "Esplori"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "%d pixels"
+msgstr "%d bilderoj"
+
+msgid "Album thumbnails"
+msgstr "Fotaraj miniaturoj"
+
+msgid "Default size for thumbnails"
+msgstr "Apriora grandeco por miniaturoj"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Apriora grandeco por miniaturoj sur alta-densa vidigilo (retino)"
+
+msgid "Default sizes"
+msgstr "Aprioraj grandecoj"
+
+msgid "Modus theme config"
+msgstr "Agordoj de la temo Modus"
+
+msgid "Skin"
+msgstr "Etoso"
+
+msgid "Use square thumbs"
+msgstr "Uzi kvadratajn miniaturojn"
+
+msgid "Display page banner"
+msgstr "Vidigi paĝorubandon"
+

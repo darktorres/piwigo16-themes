@@ -1,0 +1,52 @@
+# Piwigo translation — sr_RS
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sr_RS\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d албум"
+msgstr[1] "%d албума"
+
+msgid "Explore"
+msgstr "Истражи"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "%d pixels"
+msgstr "%d пиксела"
+
+msgid "Album thumbnails"
+msgstr "Сличице албума"
+
+msgid "Default size for thumbnails"
+msgstr "Подразумевана величина сличица"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Подразумевана величина сличица за екране високе резолуције (ретина)"
+
+msgid "Default sizes"
+msgstr "Подразумеване величине"
+
+msgid "Modus theme config"
+msgstr "Подешавања Модус теме"
+
+msgid "Skin"
+msgstr "Тема"
+
+msgid "Use square thumbs"
+msgstr "Користи квадратне сличице"
+
+msgid "Display page banner"
+msgstr "Прикажи банер странице"
+
+msgid "Admin"
+msgstr "Администратор"
+

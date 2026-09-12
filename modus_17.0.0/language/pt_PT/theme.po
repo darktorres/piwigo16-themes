@@ -1,0 +1,52 @@
+# Piwigo translation — pt_PT
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d Album"
+msgstr[1] "%d Albuns"
+
+msgid "Explore"
+msgstr "Explorar"
+
+msgid "modus_theme"
+msgstr "Tema modus"
+
+msgid "%d pixels"
+msgstr "%d pixels"
+
+msgid "Album thumbnails"
+msgstr "Album de miniaturas"
+
+msgid "Default size for thumbnails"
+msgstr "Tamanho por defeito para miniaturas"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Tamanho por defeito para miniaturas vistas em alta definição(retina)"
+
+msgid "Default sizes"
+msgstr "Tamanhos por defeito"
+
+msgid "Modus theme config"
+msgstr "Configuração do tema Modus"
+
+msgid "Skin"
+msgstr "Matriz"
+
+msgid "Use square thumbs"
+msgstr "Utilizar miniaturas quadradas"
+
+msgid "Display page banner"
+msgstr "Mostrar página bandeira."
+
+msgid "Admin"
+msgstr "Admin"
+

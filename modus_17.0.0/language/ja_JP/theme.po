@@ -1,0 +1,49 @@
+# Piwigo translation — ja_JP
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja_JP\n"
+"Plural-Forms: nplurals=1; plural=(0);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d個のアルバム"
+msgstr[1] "%d個のアルバム"
+
+msgid "%d pixels"
+msgstr "%dピクセル"
+
+msgid "Album thumbnails"
+msgstr "アルバムのサムネール"
+
+msgid "Default size for thumbnails"
+msgstr "サムネールのデフォルトサイズ"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "高解像度ディスプレイ（retina）でのサムネールのデフォルトサイズ"
+
+msgid "Default sizes"
+msgstr "デフォルトサイズ"
+
+msgid "Display page banner"
+msgstr "ページバナーを表示する"
+
+msgid "Skin"
+msgstr "スキン"
+
+msgid "Use square thumbs"
+msgstr "正方形サムネールを使う"
+
+msgid "Explore"
+msgstr "探索"
+
+msgid "Modus theme config"
+msgstr "Modusテーマ設定"
+
+msgid "modus_theme"
+msgstr "modusテーマ"
+

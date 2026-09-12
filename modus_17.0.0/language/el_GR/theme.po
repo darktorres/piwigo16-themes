@@ -1,0 +1,52 @@
+# Piwigo translation — el_GR
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: el_GR\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d λεύκωμα"
+msgstr[1] "%d λευκώματα"
+
+msgid "Explore"
+msgstr "Εξερεύνηση"
+
+msgid "Modus theme config"
+msgstr "Διαμόρφωση θέμαtow Modus"
+
+msgid "Default sizes"
+msgstr "Προεπιλεγμένα μεγέθη"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Προεπιλεγμένο μέγεθος για τις μικρογραφίες για την οθόνη υψηλής πυκνότητας (retina)"
+
+msgid "Default size for thumbnails"
+msgstr "Προεπιλεγμένο μέγεθος για τις μικρογραφίες"
+
+msgid "Album thumbnails"
+msgstr "Μικρογραφίες Λευκωμάτων "
+
+msgid "%d pixels"
+msgstr "%d pixels"
+
+msgid "Use square thumbs"
+msgstr "Χρήση τετράγωνων μικρογραφιών "
+
+msgid "Skin"
+msgstr "Skin"
+
+msgid "Display page banner"
+msgstr "Προβολή Banner Σελίδας "
+
+msgid "Admin"
+msgstr "Διαχειριστής"
+

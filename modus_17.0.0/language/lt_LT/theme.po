@@ -1,0 +1,49 @@
+# Piwigo translation — lt_LT
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: lt_LT\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && (n % 100 < 11 || n % 100 > 19) ? 0 : n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19) ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "Explore"
+msgstr "Tyrinėti"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d albumas"
+msgstr[1] "%d albumai"
+
+msgid "%d pixels"
+msgstr "%d pikselių"
+
+msgid "Album thumbnails"
+msgstr "Albumo miniatiūros"
+
+msgid "Default size for thumbnails"
+msgstr "Numatytas miniatiūros dydis"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Miniatiūros dydis aukštos raiškos ekranams (retina)"
+
+msgid "Default sizes"
+msgstr "Numatytieji dydžiai"
+
+msgid "Display page banner"
+msgstr "Rodyti puslapio banerį"
+
+msgid "Modus theme config"
+msgstr "Modus temos konfigūracija"
+
+msgid "Skin"
+msgstr "Išvaizda"
+
+msgid "Use square thumbs"
+msgstr "Naudoti kvadratines miniatiūras"
+

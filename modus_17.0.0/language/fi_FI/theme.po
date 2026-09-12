@@ -1,0 +1,52 @@
+# Piwigo translation — fi_FI
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fi_FI\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d albumi"
+msgstr[1] "%d albumeja"
+
+msgid "Explore"
+msgstr "Tutki"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "Skin"
+msgstr "Ulkoasu"
+
+msgid "%d pixels"
+msgstr "%d pikseliä"
+
+msgid "Album thumbnails"
+msgstr "Albumin pikkukuvat"
+
+msgid "Default size for thumbnails"
+msgstr "Oletuskoko pikkukuville"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Oletuskoko pikkukuville korkean tarkkuuden näytöillä (mm. retina)"
+
+msgid "Default sizes"
+msgstr "Oletuskoot"
+
+msgid "Modus theme config"
+msgstr "Modus teeman asetukset"
+
+msgid "Use square thumbs"
+msgstr "Käytä neliskulmaisia pikkukuvia"
+
+msgid "Display page banner"
+msgstr "Näytä sivun banneri"
+
+msgid "Admin"
+msgstr "Järjestelmänvalvoja"
+

@@ -1,0 +1,52 @@
+# Piwigo translation — de_DE
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "Explore"
+msgstr "Entdecken"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d Album"
+msgstr[1] "%d Alben"
+
+msgid "%d pixels"
+msgstr "%d Pixel"
+
+msgid "Album thumbnails"
+msgstr "Vorschaubilder für Alben"
+
+msgid "Default size for thumbnails"
+msgstr "Standardgröße für Vorschaubilder"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Standardgröße für Vorschaubilder auf hochauflösenden Displays (Retina)"
+
+msgid "Default sizes"
+msgstr "Standardgrößen"
+
+msgid "Modus theme config"
+msgstr "Theme-Konfiguration"
+
+msgid "Skin"
+msgstr "Skin"
+
+msgid "Use square thumbs"
+msgstr "Quadratische Vorschaubilder benutzen"
+
+msgid "Display page banner"
+msgstr "Seitenbanner anzeigen"
+
+msgid "Admin"
+msgstr "Verwaltung"
+

@@ -1,0 +1,49 @@
+# Piwigo translation — vi_VN
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi_VN\n"
+"Plural-Forms: nplurals=1; plural=(0);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d bộ ảnh"
+msgstr[1] "%d bộ ảnh"
+
+msgid "Explore"
+msgstr "Mở ra"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "%d pixels"
+msgstr "%d điểm ảnh"
+
+msgid "Album thumbnails"
+msgstr "Ảnh thu nhỏ album"
+
+msgid "Default size for thumbnails"
+msgstr "Kích thước mặc định của ảnh thu nhỏ"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Kích thước mặc định của ảnh thu nhỏ khi hiển thị trên màn hình phân giải cao (retina)"
+
+msgid "Default sizes"
+msgstr "Các kích thước mặc định"
+
+msgid "Modus theme config"
+msgstr "Cấu hình chủ đề Modus"
+
+msgid "Skin"
+msgstr "Giao diện"
+
+msgid "Use square thumbs"
+msgstr "Dùng ảnh thu nhỏ hình vuông"
+
+msgid "Display page banner"
+msgstr "Hiện biểu ngữ trang"
+

@@ -1,0 +1,52 @@
+# Piwigo translation — cs_CZ
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: cs_CZ\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d album"
+msgstr[1] "%d alb"
+
+msgid "Explore"
+msgstr "Prozkoumat"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "%d pixels"
+msgstr "%d pixelů"
+
+msgid "Album thumbnails"
+msgstr "Náhledy alba"
+
+msgid "Default size for thumbnails"
+msgstr "Výchozí velikost náhledů"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Výchozí velikosti náhledů pro obrazovky s vysokým rozlišením (retina)"
+
+msgid "Default sizes"
+msgstr "Výchozí velikosti"
+
+msgid "Display page banner"
+msgstr "Zobraz banner stránky"
+
+msgid "Modus theme config"
+msgstr "nastavení Modus šablony"
+
+msgid "Skin"
+msgstr "Vzhled"
+
+msgid "Use square thumbs"
+msgstr "Používat čtvercové náhledy"
+
+msgid "Admin"
+msgstr "Admin"
+

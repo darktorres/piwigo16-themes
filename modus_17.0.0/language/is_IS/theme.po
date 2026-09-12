@@ -1,0 +1,52 @@
+# Piwigo translation — is_IS
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: is_IS\n"
+"Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d albúm"
+msgstr[1] "%d albúm"
+
+msgid "%d pixels"
+msgstr "%d pixlar"
+
+msgid "Admin"
+msgstr "Stjórnandi"
+
+msgid "Album thumbnails"
+msgstr "Smámyndir albúms"
+
+msgid "Default size for thumbnails"
+msgstr "Sjálfgefin stærð fyrir smámyndir"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Sjálfgefin stærð fyrir smámyndir á skjá með miklum þéttleika (retina)"
+
+msgid "Default sizes"
+msgstr "Sjálfgefnar stærðir"
+
+msgid "Display page banner"
+msgstr "Birta síðuborða"
+
+msgid "Explore"
+msgstr "Kanna"
+
+msgid "Modus theme config"
+msgstr "Stillingar Modus þema"
+
+msgid "Skin"
+msgstr "Skinn"
+
+msgid "Use square thumbs"
+msgstr "Notaðu ferkantaðar smámyndir"
+
+msgid "modus_theme"
+msgstr "modus_þema"
+

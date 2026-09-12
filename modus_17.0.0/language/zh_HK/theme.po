@@ -1,0 +1,49 @@
+# Piwigo translation — zh_HK
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_HK\n"
+"Plural-Forms: nplurals=1; plural=(0);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d個相簿"
+msgstr[1] "%d個相簿"
+
+msgid "Explore"
+msgstr "探索"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "%d pixels"
+msgstr "%d 像素"
+
+msgid "Album thumbnails"
+msgstr "相冊縮略圖"
+
+msgid "Default size for thumbnails"
+msgstr "預設縮略圖大小"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "縮略圖預設大小為高密度顯示屏（retina）"
+
+msgid "Default sizes"
+msgstr "預設的大小"
+
+msgid "Display page banner"
+msgstr "顯示橫幅廣告"
+
+msgid "Modus theme config"
+msgstr "Modus主題配置"
+
+msgid "Skin"
+msgstr "外觀"
+
+msgid "Use square thumbs"
+msgstr "使用正方形縮略圖"
+

@@ -1,0 +1,52 @@
+# Piwigo translation — en_UK
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_UK\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "Explore"
+msgstr "Explore"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d album"
+msgstr[1] "%d albums"
+
+msgid "Modus theme config"
+msgstr "Modus theme config"
+
+msgid "Skin"
+msgstr "Skin"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Album thumbnails"
+msgstr "Album thumbnails"
+
+msgid "Use square thumbs"
+msgstr "Use square thumbs"
+
+msgid "%d pixels"
+msgstr "%d pixels"
+
+msgid "Default sizes"
+msgstr "Default sizes"
+
+msgid "Default size for thumbnails"
+msgstr "Default size for thumbnails"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Default size for thumbnails on high density display (retina)"
+
+msgid "Display page banner"
+msgstr "Display page banner"
+

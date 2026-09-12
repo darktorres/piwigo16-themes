@@ -1,0 +1,52 @@
+# Piwigo translation — fa_IR
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa_IR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d آلبوم"
+msgstr[1] "%d آلبوم"
+
+msgid "Explore"
+msgstr "کاوش"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "Use square thumbs"
+msgstr "مربعی کردنِ عکس‌های بندانگشتی"
+
+msgid "%d pixels"
+msgstr "%d پیکسل"
+
+msgid "Album thumbnails"
+msgstr "عکس‌های بندانگشتیِ آلبوم"
+
+msgid "Default size for thumbnails"
+msgstr "اندازه‌ی پیشفرضِ عکس‌های بندانگشتی"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "اندازه‌ی پیشفرضِ عکس‌های بندانگشتی در نمایشگرهای تراکم بالا (رتینا)"
+
+msgid "Default sizes"
+msgstr "اندازه‌های پیشفرض"
+
+msgid "Modus theme config"
+msgstr "پیکربندی قالبِ Modus"
+
+msgid "Skin"
+msgstr "پوسته"
+
+msgid "Display page banner"
+msgstr "نمایش صفحه بنرها"
+
+msgid "Admin"
+msgstr "مدیر"
+

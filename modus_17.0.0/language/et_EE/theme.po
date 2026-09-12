@@ -1,0 +1,52 @@
+# Piwigo translation — et_EE
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: et_EE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d album"
+msgstr[1] "%d albumid"
+
+msgid "Explore"
+msgstr "Uuri"
+
+msgid "modus_theme"
+msgstr "modus_teema"
+
+msgid "%d pixels"
+msgstr "%d pikslit"
+
+msgid "Album thumbnails"
+msgstr "Albumi pisipildid"
+
+msgid "Default size for thumbnails"
+msgstr "Vaikesuurus pisipiltidele"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Vaikesuurus pisipiltidele retina(suure resolutsiooniga) ekraanil"
+
+msgid "Default sizes"
+msgstr "Vaikimisi suurus"
+
+msgid "Modus theme config"
+msgstr "Madus teema seadistus"
+
+msgid "Skin"
+msgstr "Nahk"
+
+msgid "Use square thumbs"
+msgstr "Kasuta ruudukujulisi pisipilte"
+
+msgid "Display page banner"
+msgstr "Kuva lehe reklaamriba"
+
+msgid "Admin"
+msgstr "Admin"
+

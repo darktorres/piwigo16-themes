@@ -1,0 +1,52 @@
+# Piwigo translation — sv_SE
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv_SE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d album"
+msgstr[1] "%d album"
+
+msgid "Explore"
+msgstr "Utforska"
+
+msgid "modus_theme"
+msgstr "modus_tema"
+
+msgid "%d pixels"
+msgstr "%d pixlar"
+
+msgid "Use square thumbs"
+msgstr "Använd kvadratiska miniatyrbilder"
+
+msgid "Album thumbnails"
+msgstr "Albums miniatyrbilder"
+
+msgid "Default size for thumbnails"
+msgstr "Standardstorlek för miniatyrbilder"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Standardstorlek för miniatyrbilder på högupplösta skärmar (retina)"
+
+msgid "Default sizes"
+msgstr "Standardstorlekar"
+
+msgid "Modus theme config"
+msgstr "Modus-temats inställningar"
+
+msgid "Skin"
+msgstr "Skinn"
+
+msgid "Display page banner"
+msgstr "Visa sidans banner"
+
+msgid "Admin"
+msgstr "Admin"
+

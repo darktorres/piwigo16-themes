@@ -1,0 +1,52 @@
+# Piwigo translation — uk_UA
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk_UA\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d альбом"
+msgstr[1] "%d альбоми"
+
+msgid "Explore"
+msgstr "Дослідити"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Розмір ескізів за замовчуванням для екранів високої щільності (retina)"
+
+msgid "Modus theme config"
+msgstr "Тема конфігурації Модус"
+
+msgid "%d pixels"
+msgstr "%d пікселів"
+
+msgid "Album thumbnails"
+msgstr "Ескізи альбому"
+
+msgid "Default size for thumbnails"
+msgstr "Розмір ескізів за замовчуванням"
+
+msgid "Default sizes"
+msgstr "Розмір за замовчуванням"
+
+msgid "Skin"
+msgstr "Шкірка"
+
+msgid "Use square thumbs"
+msgstr "Використовуйте квадратні ескізи"
+
+msgid "Display page banner"
+msgstr "Показати банер сторінки"
+
+msgid "Admin"
+msgstr "Адмін"
+

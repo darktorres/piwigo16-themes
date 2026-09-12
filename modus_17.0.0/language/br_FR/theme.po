@@ -1,0 +1,52 @@
+# Piwigo translation — br_FR
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: br_FR\n"
+"Plural-Forms: nplurals=5; plural=(n % 10 == 1 && n % 100 != 11 && n % 100 != 71 && n % 100 != 91 ? 0 : n % 10 == 2 && n % 100 != 12 && n % 100 != 72 && n % 100 != 92 ? 1 : ((n % 10 == 3 || n % 10 == 4) || n % 10 == 9) && (n % 100 < 10 || n % 100 > 19) && (n % 100 < 70 || n % 100 > 79) && (n % 100 < 90 || n % 100 > 99) ? 2 : n != 0 && n % 1000000 == 0 ? 3 : 4);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d albom"
+msgstr[1] "%d albom"
+
+msgid "Explore"
+msgstr "Ergerzhout"
+
+msgid "modus_theme"
+msgstr "tem_modus"
+
+msgid "Skin"
+msgstr "Neuz"
+
+msgid "%d pixels"
+msgstr "%d piksel"
+
+msgid "Album thumbnails"
+msgstr "Skeudennigoù an albom"
+
+msgid "Default size for thumbnails"
+msgstr "Ment dre ziouer evit ar skeudennigoù"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Ment dre ziouer evit ar skeudennigoù gant skrammoù uhel o spister (retina)"
+
+msgid "Default sizes"
+msgstr "Mentoù dre ziouer"
+
+msgid "Modus theme config"
+msgstr "Kefluniadur tem modus"
+
+msgid "Use square thumbs"
+msgstr "Ober gant skeudennigoù karrez"
+
+msgid "Display page banner"
+msgstr "Diskouez banniel ar bajenn"
+
+msgid "Admin"
+msgstr "Merour"
+

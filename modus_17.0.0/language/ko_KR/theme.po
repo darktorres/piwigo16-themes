@@ -1,0 +1,52 @@
+# Piwigo translation — ko_KR
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko_KR\n"
+"Plural-Forms: nplurals=1; plural=(0);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Display page banner"
+msgstr "페이지 배너 표시"
+
+msgid "Explore"
+msgstr "탐색하기"
+
+msgid "Modus theme config"
+msgstr "Modus 테마 설정"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d개의 앨범"
+msgstr[1] "%d개의 앨범"
+
+msgid "%d pixels"
+msgstr "%d픽셀"
+
+msgid "Album thumbnails"
+msgstr "앨범 썸네일"
+
+msgid "Default size for thumbnails"
+msgstr "썸네일 기본 크기"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "썸네일 기본 크기 (레티나, 고화질 디스플레이)"
+
+msgid "Default sizes"
+msgstr "기본 크기"
+
+msgid "Skin"
+msgstr "스킨"
+
+msgid "Use square thumbs"
+msgstr "정사각형 썸네일 사용"
+
+msgid "Admin"
+msgstr "관리자"
+

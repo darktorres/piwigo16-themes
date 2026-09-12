@@ -1,0 +1,52 @@
+# Piwigo translation — sl_SI
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sl_SI\n"
+"Plural-Forms: nplurals=4; plural=(n % 100 == 1 ? 0 : n % 100 == 2 ? 1 : (n % 100 == 3 || n % 100 == 4) ? 2 : 3);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d album"
+msgstr[1] "%d albumov"
+
+msgid "Explore"
+msgstr "Razišči"
+
+msgid "modus_theme"
+msgstr "Modus tema"
+
+msgid "%d pixels"
+msgstr "%d pikslov"
+
+msgid "Album thumbnails"
+msgstr "Sličice albuma"
+
+msgid "Default size for thumbnails"
+msgstr "Privzeta velikost za sličice albuma"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Privzeta velikost sličic albuma za visokoločljivostne zaslone (retina)"
+
+msgid "Default sizes"
+msgstr "Privzete velikosti"
+
+msgid "Modus theme config"
+msgstr "Nastavitve teme Modus"
+
+msgid "Skin"
+msgstr "Izgled"
+
+msgid "Use square thumbs"
+msgstr "Uporabi pravokotne sličice"
+
+msgid "Display page banner"
+msgstr "Prikaži pasico strani"
+
+msgid "Admin"
+msgstr "Admin"
+

@@ -1,0 +1,52 @@
+# Piwigo translation — eu_ES
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: eu_ES\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "album %d"
+msgstr[1] "%d album"
+
+msgid "%d pixels"
+msgstr "%d pixel"
+
+msgid "Album thumbnails"
+msgstr "Albumen miniaturak"
+
+msgid "Default size for thumbnails"
+msgstr "Lehenetsitako tamaina miniaturentzeko"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Lehenetsitako tamaina miniaturentzako dentsitate handiko pantailetan (retina)"
+
+msgid "Default sizes"
+msgstr "Lehenetsitako tamainak"
+
+msgid "Display page banner"
+msgstr "Bistaratu orriaren bannerra"
+
+msgid "Explore"
+msgstr "Esploratu"
+
+msgid "Modus theme config"
+msgstr "Modus gaiaren konfigurazioa"
+
+msgid "Skin"
+msgstr "Azala"
+
+msgid "Use square thumbs"
+msgstr "Erabili miniatura karratuak"
+
+msgid "modus_theme"
+msgstr "modus_gaia"
+
+msgid "Admin"
+msgstr "Admin"
+

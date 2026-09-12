@@ -311,6 +311,40 @@ final class ModusThemeIntegrationTest extends IntegrationTestCase
         self::assertSame('dark_sky', is_array($saved) ? ($saved['skin'] ?? null) : null);
     }
 
+    /**
+     * Real end-to-end proof for P29.6 Phase 9 (item 40): `bootCurrent()`
+     * already calls `$lang->load('theme.lang', $themeDir)` unconditionally
+     * (confirmed real, pre-existing infrastructure) -- this only ever
+     * found anything once `modus_17.0.0/language/<locale>/theme.po`
+     * existed. Asserts a real *translated* string (not just "the load
+     * call didn't throw"): `fr_FR`'s own "Explore" -> "Explorer" only
+     * matches if the real .po file for that locale was actually read, not
+     * a silent fallback to the untranslated English key (which would also
+     * read "Explore" and hide a totally missing/broken .po file).
+     */
+    public function testBootCurrentLoadsTheRealPerLocaleThemePoFile(): void
+    {
+        $registry = $this->realRegistry();
+        $registry->install('modus');
+        $registry->activate('modus');
+
+        // Real request wiring (LanguageMiddleware) never runs for a
+        // service-level Integration test -- Lang::$defaultLanguageProvider
+        // stays null without this, so getCurrentLanguage() short-circuits
+        // via the nullsafe operator regardless of syncLanguageForRequest()'s
+        // own CurrentUser write (real gap this exact test caught, fixed
+        // the same way in core's own ThemeRegistryTest.php).
+        $this->containerGet(Lang::class)
+            ->setDefaultLanguageProvider($this->containerGet(UserService::class));
+
+        $context = $this->contextFactory->build(ThemeId::from('modus'));
+        $context->syncLanguageForRequest('fr_FR');
+
+        $registry->bootCurrent(ThemeId::from('modus'));
+
+        self::assertSame('Explorer', $context->lang()->t('Explore'));
+    }
+
     public function testGetColorschemeReflectsTheActiveSkinOnceBootCurrentRegistersTheHandler(): void
     {
         $registry = $this->realRegistry();

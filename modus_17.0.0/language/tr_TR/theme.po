@@ -1,0 +1,52 @@
+# Piwigo translation — tr_TR
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr_TR\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Explore"
+msgstr "Keşfet"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d albüm"
+msgstr[1] "%d albüm"
+
+msgid "modus_theme"
+msgstr "modus_teması"
+
+msgid "Use square thumbs"
+msgstr "Kare pulresmi kullan"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Yüksek çözünürlüklü ekranlarda (retina) varsayılan pul resmi boyutu"
+
+msgid "Skin"
+msgstr "Kaplama"
+
+msgid "Modus theme config"
+msgstr "Modus tema yapılandırma"
+
+msgid "Default sizes"
+msgstr "Varsayılan boyutlar"
+
+msgid "%d pixels"
+msgstr "%d piksel"
+
+msgid "Album thumbnails"
+msgstr "Albüm pul resmi"
+
+msgid "Default size for thumbnails"
+msgstr "Pul resimleri için varsayılan boyut"
+
+msgid "Display page banner"
+msgstr "Sayfa sloganını göster"
+
+msgid "Admin"
+msgstr "Yönetici"
+

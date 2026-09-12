@@ -1,0 +1,52 @@
+# Piwigo translation — sk_SK
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sk_SK\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Explore"
+msgstr "Preskúmať"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d album"
+msgstr[1] "%d albumy"
+
+msgid "Modus theme config"
+msgstr "Spôsob konfigurácie témy"
+
+msgid "Skin"
+msgstr "Vzhľad"
+
+msgid "Use square thumbs"
+msgstr "Použiť štvorcové náhľady"
+
+msgid "Default sizes"
+msgstr "Predvolené veľkosti"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Predvolená veľkosť náhľadov pre HiDPI monitory (retina)"
+
+msgid "Default size for thumbnails"
+msgstr "Predvolená veľkosť náhľadov"
+
+msgid "Album thumbnails"
+msgstr "Náhľady albumu"
+
+msgid "%d pixels"
+msgstr "%d bodov"
+
+msgid "Display page banner"
+msgstr "Zobraziť banner na stránku"
+
+msgid "Admin"
+msgstr "Administrátor"
+

@@ -1,0 +1,52 @@
+# Piwigo translation — es_MX
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_MX\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "%d album"
+msgid_plural "%d albums"
+msgstr[0] "%d álbum"
+msgstr[1] "%d álbumes"
+
+msgid "%d pixels"
+msgstr "%d píxeles"
+
+msgid "Admin"
+msgstr "Administración"
+
+msgid "Album thumbnails"
+msgstr "Thumbnails de los álbumes"
+
+msgid "Default size for thumbnails"
+msgstr "Tamaño predeterminado para thumbnails"
+
+msgid "Default size for thumbnails on high density display (retina)"
+msgstr "Tamaño predeterminado para thumbnails en la pantalla de alta densidad (retina)"
+
+msgid "Default sizes"
+msgstr "Tamaños predeterminados"
+
+msgid "Display page banner"
+msgstr "Muestra la bandera de la página"
+
+msgid "Explore"
+msgstr "Explorar"
+
+msgid "Modus theme config"
+msgstr "Configuración del tema Modus"
+
+msgid "Skin"
+msgstr "Skin"
+
+msgid "Use square thumbs"
+msgstr "Usa thumbnails cuadrados"
+
+msgid "modus_theme"
+msgstr "modus_theme"
+
