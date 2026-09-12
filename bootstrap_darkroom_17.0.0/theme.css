@@ -406,4 +406,177 @@
     justify-content: space-between;
     padding: 0.15rem 0;
   }
+
+  /**
+   * P61 Phase 5 (final sub-item): thumbnails/mainpage_categories/
+   * month_calendar are CSS-only -- no `.latte` override exists for any
+   * of the 3. `default`'s own real markup for all 3 is already plain,
+   * grid-agnostic HTML with no Bootstrap classes baked in, so
+   * `ThemeChainLoader` falls through to `default`'s own real templates
+   * unchanged and this file just re-styles the exact same class names
+   * for a CSS Grid, dark-palette-consistent look -- confirmed against
+   * real `modus` precedent (`mainpage_categories.latte`/
+   * `thumbnails.latte` both reuse `default`'s own block wholesale
+   * unless a real config-driven variant needs different markup; `modus`
+   * never overrode `month_calendar.latte` at all).
+   */
+  .thumbnailCategories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .thumbnailCategories li {
+    width: auto;
+  }
+
+  .thumbnailCategory {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: var(--darkroom-color-surface);
+    padding: 0.75rem;
+    box-sizing: border-box;
+  }
+
+  .thumbnailCategory .illustration {
+    flex: none;
+    margin: 0;
+  }
+
+  .thumbnailCategory .illustration img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .thumbnailCategory .description h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.1rem;
+  }
+
+  .thumbnailCategory .description h3 a {
+    color: var(--darkroom-color-text);
+  }
+
+  .thumbnailCategory .description p {
+    margin: 0.15rem 0;
+    color: var(--darkroom-color-text-muted);
+  }
+
+  /* `mainpage_categories.css`'s own unconditional, higher-layer
+     `.content .thumbnailCategory .description { height:
+     var(--cat-description-height) }` rule (`@layer pages`, which beats
+     this file's own `@layer theme-chain` regardless of specificity)
+     fixes this box's height to the illustration's own height -- real,
+     intentional core behavior this file doesn't fight; overflow-y:auto
+     is core's own original intent for content that doesn't fit. */
+  .thumbnailCategory .description {
+    overflow-y: auto;
+  }
+
+  /* thumbnails.latte's own <li>-level styles -- the #thumbnails CSS
+     Grid wrapper rule itself is rendered by index.latte, which doesn't
+     exist until Phase 6; deferred there. */
+  .thumbnails {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  .thumbnails li {
+    display: inline-block;
+    vertical-align: top;
+  }
+
+  .thumbnails .wrap1 {
+    margin: 0 0.4rem 0.3rem;
+    display: inline-block;
+  }
+
+  .thumbnails .wrap2 a {
+    display: block;
+  }
+
+  .thumbnails img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .thumbnails .thumbLegend {
+    display: block;
+    color: var(--darkroom-color-text-muted);
+    font-size: var(--thumb-legend-font-size, 90%);
+  }
+
+  .thumbnails .nb-comments,
+  .thumbnails .nb-hits {
+    color: var(--darkroom-color-text-muted);
+  }
+
+  /* month_calendar.latte */
+  .calendarBar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-end: 1rem;
+  }
+
+  .calItem {
+    font-weight: bold;
+    padding: 0 0.2rem;
+  }
+
+  .calendarCalBar {
+    margin-block-end: 1rem;
+  }
+
+  .calCalHead {
+    font-weight: bold;
+    font-size: 110%;
+  }
+
+  .calCal,
+  .calCalEmpty {
+    margin-inline: 0.2rem;
+  }
+
+  table.calMonth {
+    border-collapse: collapse;
+    margin-block-end: 1rem;
+  }
+
+  td.calDayCellFull,
+  td.calDayCellEmpty {
+    vertical-align: top;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border: 1px solid var(--darkroom-color-accent);
+    width: var(--cal-cell-width, 3rem);
+    height: var(--cal-cell-height, 3rem);
+  }
+
+  .calBackDate {
+    padding-inline-start: 0.25rem;
+    position: absolute;
+    color: var(--darkroom-color-text-muted);
+  }
+
+  .calForeDate {
+    padding-inline-start: 0.3rem;
+    padding-block-start: 0.05rem;
+    position: absolute;
+    color: var(--darkroom-color-emphasis);
+  }
+
+  .calImg img {
+    max-width: 100%;
+    height: auto;
+  }
 }
