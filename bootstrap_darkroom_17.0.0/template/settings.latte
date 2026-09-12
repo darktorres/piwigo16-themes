@@ -1,0 +1,167 @@
+{templateType Piwigo\Theme\BootstrapDarkroom\BootstrapDarkroomSettingsView}
+
+<h2>{='Bootstrap Darkroom theme config'|translate}</h2>
+
+<form method="post" action="">
+  <fieldset>
+    <legend>{='Site logo'|translate}</legend>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="logo_image_enabled" {if $settings->logoImageEnabled}checked{/if}>
+      {='Enabled'|translate}
+    </label>
+    <br>
+    <label>
+      {='Path'|translate}
+      <input
+        type="text"
+        name="logo_image_path"
+        size="50"
+        value="{$settings->logoImagePath}"
+        placeholder="relative/path/to/image"
+      >
+    </label>
+    <span class="info">{='The path to the image, relative to your Piwigo installation folder'|translate}</span>
+  </fieldset>
+
+  <fieldset>
+    <legend>{='Album page display'|translate}</legend>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="cat_descriptions" {if $settings->catDescriptions}checked{/if}>
+      {='Display category description in grid view'|translate}
+    </label>
+    <br>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="cat_nb_images" {if $settings->catNbImages}checked{/if}>
+      {='Display number of images in album and subalbums'|translate}
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>{='Thumbnail page display'|translate}</legend>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="thumbnail_caption" {if $settings->thumbnailCaption}checked{/if}>
+      {='Show image caption'|translate}
+    </label>
+    <br>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="thumbnail_desc" {if $settings->thumbnailDesc}checked{/if}>
+      {='Use description rather than title for images'|translate}
+    </label>
+    <br>
+    <label>
+      {='Link thumbnail to'|translate}
+      <select name="thumbnail_linkto">
+        <option value="picture" {if $settings->thumbnailLinkTo === 'picture'}selected{/if}>{='Picture details page'|translate}</option>
+        <option value="photoswipe" {if $settings->thumbnailLinkTo === 'photoswipe'}selected{/if}>{='PhotoSwipe Slideshow'|translate}</option>
+        <option value="photoswipe_mobile_only" {if $settings->thumbnailLinkTo === 'photoswipe_mobile_only'}selected{/if}>{='PhotoSwipe Slideshow (mobile devices only)'|translate}</option>
+      </select>
+    </label>
+    <br>
+    <label>{='Description display style'|translate}</label>
+    <label class="radio">
+      <input type="radio" name="thumbnail_cat_desc" value="simple" {if $settings->thumbnailCatDesc === 'simple'}checked{/if}>
+      {='Simple'|translate}
+    </label>
+    <label class="radio">
+      <input type="radio" name="thumbnail_cat_desc" value="advanced" {if $settings->thumbnailCatDesc === 'advanced'}checked{/if}>
+      {='Advanced'|translate}
+    </label>
+    <br>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="thumbnail_nb_images" {if $settings->thumbnailNbImages}checked{/if}>
+      {='Display number of images in breadcrumb'|translate}
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>{='PhotoSwipe'|translate}</legend>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="photoswipe" {if $settings->photoswipeEnabled}checked{/if}>
+      {='Enabled'|translate}
+    </label>
+    <span class="info">{='Enable the PhotoSwipe fullscreen lightbox'|translate}</span>
+    <br>
+    <label>
+      {='Autoplay interval'|translate}
+      <input type="number" name="photoswipe_interval" value="{$settings->photoswipeInterval}" min="1000" max="50000">
+      {='milliseconds'|translate}
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>{='Quick search'|translate}</legend>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="quicksearch_navbar" {if $settings->quicksearchNavbar}checked{/if}>
+      {='Quick search directly in the navigation bar'|translate}
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>{='Social integration'|translate}</legend>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="social_enabled" {if $settings->socialEnabled}checked{/if}>
+      {='Enabled'|translate}
+    </label>
+    <br>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="social_twitter" {if $settings->socialTwitter}checked{/if}>
+      {='Twitter'|translate}
+    </label>
+    <br>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="social_facebook" {if $settings->socialFacebook}checked{/if}>
+      {='Facebook'|translate}
+    </label>
+    <br>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="social_pinterest" {if $settings->socialPinterest}checked{/if}>
+      {='Pinterest'|translate}
+    </label>
+    <br>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="social_vk" {if $settings->socialVk}checked{/if}>
+      {='VK'|translate}
+    </label>
+    <br>
+    <label class="font-checkbox">
+      <span class="icon-check"></span>
+      <input type="checkbox" name="social_buttons" {if $settings->socialButtons}checked{/if}>
+      {='Use colored share buttons instead of icons'|translate}
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>{='Custom CSS'|translate}</legend>
+    <textarea name="custom_css" cols="80" rows="10">{$customCss}</textarea>
+  </fieldset>
+
+  <div class="savebar-footer">
+    <div class="savebar-footer-start"></div>
+    <div class="savebar-footer-end">
+      <div n:if="$saveSuccess" class="savebar-footer-block">
+        <div class="badge info-message">
+          <i class="icon-ok"></i>{='Your configuration settings are saved'|translate}
+        </div>
+      </div>
+      <div class="savebar-footer-block">
+        <button class="buttonLike" type="submit">
+          <i class="icon-floppy"></i> {='Save Settings'|translate}
+        </button>
+      </div>
+    </div>
+    <input type="hidden" name="pwg_token" value="{$csrfToken}">
+  </div>
+</form>

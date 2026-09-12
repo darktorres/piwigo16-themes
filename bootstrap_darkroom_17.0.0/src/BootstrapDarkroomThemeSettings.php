@@ -39,6 +39,16 @@ namespace Piwigo\Theme\BootstrapDarkroom;
  */
 final readonly class BootstrapDarkroomThemeSettings
 {
+    /**
+     * @var list<string>
+     */
+    public const array THUMBNAIL_LINKTO_OPTIONS = ['picture', 'photoswipe', 'photoswipe_mobile_only'];
+
+    /**
+     * @var list<string>
+     */
+    public const array THUMBNAIL_CAT_DESC_OPTIONS = ['simple', 'advanced'];
+
     private function __construct(
         public bool $logoImageEnabled,
         public ?string $logoImagePath,
@@ -59,22 +69,6 @@ final readonly class BootstrapDarkroomThemeSettings
         public bool $socialPinterest,
         public bool $socialVk,
     ) {}
-
-    /**
-     * @return list<string>
-     */
-    public static function thumbnailLinkToOptions(): array
-    {
-        return ['picture', 'photoswipe', 'photoswipe_mobile_only'];
-    }
-
-    /**
-     * @return list<string>
-     */
-    public static function thumbnailCatDescOptions(): array
-    {
-        return ['simple', 'advanced'];
-    }
 
     /**
      * Field defaults match legacy `include/config.php`'s own
@@ -157,7 +151,7 @@ final readonly class BootstrapDarkroomThemeSettings
         $photoswipeEnabled = $bool('photoswipe', $defaults->photoswipeEnabled);
 
         $thumbnailLinkToRaw = $data['thumbnail_linkto'] ?? null;
-        $thumbnailLinkTo = is_string($thumbnailLinkToRaw) && in_array($thumbnailLinkToRaw, self::thumbnailLinkToOptions(), true)
+        $thumbnailLinkTo = is_string($thumbnailLinkToRaw) && in_array($thumbnailLinkToRaw, self::THUMBNAIL_LINKTO_OPTIONS, true)
             ? $thumbnailLinkToRaw
             : $defaults->thumbnailLinkTo;
         // Legacy's own admin.tpl JS forces this back to 'picture' when
@@ -170,7 +164,7 @@ final readonly class BootstrapDarkroomThemeSettings
         }
 
         $thumbnailCatDescRaw = $data['thumbnail_cat_desc'] ?? null;
-        $thumbnailCatDesc = is_string($thumbnailCatDescRaw) && in_array($thumbnailCatDescRaw, self::thumbnailCatDescOptions(), true)
+        $thumbnailCatDesc = is_string($thumbnailCatDescRaw) && in_array($thumbnailCatDescRaw, self::THUMBNAIL_CAT_DESC_OPTIONS, true)
             ? $thumbnailCatDescRaw
             : $defaults->thumbnailCatDesc;
 

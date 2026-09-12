@@ -6,9 +6,12 @@ namespace Piwigo\Theme\BootstrapDarkroom;
 
 use Closure;
 use Override;
+use Piwigo\Core\View;
 use Piwigo\Metadata\Event\FormatExifData;
 use Piwigo\PluginConfig\ExtensionContext;
 use Piwigo\PluginConfig\ExtensionInterface;
+use Piwigo\PluginConfig\SettingsPageInterface;
+use Psr\Http\Message\ServerRequestInterface;
 
 /**
  * `ExtensionInterface` implementation for the `bootstrap_darkroom` theme
@@ -42,8 +45,10 @@ use Piwigo\PluginConfig\ExtensionInterface;
  *   `getAllThumbnailsInCategory()` are real but belong to later phases
  *   (6/7), not this manifest/skeleton phase.
  */
-final class Theme implements ExtensionInterface
+final class Theme implements ExtensionInterface, SettingsPageInterface
 {
+    private const string SETTINGS_KEY = 'bootstrap_darkroom';
+
     private ?ExtensionContext $context = null;
 
     /**
@@ -69,14 +74,40 @@ final class Theme implements ExtensionInterface
     #[Override]
     public function install(): void {}
 
+    /**
+     * Real, always-normalized persist on activate -- same reasoning as
+     * `modus`'s own `activate()` (P29.6): backfills any field a newer
+     * version of this port might add, drops any stale/unknown key, while
+     * keeping every already-valid field's own current value
+     * (`BootstrapDarkroomThemeSettings::fromArray()` already does this
+     * per-field normalization).
+     */
     #[Override]
-    public function activate(): void {}
+    public function activate(): void
+    {
+        $context = $this->requireContext();
+        $context->setSetting(self::SETTINGS_KEY, $this->currentSettings()->toArray());
+    }
 
     #[Override]
     public function deactivate(): void {}
 
+    /**
+     * Deletes both real persisted pieces of this theme's own state: the
+     * settings blob (`ExtensionContext::deleteSetting()`) and the
+     * separate `custom_css` file legacy's own `Config::TYPE_FILE`
+     * handling wrote under the site's local directory -- legacy itself
+     * never cleaned this up (no `admin/maintain.inc.php` existed for
+     * this theme at all), but leaving an orphaned file behind on a real
+     * uninstall is worth fixing here, not carrying the gap forward.
+     */
     #[Override]
-    public function uninstall(): void {}
+    public function uninstall(): void
+    {
+        $context = $this->requireContext();
+        $context->deleteSetting(self::SETTINGS_KEY);
+        $this->deleteCustomCssFile();
+    }
 
     #[Override]
     public function update(string $oldVersion, string $newVersion): void {}
@@ -125,6 +156,112 @@ final class Theme implements ExtensionInterface
         $event->exif = $exif;
 
         return $event;
+    }
+
+    /**
+     * Real legacy `admin/admin.inc.php` port: exactly 2 tabs
+     * (`settings`/`about`), a real CSRF check on POST (legacy had
+     * none), and `custom_css`'s own separate-file persistence alongside
+     * the main settings blob.
+     */
+    #[Override]
+    public function handleSettingsRequest(ServerRequestInterface $request): View
+    {
+        $context = $this->requireContext();
+        $tabRequest = DarkroomSettingsTabRequest::fromArray($request->getQueryParams());
+        $saveSuccess = false;
+
+        if ($tabRequest->tab === 'settings' && $request->getMethod() === 'POST') {
+            $context->checkCsrfOrFail();
+            $body = $request->getParsedBody();
+            $post = is_array($body) ? $body : [];
+            $settings = BootstrapDarkroomThemeSettings::fromPost($post);
+            $context->setSetting(self::SETTINGS_KEY, $settings->toArray());
+            $this->saveCustomCssFile($post);
+            $saveSuccess = true;
+        }
+
+        return match ($tabRequest->tab) {
+            'about' => new BootstrapDarkroomAboutView(),
+            default => new BootstrapDarkroomSettingsView(
+                settings: $this->currentSettings(),
+                customCss: $this->readCustomCssFile(),
+                csrfToken: $context->csrfToken(),
+                saveSuccess: $saveSuccess,
+            ),
+        };
+    }
+
+    private function currentSettings(): BootstrapDarkroomThemeSettings
+    {
+        $value = $this->requireContext()
+            ->getSetting(self::SETTINGS_KEY);
+
+        return BootstrapDarkroomThemeSettings::fromArray(is_array($value) ? $value : []);
+    }
+
+    /**
+     * Real modern equivalent of legacy `Config::TYPE_FILE`'s
+     * `loadFile()` -- a missing file (never saved, or already emptied)
+     * reads back as an empty string, matching `Config::__get()`'s own
+     * `null` treated as "no custom CSS" by every real caller.
+     */
+    private function readCustomCssFile(): string
+    {
+        $path = $this->customCssFilePath();
+
+        return is_file($path) ? (string) file_get_contents($path) : '';
+    }
+
+    /**
+     * Real modern equivalent of legacy `Config::saveFile()`: an empty
+     * submission deletes the file entirely rather than writing an empty
+     * one, matching that method's own `if (empty($content) &&
+     * file_exists($file)) { unlink($file); }` branch exactly.
+     *
+     * @param array<array-key, mixed> $post
+     */
+    private function saveCustomCssFile(array $post): void
+    {
+        $customCssRaw = $post['custom_css'] ?? null;
+        $customCss = is_string($customCssRaw) ? trim($customCssRaw) : '';
+        $path = $this->customCssFilePath();
+
+        if ($customCss === '') {
+            if (is_file($path)) {
+                unlink($path);
+            }
+
+            return;
+        }
+
+        $dir = dirname($path);
+        if (! is_dir($dir)) {
+            mkdir($dir, 0o755, true);
+        }
+        file_put_contents($path, $customCssRaw);
+    }
+
+    private function deleteCustomCssFile(): void
+    {
+        $path = $this->customCssFilePath();
+        if (is_file($path)) {
+            unlink($path);
+        }
+    }
+
+    /**
+     * `$context->paths()->siteLocal` is the real modern equivalent of
+     * legacy's `PWG_LOCAL_DIR` constant (see `ExtensionContext::
+     * paths()`'s own docblock, P61-D) -- same relative path legacy's own
+     * `Config::initFiles()` used (`PWG_LOCAL_DIR .
+     * 'bootstrap_darkroom/custom.css'`).
+     */
+    private function customCssFilePath(): string
+    {
+        return $this->requireContext()
+            ->paths()
+            ->siteLocal . 'bootstrap_darkroom/custom.css';
     }
 
     private function requireContext(): ExtensionContext
