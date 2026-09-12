@@ -1,0 +1,70 @@
+{templateType Piwigo\Picture\Projection\CommentListView}
+{if isset($commentDerivativeParams)}
+  <div class="darkroom-loader"><img src="{$ROOT_URL}{$themeconf['img_dir']}/ajax_loader.gif"></div>
+{/if}
+<ul
+  class="darkroom-comments-list"
+  style="{if isset($commentDerivativeParams)}--comment-illustration-width: {$commentDerivativeParams->maxWidth() + 5}px; --comment-description-min-height: {$commentDerivativeParams->maxHeight() + 5}px;{/if}"
+>
+  <li n:foreach="$comments as $comment" class="darkroom-comment">
+    {* The two are non-null together or not at all -- see default's own
+       comment_list.latte for the full explanation. *}
+    {if $comment->srcImage !== null and $commentDerivativeParams !== null}
+      {var $derivative = $pwg->derivative($commentDerivativeParams, $comment->srcImage)}
+      <div class="darkroom-comment-illustration">
+        <a href="{$comment->pictureUrl}">
+          <img
+            {if $derivative->isCached()}
+            src="{$derivative->getUrl()}"
+            {else}
+            src="{$ROOT_URL}{$themeconf['icon_dir']}/img_small.png"
+            data-src="{$derivative->getUrl()}"
+            {/if}
+            alt="{$comment->alt}"
+          >
+        </a>
+      </div>
+    {/if}
+    <div class="darkroom-comment-body">
+      <div
+        n:if="$comment->deleteUrl !== null or $comment->validateUrl !== null or $comment->editUrl !== null"
+        class="darkroom-comment-actions"
+      >
+        {if $comment->deleteUrl !== null}
+          <a href="{$comment->deleteUrl}" data-confirm>{='Delete'|translate}</a>{if $comment->validateUrl !== null or $comment->editUrl !== null or $comment->cancelUrl !== null} | {/if}
+        {/if}
+        {if $comment->cancelUrl !== null}
+          <a href="{$comment->cancelUrl}">{='Cancel'|translate}</a>{if $comment->validateUrl !== null} | {/if}
+        {/if}
+        {if $comment->editUrl !== null and !$comment->inEdit}
+          <a class="darkroom-edit-comment" href="{$comment->editUrl}#edit_comment">{='Edit'|translate}</a>{if $comment->validateUrl !== null} | {/if}
+        {/if}
+        <a n:if="$comment->validateUrl !== null" href="{$comment->validateUrl}">{='Validate'|translate}</a>
+      </div>
+
+      <span class="darkroom-comment-author">{if $comment->websiteUrl !== null}<a
+            href="{$comment->websiteUrl}"
+            class="darkroom-external"
+            target="_blank"
+            rel="nofollow"
+          >{$comment->author}</a>{else}{$comment->author}{/if}</span>
+      {if $comment->email !== null}- <a href="mailto:{$comment->email}">{$comment->email}</a>{/if}
+      - <span class="darkroom-comment-date">{$comment->date}</span>
+      {if $comment->inEdit}
+        <a name="edit_comment"></a>
+        <form method="post" action="{$comment->editUrl}" id="editComment" class="darkroom-edit-comment-form">
+          <label for="contenteditid">{='Edit a comment'|translate} :</label>
+          <textarea name="content" id="contenteditid" rows="5" cols="80" class="darkroom-form-control">{$comment->rawContent}</textarea>
+          <label for="website_url">{='Website'|translate} :</label>
+          <input type="text" name="website_url" id="website_url" value="{$comment->websiteUrl}" size="40" class="darkroom-form-control">
+          <input type="hidden" name="key" value="{$comment->key}">
+          <input type="hidden" name="pwg_token" value="{$comment->csrfToken}">
+          <input type="hidden" name="image_id" value="{$comment->imageId}">
+          <button type="submit" class="darkroom-btn">{='Submit'|translate}</button>
+        </form>
+      {else}
+        <blockquote class="darkroom-comment-content"><div>{$comment->content}</div></blockquote>
+      {/if}
+    </div>
+  </li>
+</ul>

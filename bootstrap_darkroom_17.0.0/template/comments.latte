@@ -1,0 +1,82 @@
+{templateType Piwigo\Controller\Projection\CommentsView}
+{layout 'layout.latte'}
+{block content}
+  {if isset($MENUBAR)}{$MENUBAR}{/if}
+  <div id="content" class="darkroom-content{if isset($MENUBAR)} darkroom-content-with-menu{/if}">
+    <div class="darkroom-page-title">
+      <h2><a href="{$homeUrl}">{='Home'|translate}</a>{$LEVEL_SEPARATOR}{='User comments'|translate}</h2>
+    </div>
+
+    {include 'infos_errors.latte'}
+
+    <form class="darkroom-card darkroom-filter-form" action="{$fAction}" method="get">
+      <fieldset class="darkroom-card-body">
+        <legend>{='Filter'|translate}</legend>
+
+        <label for="darkroom-comments-keyword">{='Keyword'|translate}</label>
+        <input type="text" name="keyword" id="darkroom-comments-keyword" value="{$fKeyword}" class="darkroom-form-control">
+
+        <label for="darkroom-comments-author">{='Author'|translate}</label>
+        <input type="text" name="author" id="darkroom-comments-author" value="{$fAuthor}" class="darkroom-form-control">
+
+        <label for="darkroom-comments-cat">{='Album'|translate}</label>
+        <select name="cat" id="darkroom-comments-cat" class="darkroom-form-control">
+          <option value="0">------------</option>
+          <option
+            n:foreach="$categories as $optKey => $optLabel"
+            value="{$optKey}"
+            n:attr="selected: in_array((string) $optKey, $categoriesSelected, true) ? 'selected' : null"
+          >{html_entity_decode(strval($optLabel))}</option>
+        </select>
+
+        <label for="darkroom-comments-since">{='Since'|translate}</label>
+        <select name="since" id="darkroom-comments-since" class="darkroom-form-control">
+          <option
+            n:foreach="$sinceOptions as $optKey => $optLabel"
+            value="{$optKey}"
+            n:attr="selected: in_array((string) $optKey, array_map(strval(...), (array) $sinceOptionsSelected), true) ? 'selected' : null"
+          >{html_entity_decode(strval($optLabel))}</option>
+        </select>
+      </fieldset>
+
+      <fieldset class="darkroom-card-body">
+        <legend>{='Display'|translate}</legend>
+
+        <label for="darkroom-comments-sort-by">{='Sort by'|translate}</label>
+        <select name="sort_by" id="darkroom-comments-sort-by" class="darkroom-form-control">
+          <option
+            n:foreach="$sortByOptions as $optKey => $optLabel"
+            value="{$optKey}"
+            n:attr="selected: in_array($optKey, array_map(strval(...), (array) $sortByOptionsSelected), true) ? 'selected' : null"
+          >{html_entity_decode(strval($optLabel))}</option>
+        </select>
+
+        <label for="darkroom-comments-sort-order">{='Sort order'|translate}</label>
+        <select name="sort_order" id="darkroom-comments-sort-order" class="darkroom-form-control">
+          <option
+            n:foreach="$sortOrderOptions as $optKey => $optLabel"
+            value="{$optKey}"
+            n:attr="selected: in_array($optKey, array_map(strval(...), (array) $sortOrderOptionsSelected), true) ? 'selected' : null"
+          >{html_entity_decode(strval($optLabel))}</option>
+        </select>
+
+        <label for="darkroom-comments-items-number">{='Number of items'|translate}</label>
+        <select name="items_number" id="darkroom-comments-items-number" class="darkroom-form-control">
+          <option
+            n:foreach="$itemNumberOptions as $optKey => $optLabel"
+            value="{$optKey}"
+            n:attr="selected: in_array((string) $optKey, array_map(strval(...), (array) $itemNumberOptionsSelected), true) ? 'selected' : null"
+          >{html_entity_decode(strval($optLabel))}</option>
+        </select>
+
+        <button type="submit" class="darkroom-btn">{='Filter and display'|translate}</button>
+      </fieldset>
+    </form>
+
+    {if !$navbar->isEmpty()}{include 'navigation_bar.latte'}{/if}
+
+    <div n:if="isset($commentList)" id="comments">
+      {$commentList}
+    </div>
+  </div>
+{/block}

@@ -1,0 +1,53 @@
+{templateType Piwigo\Controller\Projection\TagsView}
+{*
+  P61 Phase 5: only `default`'s own 2 real modes are ported (`cloud`/
+  `letters`) -- legacy's own extra canvas-based "fancy" cloud mode
+  (`tag_cloud_type`) was already dropped from
+  `BootstrapDarkroomThemeSettings` in Phase 3 and never existed in this
+  core View/route layer to begin with.
+*}
+{layout 'layout.latte'}
+{block content}
+  {if isset($MENUBAR)}{$MENUBAR}{/if}
+  <div id="content" class="darkroom-content{if isset($MENUBAR)} darkroom-content-with-menu{/if}">
+    <div class="darkroom-page-title">
+      <a
+        n:if="$displayMode === 'letters'"
+        href="{$cloudUrl}"
+        title="{='show tag cloud'|translate}"
+        class="darkroom-icon-btn"
+      ><span class="pwg-icon pwg-icon-cloud"></span> {='cloud'|translate}</a>
+      <a
+        n:if="$displayMode === 'cloud'"
+        href="{$lettersUrl}"
+        title="{='group by letters'|translate}"
+        class="darkroom-icon-btn"
+        rel="nofollow"
+      ><span class="pwg-icon pwg-icon-letters"></span> {='letters'|translate}</a>
+      <h2><a href="{$U_HOME}">{='Home'|translate}</a>{$LEVEL_SEPARATOR}{='Tags'|translate}</h2>
+    </div>
+
+    {include 'infos_errors.latte'}
+
+    <div n:if="$displayMode === 'cloud' and isset($tags)" class="darkroom-tag-cloud">
+      <a
+        n:foreach="$tags as $tag"
+        href="{$tag['URL']}"
+        class="darkroom-tag-level{$tag['level']}"
+        title="{$tag['counter']|translate_dec:'%d photo','%d photos'}"
+      >{$tag['name']}</a>
+    </div>
+
+    <div n:if="$displayMode === 'letters' and isset($letters)" class="darkroom-tag-letters">
+      <fieldset n:foreach="$letters as $letter" class="darkroom-tag-letter">
+        <legend>{$letter['TITLE']}</legend>
+        <ul>
+          <li n:foreach="$letter['tags'] as $tag">
+            <a href="{$tag['URL']}" title="{$tag['name']}">{$tag['name']}</a>
+            <span class="darkroom-badge">{$tag['counter']|translate_dec:'%d photo','%d photos'}</span>
+          </li>
+        </ul>
+      </fieldset>
+    </div>
+  </div>
+{/block}
