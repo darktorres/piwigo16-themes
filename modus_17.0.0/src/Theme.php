@@ -10,11 +10,13 @@ use Piwigo\Asset\AssetContribution;
 use Piwigo\Asset\Event\GetPageAssets;
 use Piwigo\Asset\LoadMode;
 use Piwigo\Auth\CookieService;
-use Piwigo\Controller\Event\RenderElementContent;
 use Piwigo\Category\Event\IndexCategoryThumbnailsRendered;
+use Piwigo\Category\Event\IndexThumbnailsRendered;
+use Piwigo\Controller\Event\RenderElementContent;
 use Piwigo\Core\StringHelper;
 use Piwigo\Core\View;
 use Piwigo\Image\DerivativeImage;
+use Piwigo\Image\DerivativeParams;
 use Piwigo\Image\Event\GetIndexDerivativeParams;
 use Piwigo\Image\ImageRect;
 use Piwigo\Image\ImageStdParams;
@@ -118,6 +120,7 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
             RenderElementContent::class => $this->onRenderElementContent(...),
             GetIndexDerivativeParams::class => $this->onGetIndexDerivativeParams(...),
             IndexCategoryThumbnailsRendered::class => $this->onIndexCategoryThumbnailsRendered(...),
+            IndexThumbnailsRendered::class => $this->onIndexThumbnailsRendered(...),
         ];
     }
 
@@ -215,9 +218,27 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
      */
     public function onGetIndexDerivativeParams(GetIndexDerivativeParams $event): GetIndexDerivativeParams
     {
-        $context = $this->requireContext();
+        $event->params = $this->resolveIndexDerivativeParams($this->requireContext(), $event->params);
+
+        return $event;
+    }
+
+    /**
+     * Shared by `onGetIndexDerivativeParams()` and
+     * `onIndexThumbnailsRendered()` -- both need the *real* effective
+     * index derivative type, but `Category\CategoryDefaultRenderer::
+     * render()` dispatches `IndexThumbnailsRendered` *before*
+     * `GetIndexDerivativeParams` (confirmed by reading that method
+     * directly), so `onIndexThumbnailsRendered()` cannot simply read the
+     * other handler's own result off the event -- it has to independently
+     * recompute the same real value from the same settings/session state,
+     * which is exactly as correct within one request (neither changes
+     * mid-request).
+     */
+    private function resolveIndexDerivativeParams(ExtensionContext $context, DerivativeParams $default): DerivativeParams
+    {
         if ($context->coreIndexDeriv() !== null) {
-            return $event;
+            return $default;
         }
 
         $settings = $this->currentSettings();
@@ -231,10 +252,8 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
             $type = $settings->indexPhotoDerivHdpi;
         }
 
-        $event->params = $context->imageStdParams()
+        return $context->imageStdParams()
             ->getByType($type);
-
-        return $event;
     }
 
     /**
@@ -328,6 +347,117 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
 
         $context->template()
             ->assignContext(new ModusAlbumThumbsPageContext($wh, $illustrations));
+
+        return $event;
+    }
+
+    /**
+     * Real legacy `modus_thumbs()` port (P29.6 Phase 8, item 37): the
+     * masonry photo grid activates on the exact same heuristic legacy's
+     * own `thumbnails.tpl` gates `{modus_thumbs}` on -- a wide (>1.5:1) or
+     * small-and-uncropped effective index derivative type -- computed via
+     * `resolveIndexDerivativeParams()` since this event fires *before*
+     * `GetIndexDerivativeParams` (see that method's own docblock).
+     *
+     * Each thumbnail picks the smallest of up to 3 candidate derivative
+     * types (the effective one plus up to 2 larger same-crop-mode standard
+     * types) that reaches the target row height, then either centers it
+     * vertically (undersized) or rescales it down to exactly the row
+     * height (oversized) -- real legacy per-item sizing, unchanged.
+     * `thumbnails.latte`'s own override renders the `<li>`/`<img>` markup
+     * and loads `thumb-arrange.ts` (item 36), which reflows these
+     * server-computed sizes into real justified rows client-side.
+     */
+    public function onIndexThumbnailsRendered(IndexThumbnailsRendered $event): IndexThumbnailsRendered
+    {
+        $context = $this->requireContext();
+        $config = $context->config();
+        $imageStdParams = $context->imageStdParams();
+
+        $derivativeParams = $this->resolveIndexDerivativeParams($context, $imageStdParams->getByType(ImageStdParams::THUMB));
+
+        $isMasonry = $derivativeParams->maxWidth() / $derivativeParams->maxHeight() > 1.5
+            || ($derivativeParams->maxHeight() < 400 && (float) $derivativeParams->sizing->max_crop === 0.0);
+
+        if (! $isMasonry) {
+            $context->template()
+                ->assignContext(new ModusThumbGridPageContext(masonry: false));
+
+            return $event;
+        }
+
+        $rowHeight = $derivativeParams->maxHeight();
+        $containerMargin = 5;
+        switch ($context->device()) {
+            case 'mobile':
+                $horizontalMargin = (int) floor(0.01 * $rowHeight);
+                $containerMargin = 0;
+                break;
+            case 'tablet':
+                $horizontalMargin = (int) floor(0.015 * $rowHeight);
+                break;
+            default:
+                $horizontalMargin = (int) floor(0.02 * $rowHeight);
+        }
+        $verticalMargin = $horizontalMargin + 1;
+
+        $candidates = [$derivativeParams];
+        foreach ($imageStdParams->getDefinedTypeMap() as $params) {
+            if ($params->maxHeight() > $rowHeight && (float) $params->sizing->max_crop === (float) $derivativeParams->sizing->max_crop) {
+                $candidates[] = $params;
+                if (count($candidates) === 3) {
+                    break;
+                }
+            }
+        }
+
+        $items = [];
+        foreach ($event->tplThumbnailsVar as $thumbnail) {
+            $idx = 0;
+            $size = null;
+            $derivative = null;
+            do {
+                $derivative = new DerivativeImage($candidates[$idx], $thumbnail->srcImage, $config);
+                $size = $derivative->getSize();
+                $idx++;
+            } while ($size !== null && $size->height < $rowHeight - 2 && $idx < count($candidates));
+
+            if ($size === null) {
+                continue;
+            }
+
+            $styleTop = null;
+            if ($size->height < $rowHeight) {
+                $styleTop = (int) floor(($rowHeight - $size->height) / 2);
+            } elseif ($size->height > $rowHeight) {
+                $scaled = $derivative->getScaledSize(9999, $rowHeight);
+                if ($scaled !== null) {
+                    $size = $scaled;
+                }
+            }
+
+            $items[] = new ModusMasonryThumbItem(
+                id: $thumbnail->id,
+                linkUrl: $thumbnail->url,
+                imageUrl: $derivative->getUrl(),
+                imgWidth: (int) $size->width,
+                imgHeight: (int) $size->height,
+                styleTop: $styleTop,
+                name: $thumbnail->name,
+                recentTitle: $thumbnail->iconTs?->title,
+            );
+        }
+
+        $context->template()
+            ->assignContext(new ModusThumbGridPageContext(
+                masonry: true,
+                items: $items,
+                rowHeight: $rowHeight,
+                horizontalMargin: $horizontalMargin,
+                verticalMargin: $verticalMargin,
+                containerMargin: $containerMargin,
+                doOver: $context->device() === 'desktop',
+            ));
 
         return $event;
     }

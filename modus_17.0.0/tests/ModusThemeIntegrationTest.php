@@ -16,7 +16,9 @@ use Piwigo\Caddie\CaddieRepository;
 use Piwigo\Category\CategoryRepository;
 use Piwigo\Category\CategoryService;
 use Piwigo\Category\Event\IndexCategoryThumbnailsRendered;
+use Piwigo\Category\Event\IndexThumbnailsRendered;
 use Piwigo\Category\Projection\CategoryThumbnail;
+use Piwigo\Category\Projection\ImageThumbnail;
 use Piwigo\Common\ValueObject\ThemeId;
 use Piwigo\Config\ConfigEntry;
 use Piwigo\Config\ConfigLoader;
@@ -66,6 +68,7 @@ use Piwigo\Tests\Support\CurrentTemplateTestFactory;
 use Piwigo\Tests\Support\DbTransactionTestOverride;
 use Piwigo\Tests\Support\PictureElementTestFactory;
 use Piwigo\Tests\Support\TemplateTestFactory;
+use Piwigo\Theme\Modus\ModusMasonryThumbItem;
 use Piwigo\Theme\Modus\SkinCatalog;
 use Piwigo\Users\CurrentUser;
 use Piwigo\Users\UserRepository;
@@ -512,7 +515,114 @@ final class ModusThemeIntegrationTest extends IntegrationTestCase
         $illustrations = $template->getTemplateVars('MODUS_ALBUM_ILLUSTRATIONS');
         self::assertIsArray($illustrations);
         self::assertArrayHasKey(7, $illustrations);
-        self::assertStringContainsString('.jpg', $illustrations[7]['url']);
+        $illustration = $illustrations[7];
+        self::assertIsArray($illustration);
+        self::assertIsString($illustration['url'] ?? null);
+        self::assertStringContainsString('.jpg', $illustration['url']);
+    }
+
+    /**
+     * Real legacy `modus_thumbs()` port (P29.6 Phase 8, item 37): a
+     * large, non-square, cropped effective index derivative type
+     * (`large`: 1008x756, aspect 1.33 -- not > 1.5 -- and height >= 400)
+     * fails legacy's own masonry heuristic, matching a real "standard"
+     * grid config.
+     */
+    public function testIndexThumbnailsRenderedStaysStandardGridForALargeDerivativeType(): void
+    {
+        // $_SESSION persists across test methods within the same process
+        // (DbTransactionTestOverride only isolates the DB) -- reset both
+        // the real core index_deriv override and modus's own namespaced
+        // caps value a sibling test may have left behind.
+        $_SESSION = [];
+
+        $registry = $this->realRegistry();
+        $registry->install('modus');
+        $registry->activate('modus');
+
+        $context = $this->contextFactory->build(ThemeId::from('modus'));
+        $context->setSetting('modus_theme', [
+            'index_photo_deriv' => ImageStdParams::LARGE,
+        ]);
+
+        $this->buildTemplateForRenderElementContent();
+        $registry->bootCurrent(ThemeId::from('modus'));
+
+        $srcImage = new SrcImage(SrcImageInfo::fromRow([
+            'id' => 1,
+            'path' => 'upload/2026/08/01/photo.jpg',
+            'file' => 'photo.jpg',
+            'width' => 2000,
+            'height' => 1500,
+        ]));
+        $thumbnail = new ImageThumbnail(
+            id: 1,
+            name: 'Test',
+            url: 'picture.php?/1',
+            tnAlt: 'Test',
+            tnTitle: 'Test',
+            srcImage: $srcImage,
+        );
+
+        $this->eventDispatcher->dispatch(new IndexThumbnailsRendered([$thumbnail], []));
+
+        $template = CurrentTemplateTestFactory::get()
+            ->get();
+        self::assertFalse($template->getTemplateVars('MODUS_THUMB_GRID_MASONRY'));
+        self::assertSame([], $template->getTemplateVars('MODUS_THUMB_GRID_ITEMS'));
+    }
+
+    /**
+     * `xxsmall` (240x240, aspect 1.0, uncropped) is modus's own real
+     * default `indexPhotoDeriv` -- height < 400 and uncropped satisfies
+     * legacy's own masonry heuristic's second clause, matching real
+     * modus's own default experience (masonry, not the standard grid).
+     */
+    public function testIndexThumbnailsRenderedComputesMasonryItemsForTheDefaultDerivativeType(): void
+    {
+        // See the sibling test's own comment: $_SESSION persists across
+        // test methods within the same process.
+        $_SESSION = [];
+
+        $registry = $this->realRegistry();
+        $registry->install('modus');
+        $registry->activate('modus');
+
+        $this->buildTemplateForRenderElementContent();
+        $registry->bootCurrent(ThemeId::from('modus'));
+
+        $srcImage = new SrcImage(SrcImageInfo::fromRow([
+            'id' => 1,
+            'path' => 'upload/2026/08/01/photo.jpg',
+            'file' => 'photo.jpg',
+            'width' => 2000,
+            'height' => 1000,
+        ]));
+        $thumbnail = new ImageThumbnail(
+            id: 9,
+            name: 'Wide photo',
+            url: 'picture.php?/1',
+            tnAlt: 'Test',
+            tnTitle: 'Test',
+            srcImage: $srcImage,
+        );
+
+        $this->eventDispatcher->dispatch(new IndexThumbnailsRendered([$thumbnail], []));
+
+        $template = CurrentTemplateTestFactory::get()
+            ->get();
+        self::assertTrue($template->getTemplateVars('MODUS_THUMB_GRID_MASONRY'));
+        self::assertSame(240, $template->getTemplateVars('MODUS_THUMB_GRID_ROW_HEIGHT'));
+
+        $items = $template->getTemplateVars('MODUS_THUMB_GRID_ITEMS');
+        self::assertIsArray($items);
+        self::assertCount(1, $items);
+        $item = $items[0];
+        self::assertInstanceOf(ModusMasonryThumbItem::class, $item);
+        self::assertSame(9, $item->id);
+        self::assertStringContainsString('.jpg', $item->imageUrl);
+        self::assertGreaterThan(0, $item->imgWidth);
+        self::assertGreaterThan(0, $item->imgHeight);
     }
 
     /**
