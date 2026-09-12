@@ -115,11 +115,9 @@ function onMainImageLoad(): void {
   show(theMainImage);
 }
 
-function chooseDerivative(relaxed: boolean): void {
-  const theMainImage =
-    document.querySelector<HTMLImageElement>("#theMainImage");
-  const available = getAvailableSize();
-
+function chooseBestDerivative(
+  available: AvailableSize,
+): RvasDerivative | undefined {
   let best: RvasDerivative | undefined;
   for (const d of derivatives) {
     if (
@@ -133,68 +131,99 @@ function chooseDerivative(relaxed: boolean): void {
     }
     best = d;
   }
+  return best;
+}
 
-  let changed = true;
+/** null means "no change needed, bail out of chooseDerivative entirely" -- matches legacy's own bare `return;` at this point. */
+function tryApplyDprDerivative(
+  theMainImage: HTMLImageElement,
+  best: RvasDerivative,
+  available: AvailableSize,
+  relaxed: boolean,
+): { changed: boolean } | null {
+  const rescaled = getScaledSize(best, available);
+  if (theMainImage.hasAttribute("width") && available.zoom === 1) {
+    const changeRatio = rescaled.h / height(theMainImage);
+    const limit = relaxed ? 1.25 : 1.15;
+    if (
+      (changeRatio >= 1 && changeRatio < limit) ||
+      (changeRatio < 1 &&
+        changeRatio > 1 / limit &&
+        width(theMainImage) < available.w / available.dpr)
+    ) {
+      return null;
+    }
+  }
+
+  const naturalW = naturalWidthCache.get(theMainImage);
+  if (naturalW === undefined || naturalW < best.w) {
+    theMainImage.width = rescaled.w;
+    theMainImage.height = rescaled.h;
+    theMainImage.src = best.url.replace(/&amp;/g, "&");
+    theMainImage.removeAttribute("usemap");
+    naturalWidthCache.set(theMainImage, best.w);
+    return { changed: true };
+  }
+  theMainImage.width = rescaled.w;
+  theMainImage.height = rescaled.h;
+  return { changed: false };
+}
+
+/** Same null convention as {@link tryApplyDprDerivative}. */
+function tryApplyStandardDerivative(
+  theMainImage: HTMLImageElement,
+  best: RvasDerivative,
+  available: AvailableSize,
+  relaxed: boolean,
+): { changed: boolean } | null {
+  if (theMainImage.hasAttribute("width")) {
+    const changeRatio = best.h / height(theMainImage);
+    const limit = relaxed ? 2 : 1.15;
+    if (
+      (changeRatio >= 1 && changeRatio < limit) ||
+      (changeRatio < 1 &&
+        changeRatio > 1 / limit &&
+        width(theMainImage) < available.w)
+    ) {
+      return null;
+    }
+  }
+  theMainImage.width = best.w;
+  theMainImage.height = best.h;
+  theMainImage.src = best.url.replace(/&amp;/g, "&");
+  theMainImage.useMap = "#map" + best.type;
+  return { changed: true };
+}
+
+function updateSwitcherVisibility(type: string): void {
+  css(
+    document.querySelectorAll("#derivativeSwitchBox .switchCheck"),
+    "visibility",
+    "hidden",
+  );
+  const checkedEl = document.getElementById("derivativeChecked" + type);
+  if (checkedEl) {
+    css(checkedEl, "visibility", "visible");
+  }
+}
+
+function chooseDerivative(relaxed: boolean): void {
+  const theMainImage =
+    document.querySelector<HTMLImageElement>("#theMainImage");
+  const available = getAvailableSize();
+  const best = chooseBestDerivative(available);
 
   if (best !== undefined && theMainImage) {
-    if (available.dpr > 1) {
-      const rescaled = getScaledSize(best, available);
-      if (theMainImage.hasAttribute("width") && available.zoom === 1) {
-        const changeRatio = rescaled.h / height(theMainImage);
-        const limit = relaxed ? 1.25 : 1.15;
-        if (
-          (changeRatio >= 1 && changeRatio < limit) ||
-          (changeRatio < 1 &&
-            changeRatio > 1 / limit &&
-            width(theMainImage) < available.w / available.dpr)
-        ) {
-          return;
-        }
-      }
+    const result =
+      available.dpr > 1
+        ? tryApplyDprDerivative(theMainImage, best, available, relaxed)
+        : tryApplyStandardDerivative(theMainImage, best, available, relaxed);
 
-      const naturalW = naturalWidthCache.get(theMainImage);
-      if (naturalW === undefined || naturalW < best.w) {
-        theMainImage.width = rescaled.w;
-        theMainImage.height = rescaled.h;
-        theMainImage.src = best.url.replace(/&amp;/g, "&");
-        theMainImage.removeAttribute("usemap");
-        naturalWidthCache.set(theMainImage, best.w);
-      } else {
-        theMainImage.width = rescaled.w;
-        theMainImage.height = rescaled.h;
-        changed = false;
-      }
-    } else {
-      if (theMainImage.hasAttribute("width")) {
-        const changeRatio = best.h / height(theMainImage);
-        const limit = relaxed ? 2 : 1.15;
-        if (
-          (changeRatio >= 1 && changeRatio < limit) ||
-          (changeRatio < 1 &&
-            changeRatio > 1 / limit &&
-            width(theMainImage) < available.w)
-        ) {
-          return;
-        }
-      }
-      theMainImage.width = best.w;
-      theMainImage.height = best.h;
-      theMainImage.src = best.url.replace(/&amp;/g, "&");
-      theMainImage.useMap = "#map" + best.type;
+    if (result === null) {
+      return;
     }
-
-    if (changed) {
-      css(
-        document.querySelectorAll("#derivativeSwitchBox .switchCheck"),
-        "visibility",
-        "hidden",
-      );
-      const checkedEl = document.getElementById(
-        "derivativeChecked" + best.type,
-      );
-      if (checkedEl) {
-        css(checkedEl, "visibility", "visible");
-      }
+    if (result.changed) {
+      updateSwitcherVisibility(best.type);
     }
   }
 

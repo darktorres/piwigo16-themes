@@ -160,7 +160,7 @@ function A(e, t) {
 //#endregion
 //#region ../piwigo16-themes/modus_17.0.0/js/modus-async.ts
 function j(e, n) {
-	let r = document.querySelector(e), i = A(document.body, n), a = i[0];
+	let r = document.querySelector(e), i = A(document.body, n), [a] = i;
 	r === null || !(a instanceof HTMLElement) || (l(r, "click", () => {
 		if (t(a)) {
 			k(i, "display", "");

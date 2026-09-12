@@ -1044,7 +1044,7 @@ var pn = 200, mn = 400;
 function hn(e) {
 	return e.value;
 }
-var gn = document.querySelectorAll("#album_thumb_size"), _n = document.querySelectorAll("#album_thumb_size_info"), vn = document.querySelectorAll("input[name='album_thumb_size']"), yn = gn[0];
+var gn = document.querySelectorAll("#album_thumb_size"), _n = document.querySelectorAll("#album_thumb_size_info"), vn = document.querySelectorAll("input[name='album_thumb_size']"), [yn] = gn;
 yn !== void 0 && fn(gn, {
 	range: "min",
 	min: pn,

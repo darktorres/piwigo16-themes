@@ -28,12 +28,13 @@ const sizeEl = document.querySelectorAll("#album_thumb_size");
 const infoEl = document.querySelectorAll("#album_thumb_size_info");
 const hiddenInput = document.querySelectorAll("input[name='album_thumb_size']");
 
-const firstSizeEl = sizeEl[0];
+const [firstSizeEl] = sizeEl;
 if (firstSizeEl !== undefined) {
   // data() already coerces a numeric-looking data-* attribute into a
   // real number -- modus_admin.latte always renders data-value, so the
   // fallback only guards a genuinely missing/malformed attribute.
-  const initial = data<number>(firstSizeEl, "value") ?? MIN_ALBUM_THUMB_SIZE;
+  const initial =
+    data<number | undefined>(firstSizeEl, "value") ?? MIN_ALBUM_THUMB_SIZE;
   slider(sizeEl, {
     range: "min",
     min: MIN_ALBUM_THUMB_SIZE,

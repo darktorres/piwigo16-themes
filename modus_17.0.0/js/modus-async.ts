@@ -21,7 +21,7 @@ import {
 function wireSwitcher(switcherSelector: string, boxSelector: string): void {
   const switcher = document.querySelector<HTMLElement>(switcherSelector);
   const box = find(document.body, boxSelector);
-  const firstBox = box[0];
+  const [firstBox] = box;
   if (switcher === null || !(firstBox instanceof HTMLElement)) {
     return;
   }

@@ -49,7 +49,7 @@ on(document.querySelectorAll("#menubar dt"), "click", (event) => {
 
   const dl = dt.closest("dl");
   const dd = dl === null ? [] : find(dl, ":scope > dd");
-  const firstDd = dd[0];
+  const [firstDd] = dd;
   if (firstDd === undefined) {
     return;
   }

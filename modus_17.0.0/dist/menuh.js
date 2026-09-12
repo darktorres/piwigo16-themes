@@ -169,7 +169,7 @@ A !== null && j !== null && l(A, "click", () => {
 }), l(document.querySelectorAll("#menubar dt"), "click", (e) => {
 	let n = e.currentTarget;
 	if (!(n instanceof HTMLElement) || D(n, "display") !== "block") return;
-	let r = n.closest("dl"), i = r === null ? [] : k(r, ":scope > dd"), a = i[0];
+	let r = n.closest("dl"), i = r === null ? [] : k(r, ":scope > dd"), [a] = i;
 	a !== void 0 && O(i, "display", t(a) ? "" : "block");
 });
 //#endregion
