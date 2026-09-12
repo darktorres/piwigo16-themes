@@ -1,6 +1,6 @@
 {templateType Piwigo\Menu\Projection\MenubarView}
 {varType list<Piwigo\Menu\Projection\MenubarSpecialRow> $MENUBAR_SPECIALS}
-{varType ?string $QUERY_SEARCH}
+{varType string $QUERY_SEARCH}
 {varType string $ROOT_URL}
 {*
   Real legacy menubar.tpl fidelity (horizontal-menu-specific structure, not
@@ -44,7 +44,7 @@
     {/foreach}
     <dl style="float:none">
       <form style="margin:0;display:inline" action="{$ROOT_URL}qsearch.php" method="get" id="quicksearch" onsubmit="return this.q.value!='';">
-        <input type="text" name="q" id="qsearchInput" placeholder="{='Search'|translate}..." {if $QUERY_SEARCH !== null && $QUERY_SEARCH !== ''}value="{$QUERY_SEARCH}"{/if}>
+        <input type="text" name="q" id="qsearchInput" placeholder="{='Search'|translate}..." {if $QUERY_SEARCH !== ''}value="{$QUERY_SEARCH}"{/if}>
       </form>
     </dl>
     {if isset($blocks['mbIdentification'])}

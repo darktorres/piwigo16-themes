@@ -11,6 +11,7 @@ use LogicException;
 use Override;
 use Piwigo\Asset\Event\GetPageAssets;
 use Piwigo\Auth\AccessControl;
+use Piwigo\Auth\AccessLevelChecker;
 use Piwigo\Auth\CookieService;
 use Piwigo\Caddie\CaddieRepository;
 use Piwigo\Category\CategoryRepository;
@@ -25,13 +26,17 @@ use Piwigo\Config\ConfigLoader;
 use Piwigo\Config\ConfigRepository;
 use Piwigo\Config\ConfigService;
 use Piwigo\Config\CurrentConfig;
+use Piwigo\Config\DeploymentPolicy;
 use Piwigo\Controller\Event\RenderElementContent;
 use Piwigo\Controller\Projection\PictureElement;
 use Piwigo\Controller\Projection\PictureHeaderPageContext;
 use Piwigo\Controller\Projection\ThumbnailsView;
 use Piwigo\Core\AdminContext;
 use Piwigo\Core\ApiContext;
+use Piwigo\Core\CurrentLogger;
+use Piwigo\Core\FilterState;
 use Piwigo\Core\HtmlRenderingInterface;
+use Piwigo\Html\HtmlService;
 use Piwigo\Core\Kernel;
 use Piwigo\Core\Lang;
 use Piwigo\Core\Paths;
@@ -48,7 +53,11 @@ use Piwigo\Image\ImageService;
 use Piwigo\Image\ImageStdParams;
 use Piwigo\Image\Projection\SrcImageInfo;
 use Piwigo\Image\SrcImage;
+use Piwigo\Lang\Translator;
+use Piwigo\Listener\HtmlRenderingListener;
 use Piwigo\Mail\MailService;
+use Piwigo\Menu\MenubarRenderer;
+use Piwigo\Permission\PermissionService;
 use Piwigo\PluginConfig\EventDispatcher;
 use Piwigo\PluginConfig\ExtensionContextFactory;
 use Piwigo\PluginConfig\Facade\CategoryWriteFacade;
@@ -57,6 +66,7 @@ use Piwigo\PluginConfig\Facade\ImageWriteFacade;
 use Piwigo\PluginConfig\Facade\ThemeReadFacade;
 use Piwigo\PluginConfig\Facade\UserReadFacade;
 use Piwigo\PluginConfig\ThemeRegistry;
+use Piwigo\Section\SectionContextRegistry;
 use Piwigo\Session\SessionService;
 use Piwigo\Tag\TagService;
 use Piwigo\Template\CurrentTemplate;
@@ -72,6 +82,7 @@ use Piwigo\Tests\Support\TemplateTestFactory;
 use Piwigo\Theme\Modus\ModusMasonryThumbItem;
 use Piwigo\Theme\Modus\SkinCatalog;
 use Piwigo\Users\CurrentUser;
+use Piwigo\Users\User;
 use Piwigo\Users\UserRepository;
 use Piwigo\Users\UserService;
 use ZipArchive;
@@ -715,6 +726,102 @@ final class ModusThemeIntegrationTest extends IntegrationTestCase
 
         self::assertStringContainsString('data-image-id="9"', $html);
         self::assertStringContainsString('#thumbnails {', $html);
+    }
+
+    /**
+     * P29.6 Phase 11 (item 42): the closing end-to-end proof for the
+     * menubar rewrite (items 32a/32b) -- everything so far exercised one
+     * override template at a time (`$context->render(new
+     * ModusXxxView(...))`). This is the first test in the whole port that
+     * drives `MenubarRenderer::render()` itself, the *real* orchestrator
+     * every actual page calls, through modus's real theme chain -- all 4
+     * menubar overrides (`menubar.latte`/`menubar_identification.latte`/
+     * `menubar_specials.latte`/`menubar_links.latte`) render together,
+     * for real, against real DB-backed menu blocks, not individually and
+     * not from a hand-built View. `BlockManager::apply()`'s own real
+     * output path (`MenubarHtmlPageContext`, `Template::$vars['MENUBAR']`)
+     * is what a real page actually reads.
+     *
+     * A full real `Controller\GalleryController` HTTP response (this
+     * item's own further-reaching original scope) needs live
+     * infrastructure this session cannot self-provision without
+     * violating the "ported themes live only in the sibling catalog
+     * repo" boundary the whole campaign has kept -- installing modus into
+     * the real themes/ webroot, even temporarily, for a live request to
+     * render it. That gap is real and stays open; see docs/PLAN.md's own
+     * closing-verification note.
+     */
+    public function testMenubarRendererProducesTheRealHorizontalMenuMarkupEndToEnd(): void
+    {
+        $_SESSION = [];
+
+        $registry = $this->realRegistry();
+        $registry->install('modus');
+        $registry->activate('modus');
+
+        $this->buildTemplateForRenderElementContent();
+        $registry->bootCurrent(ThemeId::from('modus'));
+
+        // The 7 standard menu blocks (mbLinks/mbCategories/mbTags/
+        // mbSpecials/mbMenu/mbIdentification/mbRelatedCategories) are
+        // registered by HtmlRenderingListener subscribing to
+        // BlockManager's own BlockManagerRegisterBlocks event --
+        // real production wiring RequestBootstrap::finalize() does, which
+        // this test never runs (no full HTTP-level bootstrap).
+        $this->eventDispatcher->registerSubscriber(new HtmlRenderingListener(
+            $this->containerGet(HtmlService::class),
+            $this->currentConfig,
+        ));
+
+        $currentUser = $this->containerGet(CurrentUser::class);
+        // attachGlobals()'s own bare synthetic guest (this class's shared
+        // setUp()) is deliberately minimal -- its rawAttributes is
+        // whatever raw row it's built from verbatim (User::fromUserArray()
+        // never backfills missing keys into rawAttributes, only into its
+        // own typed properties), and CategoryService::getCategoriesMenu()
+        // (the real mbCategories block builder) reads
+        // rawAttributes['expand'] directly, matching this codebase's own
+        // "no defensive guard for a real DB row's own column" convention
+        // -- so a realistic row needs every column that code path touches,
+        // not just 'id'.
+        $currentUser->set(User::fromUserArray([
+            'id' => $this->currentConfig->guestId,
+            'expand' => false,
+        ]));
+        $accessLevelChecker = new AccessLevelChecker($currentUser, $this->currentConfig);
+
+        new MenubarRenderer()->render(
+            $this->containerGet(Lang::class),
+            $accessLevelChecker,
+            $this->containerGet(UrlServiceInterface::class),
+            $this->containerGet(FilterState::class),
+            $this->containerGet(SectionContextRegistry::class),
+            $this->containerGet(SessionService::class),
+            $this->containerGet(DeploymentPolicy::class),
+            $currentUser,
+            $this->containerGet(CurrentTemplate::class),
+            $this->currentConfig,
+            $this->eventDispatcher,
+            $this->containerGet(Translator::class),
+            $this->containerGet(CurrentLogger::class),
+            $this->containerGet(PermissionService::class),
+            $this->containerGet(EntityManagerInterface::class),
+            new Renderer($this->containerGet(CurrentTemplate::class)),
+        );
+
+        $menubar = CurrentTemplateTestFactory::get()
+            ->get()
+            ->getTemplateVars('MENUBAR');
+        self::assertInstanceOf(Html::class, $menubar);
+        $html = (string) $menubar;
+
+        // menubar.latte's own real horizontal-menu shell (not default's
+        // plain <div>) and the quicksearch dl every real page shares.
+        self::assertStringContainsString('<aside id="menubar">', $html);
+        self::assertStringContainsString('id="quicksearch"', $html);
+        // menubar_identification.latte's own real guest-branch markup
+        // (the fixture DB's default/guest user is never logged in here).
+        self::assertStringContainsString('id="quickconnect"', $html);
     }
 
     /**
