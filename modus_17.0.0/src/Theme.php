@@ -43,6 +43,13 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
     private ?ExtensionContext $context = null;
 
     /**
+     * Set by `onIndexThumbnailsRendered()`, read by `onGetPageAssets()` --
+     * see that method's own docblock for why this ordering is safe within
+     * one request.
+     */
+    private bool $masonryThumbGridActive = false;
+
+    /**
      * Real legacy `themeconf.inc.php` boot-time cookie-to-session
      * promotion (P29.6 Phase 8 groundwork): a device-capability probe
      * (`[dpr, viewport width, viewport height]`, written client-side --
@@ -187,6 +194,22 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
             ->exposeData('modus_caps_needed', $context->session()->get('caps') === null);
         $context->template()
             ->exposeData('modus_caps_cookie_path', new CookieService()->cookiePath());
+
+        // Real legacy modus_thumbs()'s own scriptLoader->add() call --
+        // conditional here (unlike menuh/modus-async above) since it's
+        // real per-page state, not a static per-theme decision: set by
+        // onIndexThumbnailsRendered() earlier in the same request
+        // (Category\CategoryDefaultRenderer::render(), business-logic
+        // phase) -- GetPageAssets always fires later, from Renderer::
+        // render()'s own view-rendering phase, so this ordering is safe.
+        if ($this->masonryThumbGridActive) {
+            $event->assets[] = AssetContribution::script(
+                'modus-thumb-arrange',
+                'themes/modus/dist/thumb-arrange.js',
+                loadMode: LoadMode::Footer,
+                version: '17.0.0',
+            );
+        }
 
         return $event;
     }
@@ -458,6 +481,18 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
                 containerMargin: $containerMargin,
                 doOver: $context->device() === 'desktop',
             ));
+
+        // Real legacy `rvgtProcessor=new RVGThumbs({hMargin:...,
+        // rowHeight:...})` options -- thumb-arrange.ts (item 36) reads
+        // these via page data, the same mechanism photo-autosize.ts (item
+        // 35) already uses. $masonryThumbGridActive is read by
+        // onGetPageAssets(), later in this same request, to decide
+        // whether to load that script at all.
+        $context->template()
+            ->exposeData('modus_thumb_grid_h_margin', $horizontalMargin);
+        $context->template()
+            ->exposeData('modus_thumb_grid_row_height', $rowHeight);
+        $this->masonryThumbGridActive = true;
 
         return $event;
     }

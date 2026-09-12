@@ -10,3 +10,80 @@
   title="{$iconTsTitle}"
 >✽</span>
 {/block}
+
+{varType bool $MODUS_THUMB_GRID_MASONRY}
+{varType list<Piwigo\Theme\Modus\ModusMasonryThumbItem> $MODUS_THUMB_GRID_ITEMS}
+{varType int $MODUS_THUMB_GRID_ROW_HEIGHT}
+{varType int $MODUS_THUMB_GRID_H_MARGIN}
+{varType int $MODUS_THUMB_GRID_V_MARGIN}
+{varType int $MODUS_THUMB_GRID_CONTAINER_MARGIN}
+{varType bool $MODUS_THUMB_GRID_DO_OVER}
+
+{*
+  Real legacy thumbnails.tpl fidelity (P29.6 Phase 8, item 37): the
+  masonry justified-row photo grid, activated by
+  Theme::onIndexThumbnailsRendered()'s own port of legacy's real
+  activation heuristic. Each <li> below gets a server-computed candidate
+  size; thumb-arrange.ts (item 36) reflows them into real justified rows
+  client-side once the DOM is ready, exactly like legacy's own
+  RVGThumbs -- this markup alone renders a single left-aligned row of
+  fixed-height, correctly-cropped thumbnails, which is already a
+  reasonable no-JS fallback.
+
+  #thumbnails itself (the <ul>/wrapper this CSS targets) is rendered by
+  index.latte, not this template -- same real ancestry gap the parent
+  template's own leading comment already documents.
+*}
+{block thumbnailList}
+  {if !$MODUS_THUMB_GRID_MASONRY}
+    {include parent}
+  {else}
+    <style>
+      #thumbnails {
+        text-align: justify;
+        overflow: hidden;
+        margin-left: {$MODUS_THUMB_GRID_CONTAINER_MARGIN - $MODUS_THUMB_GRID_H_MARGIN}px;
+        margin-right: {$MODUS_THUMB_GRID_CONTAINER_MARGIN}px;
+      }
+      #thumbnails > li {
+        float: left;
+        overflow: hidden;
+        position: relative;
+        margin-bottom: {$MODUS_THUMB_GRID_V_MARGIN}px;
+        margin-left: {$MODUS_THUMB_GRID_H_MARGIN}px;
+      }
+      #thumbnails > li > a {
+        position: absolute;
+        border: 0;
+      }
+    </style>
+    {foreach $MODUS_THUMB_GRID_ITEMS as $item}
+      <li
+        data-image-id="{$item->id}"
+        style="width:{$item->imgWidth}px;height:{$MODUS_THUMB_GRID_ROW_HEIGHT}px"
+      >{spaceless}
+        <a
+          href="{$item->linkUrl}"
+          {if $item->styleTop !== null}
+          style="top:{$item->styleTop}px"
+          {/if}
+        >
+          <img
+            src="{$item->imageUrl}"
+            width="{$item->imgWidth}"
+            height="{$item->imgHeight}"
+            alt="{$item->name}"
+          >
+        </a>
+        <div n:if="$MODUS_THUMB_GRID_DO_OVER" class="overDesc">
+          {$item->name}
+          <span
+            n:if="$item->recentTitle !== null"
+            class="albSymbol"
+            title="{$item->recentTitle}"
+          >✽</span>
+        </div>
+      {/spaceless}</li>
+    {/foreach}
+  {/if}
+{/block}

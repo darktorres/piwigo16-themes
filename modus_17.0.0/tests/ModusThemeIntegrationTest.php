@@ -28,6 +28,7 @@ use Piwigo\Config\CurrentConfig;
 use Piwigo\Controller\Event\RenderElementContent;
 use Piwigo\Controller\Projection\PictureElement;
 use Piwigo\Controller\Projection\PictureHeaderPageContext;
+use Piwigo\Controller\Projection\ThumbnailsView;
 use Piwigo\Core\AdminContext;
 use Piwigo\Core\ApiContext;
 use Piwigo\Core\HtmlRenderingInterface;
@@ -623,6 +624,63 @@ final class ModusThemeIntegrationTest extends IntegrationTestCase
         self::assertStringContainsString('.jpg', $item->imageUrl);
         self::assertGreaterThan(0, $item->imgWidth);
         self::assertGreaterThan(0, $item->imgHeight);
+    }
+
+    /**
+     * Real bug this kind of test exists to catch (see
+     * P29.6-T's own commit message): a `{block}`-wrapping template edit
+     * can pass `tools/latte-lint.php` cleanly and still throw a real
+     * `Latte\CompileException` ("Inconsistent indentation") against the
+     * actual production compile path -- only a real render proves a
+     * template edit is safe. Renders `ThumbnailsView` through modus's own
+     * `thumbnails.latte` override end-to-end (real Latte compile, not
+     * just template-var assertions).
+     */
+    public function testThumbnailsLatteRendersTheMasonryMarkupWithoutThrowing(): void
+    {
+        $_SESSION = [];
+
+        $registry = $this->realRegistry();
+        $registry->install('modus');
+        $registry->activate('modus');
+
+        $this->buildTemplateForRenderElementContent();
+        $registry->bootCurrent(ThemeId::from('modus'));
+
+        $srcImage = new SrcImage(SrcImageInfo::fromRow([
+            'id' => 1,
+            'path' => 'upload/2026/08/01/photo.jpg',
+            'file' => 'photo.jpg',
+            'width' => 2000,
+            'height' => 1000,
+        ]));
+        $thumbnail = new ImageThumbnail(
+            id: 9,
+            name: 'Wide photo',
+            url: 'picture.php?/1',
+            tnAlt: 'Test',
+            tnTitle: 'Test',
+            srcImage: $srcImage,
+        );
+
+        $this->eventDispatcher->dispatch(new IndexThumbnailsRendered([$thumbnail], []));
+
+        $context = $this->contextFactory->build(ThemeId::from('modus'));
+        $view = new ThumbnailsView(
+            derivativeParams: $this->containerGet(ImageStdParams::class)
+                ->getByType(ImageStdParams::XXSMALL),
+            maxRequests: 4,
+            showThumbnailCaption: true,
+            thumbnails: [$thumbnail],
+            rootUrl: 'http://example.test/',
+            iconDir: 'themes/default/icon',
+            pluginThumbnailOverlays: [],
+        );
+
+        $html = (string) $context->render($view);
+
+        self::assertStringContainsString('data-image-id="9"', $html);
+        self::assertStringContainsString('#thumbnails {', $html);
     }
 
     /**
