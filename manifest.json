@@ -2563,10 +2563,10 @@
       "extension_name": "Mock Test Theme",
       "revision_id": "990002",
       "revision_name": "17.0.0",
-      "revision_date": "2026-07-15 12:00:00",
+      "revision_date": "2026-09-12 00:00:00",
       "author_name": "Piwigo test fixtures",
-      "extension_description": "A deliberately minimal theme that exists so a 17.x install's theme catalog is not empty. Not a port of anything and renders nothing of its own -- it inherits default entirely, and is here so admin.php?page=themes&tab=new has a row to render in tests.",
-      "revision_description": "Initial fixture revision.",
+      "extension_description": "A deliberately minimal theme that exists so a 17.x install's theme catalog is not empty, and (P29.6-U) so a real, packaged theme's own layout.latte/index.latte overrides have a regression test independent of any real port. Not a port of anything -- it inherits default's own pages almost entirely, overriding only layout.latte's pageBanner block with a detectable marker.",
+      "revision_description": "P29.6-U: added a minimal template/layout.latte + template/index.latte override pair (mirroring modus's exact override shape) for MockTestThemeTemplateOverrideTest.php's own real-theme-level regression coverage. Also fixed the zip's own internal folder name (was MockTestTheme_17.0.0/, the id === extracted-directory-basename check ThemeRegistry::loadManifest() enforces needs bare MockTestTheme/).",
       "file_url": "http://localhost/piwigo16-themes/MockTestTheme_17.0.0.zip",
       "download_url": "http://localhost/piwigo16-themes/MockTestTheme_17.0.0.zip",
       "piwigo_compat": [

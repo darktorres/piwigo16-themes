@@ -3,7 +3,7 @@
   "id": "MockTestTheme",
   "name": "Mock Test Theme",
   "version": "17.0.0",
-  "description": "A deliberately minimal theme that exists so a 17.x install's theme catalog is not empty. Not a port of anything and renders nothing of its own -- it inherits default entirely, and is here so admin.php?page=themes&tab=new has a row to render in tests.",
+  "description": "A deliberately minimal theme that exists so a 17.x install's theme catalog is not empty, and (P29.6-U) so a real, packaged theme's own layout.latte/index.latte overrides have a regression test independent of any real port. Not a port of anything -- it inherits default's own pages almost entirely, overriding only layout.latte's pageBanner block with a detectable marker.",
   "license": "GPL-2.0-or-later",
   "minPiwigo": "17.0.0",
   "main": "Piwigo\\Theme\\MockTestTheme\\Theme",

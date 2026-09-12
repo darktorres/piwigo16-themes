@@ -1,0 +1,12 @@
+{layout $ROOT_PATH . 'themes/default/template/layout.latte'}
+
+{*
+  P29.6-U regression coverage (docs/PLAN.md, piwigo17-rewrite): proves a
+  real, packaged theme's own layout.latte override actually runs for a
+  real page, the same shape modus's real override has -- default's own
+  index.latte/picture.latte/slideshow.latte each reach this file via a
+  *bare* {layout 'layout.latte'}, which must resolve to *this* file
+  whenever MockTestTheme is the active theme, not back to default's own
+  layout.latte. See MockTestThemeTemplateOverrideTest.php.
+*}
+{block pageBanner}<!-- MockTestTheme layout.latte override applied -->{/block}
