@@ -1,0 +1,91 @@
+{templateType Piwigo\Controller\Projection\PictureContentView}
+{*
+  P61 Phase 6: real override for the one genuine markup difference from
+  `default`'s own template -- legacy's real inline `<video>` playback
+  branch for mp4/m4v files (`picture_content.tpl`'s own
+  `preg_match("/(mp4|m4v)$/", $current.path)` check, confirmed real).
+  Ported as a direct `$current->pathExt` comparison against the
+  already-parsed core field instead of re-deriving the extension via
+  regex on the raw path -- same real feature, simpler check. Every
+  other branch (PDF/plain image/click-navigation `<map>`) is otherwise
+  identical to `default`'s own, just restyled.
+*}
+{if $current->pathExt === 'mp4' or $current->pathExt === 'm4v'}
+  <video
+    id="theMainVideo"
+    class="darkroom-video"
+    controls
+    preload="auto"
+    poster="{$selectedDerivative->getUrl()}"
+  >
+    <source src="{$ROOT_URL}{$current->image->path}" type="video/mp4">
+  </video>
+{elseif $current->pathExt === 'pdf' and $current->image->filesize < $pdfViewerFilesizeThreshold}
+  <div>
+    <embed
+      src="{$ROOT_URL}{$current->image->path}"
+      type="application/pdf"
+    />
+  </div>
+{else}
+  <img
+    class="file-ext-{$current->fileExt} path-ext-{$current->pathExt}"
+    {if $current->pathExt === 'svg'}
+    src="{$current->image->path}"
+    {elseif $selectedDerivative->isCached()}
+    src="{$selectedDerivative->getUrl()}"
+    {* noescape kept on purpose -- see default's own picture_content.latte
+       for the full explanation (a bare print inside a tag's own
+       attribute-list area is a special Latte context that the
+       auto-escaper would otherwise numeric-entity-encode). *}
+    {$selectedDerivative->getSizeHtm()|noescape}
+    {else}
+    src="{$ROOT_URL}{$themeconf['img_dir']}/ajax_loader.gif"
+    data-src="{$selectedDerivative->getUrl()}"
+    {/if}
+    alt="{$altImg}"
+    id="theMainImage"
+    usemap="#map{$selectedDerivative->getType()}"
+    title="{if isset($COMMENT_IMG)}{$COMMENT_IMG|replace:'"',' '|stripTags}{else}{$current->title} - {$altImg}{/if}"
+  >
+
+  <div
+    n:if="$current->pathExt === 'pdf' and $current->image->filesize > $pdfViewerFilesizeThreshold"
+    class="darkroom-pdf-too-heavy"
+  >
+    {='The PDF you requested is too large to display on this page.'|translate}
+    <a
+      href="{$ROOT_URL}{$current->image->path}"
+      target="_blank"
+    >{='Click here to display it'|translate}</a>
+  </div>
+{/if}
+
+{foreach $sizeOptions as $derivative_type => $derivative}{spaceless}
+    {var $size = $derivative->getSize()}
+    <map n:if="$size !== null" name="map{$derivative->getType()}">
+      <area
+        n:if="isset($previous)"
+        shape="rect"
+        coords="0,0,{($size->width / 4)|intval},{$size->height}"
+        href="{$previous->imgUrl}"
+        title="{='Previous'|translate} : {$previous->element->title}"
+        alt="{$previous->element->title}"
+      >
+      <area
+        shape="rect"
+        coords="{($size->width / 4)|intval},0,{($size->width / 1.34)|intval},{($size->height / 4)|intval}"
+        href="{$U_UP}"
+        title="{='Thumbnails'|translate}"
+        alt="{='Thumbnails'|translate}"
+      >
+      <area
+        n:if="isset($next)"
+        shape="rect"
+        coords="{($size->width / 1.33)|intval},0,{$size->width},{$size->height}"
+        href="{$next->imgUrl}"
+        title="{='Next'|translate} : {$next->element->title}"
+        alt="{$next->element->title}"
+      >
+    </map>
+  {/spaceless}{/foreach}

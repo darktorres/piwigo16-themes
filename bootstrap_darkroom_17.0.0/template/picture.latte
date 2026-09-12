@@ -1,0 +1,281 @@
+{templateType Piwigo\Controller\Projection\PictureView}
+{*
+  P61 Phase 6: real override. Legacy's own `picture.tpl` offers 4
+  picture-info layouts (cards/tabs/sidebar/disabled) selected by a
+  settings-page toggle; Phase 3 already dropped that choice entirely
+  (`BootstrapDarkroomThemeSettings`'s own docblock) -- this file is the
+  single surviving "cards" layout, consolidated, not one of several.
+
+  Known, documented gap: legacy's own social-share buttons
+  (`$theme_config->social_*`) are NOT ported here. `BootstrapDarkroomThemeSettings`
+  already carries the real toggle fields (Phase 3), but there is no
+  established channel for a theme's own settings blob to reach a
+  CORE-rendered page's template vars -- `PictureView` (core) exposes
+  real plugin extension points (`$pluginPictureButtons`/
+  `$pluginPictureActions`/`$pluginPictureInfoRows`, all populated via
+  `Template::addPictureButton()`/etc.) but `ExtensionContext` has no
+  passthrough to any of them today, and finding/subscribing to the
+  right lifecycle event is real, new core-touching work beyond this
+  port's already-approved Phase 1 additions -- not solved speculatively
+  here. The share button URLs themselves need no settings at all (built
+  from `$current`'s own title/page URL, matching legacy's exact
+  `onclick="window.open(...)"` pattern) -- only *which* buttons show is
+  settings-gated, which is the actual missing plumbing.
+
+  Also out of scope here, confirmed real Phase 7 work: the thumbnail
+  filmstrip carousel (`slick-carousel` dropped for a CSS `scroll-snap`
+  strip + small TS class) and PhotoSwipe's own real click-to-open
+  wiring -- legacy's own carousel `<a>` elements are PhotoSwipe's real
+  trigger points (`_photoswipe_js.tpl`'s own `getItems()`), which don't
+  exist until that carousel is built.
+*}
+{layout 'layout.latte'}
+{block content}
+  {if isset($MENUBAR)}{$MENUBAR}{/if}
+  <div id="content" class="darkroom-content{if isset($MENUBAR)} darkroom-content-with-menu{/if}">
+    {if isset($errors) or isset($infos)}
+      {include 'infos_errors.latte'}
+    {/if}
+
+    <div class="darkroom-picture-header">
+      <div class="darkroom-picture-title">
+        {$sectionTitle}<span class="darkroom-breadcrumb-sep">{$levelSeparator}</span>{$navCurrent->element->title}
+      </div>
+      <div class="darkroom-picture-number">{$photo}</div>
+    </div>
+
+    {include 'picture_nav_buttons.latte'}
+
+    <div class="darkroom-action-buttons">
+      {if count($sizeOptions) > 1}
+        <details class="darkroom-dropdown">
+          <summary class="darkroom-dropdown-summary" title="{='Photo sizes'|translate}">
+            <span class="pwg-icon pwg-icon-sizes"></span> {='Photo sizes'|translate}
+          </summary>
+          <div class="darkroom-dropdown-menu">
+            {foreach $sizeOptions as $derivative_type => $derivative}
+              <a
+                href="#"
+                data-derivative-url="{$derivative->getUrl()}"
+                data-derivative-type-save="{$derivative_type}"
+                data-derivative-type-map="{$derivative->getType()}"
+                class="darkroom-dropdown-item{if $derivative->getType() === $selectedSizeType} is-selected{/if}"
+              >{$derivative->getType()|translate} <span class="darkroom-badge">{$derivative->getSizeHr()}</span></a>
+            {/foreach}
+            {if isset($uOriginal)}
+              <a id="originalLink" href="#" data-original-url="{$uOriginal}" rel="nofollow" class="darkroom-dropdown-item">{='Original'|translate}</a>
+            {/if}
+          </div>
+        </details>
+      {/if}
+      {if isset($uSlideshowStart)}
+        <a href="{$uSlideshowStart}" title="{='slideshow'|translate}" class="darkroom-icon-btn" rel="nofollow">
+          <span class="pwg-icon pwg-icon-slideshow"></span> {='slideshow'|translate}
+        </a>
+      {/if}
+      {if isset($uMetadata)}
+        <a href="{$uMetadata}" title="{='Show file metadata'|translate}" class="darkroom-icon-btn" rel="nofollow">
+          <span class="pwg-icon pwg-icon-camera-info"></span> {='Show file metadata'|translate}
+        </a>
+      {/if}
+      {if isset($navCurrent->downloadUrl)}
+        <details n:if="$navCurrent->formats !== []" class="darkroom-dropdown">
+          <summary class="darkroom-dropdown-summary" title="{='Download this file'|translate}">
+            <span class="pwg-icon pwg-icon-save"></span> {='Download'|translate}
+          </summary>
+          <div class="darkroom-dropdown-menu">
+            {foreach $navCurrent->formats as $format}
+              <a href="{$format['download_url']}" rel="nofollow" class="darkroom-dropdown-item">{$format['label']} <span class="darkroom-badge">{$format['filesize']}</span></a>
+            {/foreach}
+          </div>
+        </details>
+        <a n:if="$navCurrent->formats === []" id="downloadSwitchLink" href="{$navCurrent->downloadUrl}" title="{='Download this file'|translate}" class="darkroom-icon-btn" rel="nofollow">
+          <span class="pwg-icon pwg-icon-save"></span> {='Download'|translate}
+        </a>
+      {/if}
+      <a
+        n:foreach="$pluginPictureButtons as $button"
+        n:attr="id: $button->id"
+        href="{$button->url}"
+        title="{$button->label}"
+        class="darkroom-icon-btn"
+        rel="nofollow"
+      ><span class="{$button->icon}"></span> {$button->label}</a>
+      {foreach $pluginPictureActions as $action}
+        <details n:if="$action->panel !== []" class="darkroom-dropdown">
+          <summary class="darkroom-dropdown-summary" title="{$action->label}">
+            <span class="{$action->icon}"></span> {$action->label}
+          </summary>
+          <div class="darkroom-dropdown-menu">
+            <a n:foreach="$action->panel as $link" href="{$link->url}" rel="nofollow" class="darkroom-dropdown-item">{if $link->icon !== null}<span class="{$link->icon}"></span> {/if}{$link->label}</a>
+          </div>
+        </details>
+        <a n:if="$action->panel === []" id="{$action->id}Link" title="{$action->label}" class="darkroom-icon-btn" rel="nofollow">
+          <span class="{$action->icon}"></span> {$action->label}
+        </a>
+      {/foreach}
+      {if isset($favorite)}
+        <a
+          href="{$favorite['U_FAVORITE']}"
+          title="{if $favorite['IS_FAVORITE']}{='delete this photo from your favorites'|translate}{else}{='add this photo to your favorites'|translate}{/if}"
+          class="darkroom-icon-btn"
+          rel="nofollow"
+        ><span class="pwg-icon pwg-icon-favorite-{if $favorite['IS_FAVORITE']}del{else}add{/if}"></span> {='Favorites'|translate}</a>
+      {/if}
+      {if isset($uSetAsRepresentative)}
+        <a id="cmdSetRepresentative" href="{$uSetAsRepresentative}" title="{='set as album representative'|translate}" class="darkroom-icon-btn" rel="nofollow">
+          <span class="pwg-icon pwg-icon-representative"></span> {='representative'|translate}
+        </a>
+      {/if}
+      {if isset($uPhotoAdmin)}
+        <a id="cmdEditPhoto" href="{$uPhotoAdmin}" title="{='Edit photo'|translate}" class="darkroom-icon-btn" rel="nofollow">
+          <span class="pwg-icon pwg-icon-edit"></span> {='Edit'|translate}
+        </a>
+      {/if}
+      {if isset($uCaddie)}
+        <a id="caddieLink" href="{$uCaddie}" title="{='Add to caddie'|translate}" class="darkroom-icon-btn" rel="nofollow">
+          <span class="pwg-icon pwg-icon-caddie-add"></span> {='Caddie'|translate}
+        </a>
+      {/if}
+    </div>
+
+    <div class="darkroom-picture-image">
+      {var $imageId = $navCurrent->element->image->id->value}
+      <div id="theImage" data-image-id="{$imageId}">
+        {$elementContent}
+
+        <p n:if="isset($commentImg)" class="darkroom-image-comment">{$commentImg}</p>
+        <p n:if="isset($uSlideshowStop)"><a href="{$uSlideshowStop}">{='stop the slideshow'|translate}</a></p>
+      </div>
+    </div>
+
+    <div class="darkroom-picture-info">
+      <div class="darkroom-info-column">
+        <div class="darkroom-card darkroom-card-body">
+          <h3>{='Information'|translate}</h3>
+          <dl class="darkroom-info-list">
+            <div n:if="$displayInfo['author'] and isset($infoAuthor)" class="darkroom-info-row">
+              <dt>{='Author'|translate}</dt>
+              <dd>{$infoAuthor}</dd>
+            </div>
+            <div n:if="$displayInfo['rating_score'] and isset($rateSummary)" class="darkroom-info-row">
+              <dt>{='Rating score'|translate}</dt>
+              <dd>
+                {if $rateSummary->count > 0}
+                  <span id="ratingScore">{$rateSummary->score}</span> <span id="ratingCount">({$rateSummary->count|translate_dec:'%d rate','%d rates'})</span>
+                {else}
+                  <span id="ratingScore">{='no rate'|translate}</span> <span id="ratingCount"></span>
+                {/if}
+              </dd>
+            </div>
+            <div n:if="isset($rating)" class="darkroom-info-row">
+              <dt><span id="updateRate">{if isset($rating['USER_RATE'])}{='Update your rating'|translate}{else}{='Rate this photo'|translate}{/if}</span></dt>
+              <dd>
+                <form action="{$rating['F_ACTION']}" method="post" id="rateForm">
+                  {foreach $rating['marks'] as $mark}
+                    {if isset($rating['USER_RATE']) && $mark === $rating['USER_RATE']}
+                      <input type="button" name="rate" value="{$mark}" id="rate-{$mark}" class="darkroom-rate-btn is-selected" title="{$mark}">
+                    {else}
+                      <input type="submit" name="rate" value="{$mark}" id="rate-{$mark}" class="darkroom-rate-btn" title="{$mark}">
+                    {/if}
+                  {/foreach}
+                </form>
+              </dd>
+            </div>
+            <div n:if="$displayInfo['created_on'] and isset($infoCreationDate)" class="darkroom-info-row">
+              <dt>{='Created on'|translate}</dt>
+              <dd>{$infoCreationDate}</dd>
+            </div>
+            <div n:if="$displayInfo['posted_on']" class="darkroom-info-row">
+              <dt>{='Posted on'|translate}</dt>
+              <dd>{$infoPostedDate}</dd>
+            </div>
+            <div n:if="$displayInfo['visits']" class="darkroom-info-row">
+              <dt>{='Visits'|translate}</dt>
+              <dd>{$infoVisits}</dd>
+            </div>
+            <div n:if="$displayInfo['dimensions'] and isset($infoDimensions)" class="darkroom-info-row">
+              <dt>{='Dimensions'|translate}</dt>
+              <dd>{$infoDimensions}</dd>
+            </div>
+            <div n:if="$displayInfo['file']" class="darkroom-info-row">
+              <dt>{='File'|translate}</dt>
+              <dd>{$infoFile}</dd>
+            </div>
+            <div n:if="$displayInfo['filesize'] and isset($infoFilesize)" class="darkroom-info-row">
+              <dt>{='Filesize'|translate}</dt>
+              <dd>{$infoFilesize}</dd>
+            </div>
+            <div n:if="$displayInfo['categories'] and isset($relatedCategories)" class="darkroom-info-row">
+              <dt>{='Albums'|translate}</dt>
+              <dd>
+                <ul>
+                  <li n:foreach="$relatedCategories as $cat">{$cat}</li>
+                </ul>
+              </dd>
+            </div>
+            <div n:if="isset($pdfNbPages) and $navCurrent->element->pathExt === 'pdf'" class="darkroom-info-row">
+              <dt>{='Pages'|translate}</dt>
+              <dd>{$pdfNbPages}</dd>
+            </div>
+            <div n:foreach="$pluginPictureInfoRows as $row" n:attr="id: $row->id" class="darkroom-info-row">
+              <dt>{$row->label}</dt>
+              <dd>{$row->value}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div n:if="$displayInfo['tags'] and isset($relatedTags)" class="darkroom-card darkroom-card-body">
+          <h3>{='Tags'|translate}</h3>
+          <a n:foreach="$relatedTags as $tag" href="{$tag['URL']}" class="darkroom-tag-pill">{$tag['name']}</a>
+        </div>
+      </div>
+
+      <div n:if="isset($metadata)" class="darkroom-info-column">
+        <div class="darkroom-card darkroom-card-body">
+          <h3>{='EXIF Metadata'|translate}</h3>
+          <dl n:foreach="$metadata as $meta" class="darkroom-info-list">
+            <h4>{$meta['TITLE']}</h4>
+            <div n:foreach="$meta['lines'] as $label => $value" class="darkroom-info-row">
+              <dt>{$label}</dt>
+              <dd>{$value}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    {if isset($commentCount)}
+      <div id="comments" class="darkroom-card darkroom-card-body">
+        <h3>{$commentCount|translate_dec:'%d comment','%d comments'}</h3>
+
+        {if isset($commentAdd)}
+          <form method="post" action="{$commentAdd->formAction}" id="addComment" class="darkroom-comment-form">
+            <h4>{='Add a comment'|translate}</h4>
+            <label n:if="$commentAdd->showAuthor" for="author">{='Author'|translate}{if $commentAdd->authorMandatory} ({='mandatory'|translate}){/if}</label>
+            <input n:if="$commentAdd->showAuthor" type="text" name="author" id="author" value="{$commentAdd->author}" class="darkroom-form-control">
+            <label n:if="$commentAdd->showEmail" for="email">{='Email address'|translate}{if $commentAdd->emailMandatory} ({='mandatory'|translate}){/if}</label>
+            <input n:if="$commentAdd->showEmail" type="text" name="email" id="email" value="{$commentAdd->email}" class="darkroom-form-control">
+            <label n:if="$commentAdd->showWebsite" for="website_url">{='Website'|translate}</label>
+            <input n:if="$commentAdd->showWebsite" type="text" name="website_url" id="website_url" value="{$commentAdd->websiteUrl}" class="darkroom-form-control">
+            <label for="contentid">{='Comment'|translate} ({='mandatory'|translate})</label>
+            <textarea name="content" id="contentid" rows="5" class="darkroom-form-control">{$commentAdd->content}</textarea>
+            <input type="hidden" name="key" value="{$commentAdd->key}">
+            <button type="submit" class="darkroom-btn">{='Submit'|translate}</button>
+          </form>
+        {/if}
+        {if isset($comments)}
+          <div id="pictureCommentList">
+            {if ($commentCount > 2) || ($commentsNavbar !== null && !$commentsNavbar->isEmpty())}
+              <div class="darkroom-comment-nav-bar">
+                <a n:if="$commentCount > 2" href="{$commentsOrderUrl}#comments" rel="nofollow">{$commentsOrderTitle}</a>
+                {if $commentsNavbar !== null && !$commentsNavbar->isEmpty()}{include 'navigation_bar.latte', navbar: $commentsNavbar}{/if}
+              </div>
+            {/if}
+            {$commentList}
+          </div>
+        {/if}
+      </div>
+    {/if}
+  </div>
+{/block}

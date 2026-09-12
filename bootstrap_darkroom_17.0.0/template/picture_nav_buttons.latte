@@ -1,0 +1,73 @@
+{templateType Piwigo\Controller\Projection\PictureNavButtonsView}
+<div class="darkroom-nav-buttons">
+  {if $displayNavButtons or isset($slideshowNav)}
+    {if isset($slideshowNav)}
+      {if isset($slideshowNav['U_INC_PERIOD'])}
+        <a href="{$slideshowNav['U_INC_PERIOD']}" title="{='Reduce diaporama speed'|translate}" class="darkroom-icon-btn">
+          <span class="pwg-icon pwg-icon-clock-minus"></span>
+        </a>
+      {else}
+        <span class="darkroom-icon-btn is-disabled">
+          <span class="pwg-icon pwg-icon-clock-minus"></span>
+        </span>
+      {/if}
+      {if isset($slideshowNav['U_DEC_PERIOD'])}
+        <a href="{$slideshowNav['U_DEC_PERIOD']}" title="{='Accelerate diaporama speed'|translate}" class="darkroom-icon-btn">
+          <span class="pwg-icon pwg-icon-clock-plus"></span>
+        </a>
+      {else}
+        <span class="darkroom-icon-btn is-disabled">
+          <span class="pwg-icon pwg-icon-clock-plus"></span>
+        </span>
+      {/if}
+    {/if}
+    <a
+      n:if="isset($slideshowNav['U_START_REPEAT'])"
+      href="{$slideshowNav['U_START_REPEAT']}"
+      title="{='Repeat the slideshow'|translate}"
+      class="darkroom-icon-btn"
+    ><span class="pwg-icon pwg-icon-repeat-play"></span></a>
+    <a
+      n:if="isset($slideshowNav['U_STOP_REPEAT'])"
+      href="{$slideshowNav['U_STOP_REPEAT']}"
+      title="{='Not repeat the slideshow'|translate}"
+      class="darkroom-icon-btn"
+    ><span class="pwg-icon pwg-icon-repeat-stop"></span></a>
+    <a
+      n:if="isset($uUp) and !isset($slideshowNav)"
+      href="{$uUp}"
+      title="{='Thumbnails'|translate}"
+      class="darkroom-icon-btn"
+    ><span class="pwg-icon pwg-icon-arrow-n"></span> {='Thumbnails'|translate}</a>
+    {if isset($navPrevious)}
+      <a href="{$navPrevious->imgUrl}" title="{='Previous'|translate} : {$navPrevious->element->title}" class="darkroom-icon-btn">
+        <span class="pwg-icon pwg-icon-arrow-w"></span> {='Previous'|translate}
+      </a>
+    {else}
+      <span class="darkroom-icon-btn is-disabled">
+        <span class="pwg-icon pwg-icon-arrow-w"></span> {='Previous'|translate}
+      </span>
+    {/if}
+    <a
+      n:if="isset($slideshowNav['U_START_PLAY'])"
+      href="{$slideshowNav['U_START_PLAY']}"
+      title="{='Play of slideshow'|translate}"
+      class="darkroom-icon-btn"
+    ><span class="pwg-icon pwg-icon-play"></span></a>
+    <a
+      n:if="isset($slideshowNav['U_STOP_PLAY'])"
+      href="{$slideshowNav['U_STOP_PLAY']}"
+      title="{='Pause of slideshow'|translate}"
+      class="darkroom-icon-btn"
+    ><span class="pwg-icon pwg-icon-pause"></span></a>
+    {if isset($navNext)}
+      <a href="{$navNext->imgUrl}" title="{='Next'|translate} : {$navNext->element->title}" class="darkroom-icon-btn">
+        {='Next'|translate} <span class="pwg-icon pwg-icon-arrow-e"></span>
+      </a>
+    {else}
+      <span class="darkroom-icon-btn is-disabled">
+        {='Next'|translate} <span class="pwg-icon pwg-icon-arrow-e"></span>
+      </span>
+    {/if}
+  {/if}
+</div>
