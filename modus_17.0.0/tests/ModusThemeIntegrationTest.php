@@ -36,7 +36,6 @@ use Piwigo\Core\ApiContext;
 use Piwigo\Core\CurrentLogger;
 use Piwigo\Core\FilterState;
 use Piwigo\Core\HtmlRenderingInterface;
-use Piwigo\Html\HtmlService;
 use Piwigo\Core\Kernel;
 use Piwigo\Core\Lang;
 use Piwigo\Core\Paths;
@@ -47,6 +46,7 @@ use Piwigo\Csrf\CsrfService;
 use Piwigo\Db\DbConnection;
 use Piwigo\Db\EntityManagerFactory;
 use Piwigo\Db\TypedRepository;
+use Piwigo\Html\HtmlService;
 use Piwigo\Image\Event\GetIndexDerivativeParams;
 use Piwigo\Image\ImageRepository;
 use Piwigo\Image\ImageService;
@@ -232,6 +232,7 @@ final class ModusThemeIntegrationTest extends IntegrationTestCase
             new Renderer($this->containerGet(CurrentTemplate::class)),
             $this->containerGet(CookieService::class),
             $this->containerGet(ImageStdParams::class),
+            $this->containerGet(SectionContextRegistry::class),
         );
     }
 
@@ -790,24 +791,25 @@ final class ModusThemeIntegrationTest extends IntegrationTestCase
         ]));
         $accessLevelChecker = new AccessLevelChecker($currentUser, $this->currentConfig);
 
-        new MenubarRenderer()->render(
-            $this->containerGet(Lang::class),
-            $accessLevelChecker,
-            $this->containerGet(UrlServiceInterface::class),
-            $this->containerGet(FilterState::class),
-            $this->containerGet(SectionContextRegistry::class),
-            $this->containerGet(SessionService::class),
-            $this->containerGet(DeploymentPolicy::class),
-            $currentUser,
-            $this->containerGet(CurrentTemplate::class),
-            $this->currentConfig,
-            $this->eventDispatcher,
-            $this->containerGet(Translator::class),
-            $this->containerGet(CurrentLogger::class),
-            $this->containerGet(PermissionService::class),
-            $this->containerGet(EntityManagerInterface::class),
-            new Renderer($this->containerGet(CurrentTemplate::class)),
-        );
+        new MenubarRenderer()
+            ->render(
+                $this->containerGet(Lang::class),
+                $accessLevelChecker,
+                $this->containerGet(UrlServiceInterface::class),
+                $this->containerGet(FilterState::class),
+                $this->containerGet(SectionContextRegistry::class),
+                $this->containerGet(SessionService::class),
+                $this->containerGet(DeploymentPolicy::class),
+                $currentUser,
+                $this->containerGet(CurrentTemplate::class),
+                $this->currentConfig,
+                $this->eventDispatcher,
+                $this->containerGet(Translator::class),
+                $this->containerGet(CurrentLogger::class),
+                $this->containerGet(PermissionService::class),
+                $this->containerGet(EntityManagerInterface::class),
+                new Renderer($this->containerGet(CurrentTemplate::class)),
+            );
 
         $menubar = CurrentTemplateTestFactory::get()
             ->get()
