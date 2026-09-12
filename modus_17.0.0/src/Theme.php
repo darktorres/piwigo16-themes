@@ -43,13 +43,6 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
     private ?ExtensionContext $context = null;
 
     /**
-     * Set by `onIndexThumbnailsRendered()`, read by `onGetPageAssets()` --
-     * see that method's own docblock for why this ordering is safe within
-     * one request.
-     */
-    private bool $masonryThumbGridActive = false;
-
-    /**
      * Real legacy `themeconf.inc.php` boot-time cookie-to-session
      * promotion (P29.6 Phase 8 groundwork): a device-capability probe
      * (`[dpr, viewport width, viewport height]`, written client-side --
@@ -155,6 +148,18 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
      */
     public function onGetPageAssets(GetPageAssets $event): GetPageAssets
     {
+        // Real bug found by P29.6 item 44's own live verification: every
+        // skins/<id>.css file (Phase 5) sets this skin's --modus-* custom
+        // properties inside its own `@layer theme-skin` block, but nothing
+        // ever contributed it as a page asset -- unlike theme.css itself
+        // (ThemeBaseAssets.php's own core-side, per-theme-convention
+        // AssetContribution::css() call), a *skin's* stylesheet is
+        // per-setting, not per-theme, so only this theme's own event
+        // handler can know which one to load.
+        $event->assets[] = AssetContribution::css(
+            'themes/modus/skins/' . $this->currentSkin()->id . '.css',
+            version: '17.0.0',
+        );
         $event->assets[] = AssetContribution::script(
             'modus-menuh',
             'themes/modus/dist/menuh.js',
@@ -197,12 +202,12 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
 
         // Real legacy modus_thumbs()'s own scriptLoader->add() call --
         // conditional here (unlike menuh/modus-async above) since it's
-        // real per-page state, not a static per-theme decision: set by
-        // onIndexThumbnailsRendered() earlier in the same request
-        // (Category\CategoryDefaultRenderer::render(), business-logic
-        // phase) -- GetPageAssets always fires later, from Renderer::
-        // render()'s own view-rendering phase, so this ordering is safe.
-        if ($this->masonryThumbGridActive) {
+        // real per-page state, not a static per-theme decision.
+        // isMasonryModeActive() recomputes that state independently
+        // rather than reading a flag set by onIndexThumbnailsRendered()
+        // -- see that helper's own docblock for the real event-ordering
+        // bug this replaced.
+        if ($this->isMasonryModeActive($context)) {
             $event->assets[] = AssetContribution::script(
                 'modus-thumb-arrange',
                 'themes/modus/dist/thumb-arrange.js',
@@ -277,6 +282,33 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
 
         return $context->imageStdParams()
             ->getByType($type);
+    }
+
+    /**
+     * Shared by `onGetPageAssets()` and `onIndexThumbnailsRendered()` --
+     * real bug found by P29.6 item 44's own live verification: a stateful
+     * `$masonryThumbGridActive` flag set by `onIndexThumbnailsRendered()`
+     * and read by `onGetPageAssets()` assumed `GetPageAssets` always
+     * dispatches *after* `IndexThumbnailsRendered` within one request.
+     * False in practice -- `GetPageAssets` is one-shot per `Template`
+     * instance (`Template::dispatchPageAssetsOnce()`) and fires from the
+     * *first* `Renderer::render()` call of the whole request, which is
+     * the menubar's own block rendering, well before
+     * `GalleryController`'s body-content phase ever reaches
+     * `CategoryDefaultRenderer::render()`'s `IndexThumbnailsRendered`
+     * dispatch -- so the flag was still `false` every time
+     * `onGetPageAssets()` actually read it, and `thumb-arrange.js` never
+     * loaded on any real page. Recomputing this independently here (same
+     * "correct within one request" reasoning as
+     * `resolveIndexDerivativeParams()`'s own docblock above) removes the
+     * dependency on event-dispatch order entirely.
+     */
+    private function isMasonryModeActive(ExtensionContext $context): bool
+    {
+        $derivativeParams = $this->resolveIndexDerivativeParams($context, $context->imageStdParams()->getByType(ImageStdParams::THUMB));
+
+        return $derivativeParams->maxWidth() / $derivativeParams->maxHeight() > 1.5
+            || ($derivativeParams->maxHeight() < 400 && (float) $derivativeParams->sizing->max_crop === 0.0);
     }
 
     /**
@@ -399,10 +431,7 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
 
         $derivativeParams = $this->resolveIndexDerivativeParams($context, $imageStdParams->getByType(ImageStdParams::THUMB));
 
-        $isMasonry = $derivativeParams->maxWidth() / $derivativeParams->maxHeight() > 1.5
-            || ($derivativeParams->maxHeight() < 400 && (float) $derivativeParams->sizing->max_crop === 0.0);
-
-        if (! $isMasonry) {
+        if (! $this->isMasonryModeActive($context)) {
             $context->template()
                 ->assignContext(new ModusThumbGridPageContext(masonry: false));
 
@@ -485,14 +514,13 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
         // Real legacy `rvgtProcessor=new RVGThumbs({hMargin:...,
         // rowHeight:...})` options -- thumb-arrange.ts (item 36) reads
         // these via page data, the same mechanism photo-autosize.ts (item
-        // 35) already uses. $masonryThumbGridActive is read by
-        // onGetPageAssets(), later in this same request, to decide
-        // whether to load that script at all.
+        // 35) already uses. Whether the script actually runs is decided
+        // independently by onGetPageAssets()'s own isMasonryModeActive()
+        // call, not by anything set here (see that helper's docblock).
         $context->template()
             ->exposeData('modus_thumb_grid_h_margin', $horizontalMargin);
         $context->template()
             ->exposeData('modus_thumb_grid_row_height', $rowHeight);
-        $this->masonryThumbGridActive = true;
 
         return $event;
     }
