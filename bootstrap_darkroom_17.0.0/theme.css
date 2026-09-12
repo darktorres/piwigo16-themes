@@ -579,4 +579,62 @@
     max-width: 100%;
     height: auto;
   }
+
+  /**
+   * P61 Phase 6: index.latte's own contextual navbar + the deferred
+   * #thumbnails CSS Grid wrapper (Phase 5-D's own thumbnails.latte
+   * item-level styles land against this real grid container now that
+   * index.latte, the file that renders it, actually exists).
+   */
+  .darkroom-navbar-contextual {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    margin-block-end: 1rem;
+  }
+
+  .darkroom-navbar-brand h2 {
+    display: inline-block;
+    margin: 0;
+  }
+
+  .darkroom-search-results {
+    margin-block-end: 1rem;
+  }
+
+  .darkroom-action-buttons {
+    margin-block-end: 1rem;
+  }
+
+  #thumbnails.thumbnails {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--thumb-width, 140px), 1fr));
+    gap: 0.75rem;
+    text-align: initial;
+  }
+
+  #thumbnails.thumbnails li {
+    display: block;
+  }
+
+  #thumbnails .wrap1 {
+    margin: 0;
+    display: block;
+  }
+
+  /* a plain nav-item link (no dropdown) needs the same block/padding
+     treatment as .darkroom-dropdown-summary so adjacent nav items
+     don't run together with no visible separation */
+  .darkroom-nav-item > .darkroom-icon-btn {
+    display: block;
+    padding: 0.8rem 1rem;
+  }
+
+  .darkroom-nav-item > .darkroom-icon-btn:hover,
+  .darkroom-nav-item > .darkroom-icon-btn:focus {
+    color: var(--darkroom-color-emphasis);
+  }
 }
