@@ -1,21 +1,50 @@
 {*
   P61 Phase 7: real port of legacy `getAllThumbnailsInCategory()`'s own
   carousel markup (`_slick_js.tpl`/`_photoswipe_js.tpl`'s shared `<a>`
-  list) -- a plain CSS `scroll-snap` filmstrip for this sub-item, no
-  PhotoSwipe click-to-open wiring yet (a later, separate sub-item; each
-  `<a>` here is a real, working link straight to that picture's own page
-  in the meantime, never a dead placeholder). `$DARKROOM_CAROUSEL_ITEMS`
-  is a plain `assignContext()` var (`Theme::onGetPageAssets()`), same
-  channel as `$DARKROOM_SOCIAL_*` in `picture.latte` -- see
-  `BootstrapDarkroomCarouselPageContext`'s own docblock.
+  list) -- a CSS `scroll-snap` filmstrip whose `<a>` elements double as
+  real PhotoSwipe trigger points (`js/gallery.ts`'s own
+  `photoswipe(carouselItems, ...)` registration reads the `data-*`
+  attributes below, matching legacy's own `_photoswipe_js.tpl`
+  `getItems()`), same real per-size `data-src-*`/`data-size-*` shape.
+  `$DARKROOM_CAROUSEL_ITEMS` is a plain `assignContext()` var
+  (`Theme::onGetPageAssets()`), same channel as `$DARKROOM_SOCIAL_*` in
+  `picture.latte` -- see `BootstrapDarkroomCarouselPageContext`'s own
+  docblock. A thumbnail with no `$medium` (derivative genuinely
+  unavailable) carries no `data-medium-*` attributes at all --
+  `js/gallery.ts` treats that as "plain link only, not a PhotoSwipe
+  target," never a broken lightbox slide.
 *}
 {if $DARKROOM_CAROUSEL_ITEMS !== []}
-  <div class="darkroom-carousel">
+  <div
+    class="darkroom-carousel"
+    n:attr="
+      data-photoswipe-enabled: $DARKROOM_PHOTOSWIPE_ENABLED ? '1' : null,
+      data-thumbnail-link-to: $DARKROOM_THUMBNAIL_LINK_TO,
+      data-photoswipe-interval-ms: $DARKROOM_PHOTOSWIPE_INTERVAL_MS,
+    "
+  >
     <a
       n:foreach="$DARKROOM_CAROUSEL_ITEMS as $item"
       href="{$item->pictureUrl}"
       title="{$item->name}"
       class="darkroom-carousel-item{if $item->isActive} is-active{/if}"
+      data-image-id="{$item->imageId}"
+      data-name="{$item->name}"
+      data-description="{$item->description}"
+      n:attr="
+        data-medium-url: $item->medium?->url,
+        data-medium-w: $item->medium?->width,
+        data-medium-h: $item->medium?->height,
+        data-large-url: $item->large?->url,
+        data-large-w: $item->large?->width,
+        data-large-h: $item->large?->height,
+        data-xlarge-url: $item->xlarge?->url,
+        data-xlarge-w: $item->xlarge?->width,
+        data-xlarge-h: $item->xlarge?->height,
+        data-video-url: $item->video?->url,
+        data-video-w: $item->video?->width,
+        data-video-h: $item->video?->height,
+      "
     ><img src="{$item->squareUrl}" alt="{$item->name}" loading="lazy"></a>
   </div>
 {/if}

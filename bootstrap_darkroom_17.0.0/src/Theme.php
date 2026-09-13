@@ -6,7 +6,9 @@ namespace Piwigo\Theme\BootstrapDarkroom;
 
 use Closure;
 use Override;
+use Piwigo\Asset\AssetContribution;
 use Piwigo\Asset\Event\GetPageAssets;
+use Piwigo\Asset\LoadMode;
 use Piwigo\Controller\Event\RenderElementContent;
 use Piwigo\Controller\Projection\PictureElement;
 use Piwigo\Core\View;
@@ -62,6 +64,11 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
 {
     private const string SETTINGS_KEY = 'bootstrap_darkroom';
 
+    /**
+     * @var list<string>
+     */
+    private const array VIDEO_EXTENSIONS = ['mp4', 'm4v'];
+
     private ?ExtensionContext $context = null;
 
     /**
@@ -85,12 +92,11 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
     {
         $this->context = $context;
 
-        $videoExtensions = ['mp4', 'm4v'];
         $config = $context->config();
         $config->fileExtensions = [
             ...$config->fileExtensions,
-            ...$videoExtensions,
-            ...array_map(strtoupper(...), $videoExtensions),
+            ...self::VIDEO_EXTENSIONS,
+            ...array_map(strtoupper(...), self::VIDEO_EXTENSIONS),
         ];
     }
 
@@ -187,9 +193,27 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
             pictureUrl: $pictureUrl,
             largeImageUrl: $largeImageUrl,
         ));
+        $carouselItems = $this->buildCarouselItems();
         $context->template()->assignContext(new BootstrapDarkroomCarouselPageContext(
-            items: $this->buildCarouselItems(),
+            items: $carouselItems,
+            photoswipeEnabled: $settings->photoswipeEnabled,
+            thumbnailLinkTo: $settings->thumbnailLinkTo,
+            photoswipeIntervalMs: $settings->photoswipeInterval,
         ));
+
+        if ($carouselItems !== [] && $settings->photoswipeEnabled) {
+            $event->assets[] = AssetContribution::css(
+                'themes/default/css/components/photoswipe.css',
+                id: 'darkroom-photoswipe-css',
+                version: '17.0.0',
+            );
+            $event->assets[] = AssetContribution::script(
+                'darkroom-gallery',
+                'themes/bootstrap_darkroom/dist/gallery.js',
+                loadMode: LoadMode::Footer,
+                version: '17.0.0',
+            );
+        }
 
         return $event;
     }
@@ -229,10 +253,14 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
 
         $carouselItems = [];
         foreach ($images as $image) {
-            $squareUrl = $this->squareThumbnailUrl($image);
+            $srcImage = $this->srcImageFor($image);
+            $squareUrl = DerivativeImage::getOne(ImageStdParams::SQUARE, $srcImage)?->getUrl();
             if ($squareUrl === null) {
                 continue;
             }
+            $pathExt = strtolower(pathinfo($image->path, PATHINFO_EXTENSION));
+            $isVideo = in_array($pathExt, self::VIDEO_EXTENSIONS, true);
+
             $carouselItems[] = new BootstrapDarkroomCarouselItem(
                 imageId: $image->id->value,
                 pictureUrl: $urlService->duplicatePictureUrl([
@@ -243,15 +271,26 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
                 name: $image->name ?? $image->file,
                 description: $image->comment ?? '',
                 isActive: $image->id->value === $currentImageId,
+                isVideo: $isVideo,
+                video: $isVideo && $image->width !== null && $image->height !== null
+                    ? new BootstrapDarkroomImageVariant(
+                        url: $urlService->getRootUrl() . $image->path,
+                        width: $image->width,
+                        height: $image->height,
+                    )
+                    : null,
+                medium: $this->variantFor($srcImage, ImageStdParams::MEDIUM),
+                large: $this->variantFor($srcImage, ImageStdParams::LARGE),
+                xlarge: $this->variantFor($srcImage, ImageStdParams::XLARGE),
             );
         }
 
         return $carouselItems;
     }
 
-    private function squareThumbnailUrl(Image $image): ?string
+    private function srcImageFor(Image $image): SrcImage
     {
-        $srcImage = new SrcImage(new SrcImageInfo(
+        return new SrcImage(new SrcImageInfo(
             id: $image->id->value,
             path: $image->path,
             representativeExt: $image->representativeExt,
@@ -259,8 +298,21 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
             height: $image->height,
             rotation: $image->rotation,
         ));
+    }
 
-        return DerivativeImage::getOne(ImageStdParams::SQUARE, $srcImage)?->getUrl();
+    private function variantFor(SrcImage $srcImage, string $type): ?BootstrapDarkroomImageVariant
+    {
+        $derivative = DerivativeImage::getOne($type, $srcImage);
+        $size = $derivative?->getSize();
+        if ($derivative === null || $size === null) {
+            return null;
+        }
+
+        return new BootstrapDarkroomImageVariant(
+            url: $derivative->getUrl(),
+            width: (int) $size->width,
+            height: (int) $size->height,
+        );
     }
 
     /**
