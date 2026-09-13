@@ -1,0 +1,272 @@
+# Piwigo translation — en_UK
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_UK\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Enabled"
+msgstr "Enabled"
+
+msgid "Disabled"
+msgstr "Disabled"
+
+msgid "Color theme"
+msgstr "Color theme"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Bootstrap Darkroom's custom dark color theme"
+
+msgid "A color theme from"
+msgstr "A color theme from"
+
+msgid "Bootstrap's default theme"
+msgstr "Bootstrap's default theme"
+
+msgid "Bootswatch theme"
+msgstr "Bootswatch theme"
+
+msgid "Bootstrap theme"
+msgstr "Bootstrap theme"
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Enable the slick carousel below the main image on the picture page"
+
+msgid "lazyLoad method"
+msgstr "lazyLoad method"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "will load the image as soon as you slide to it"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "loads all images one after another when the page loads (use carefully!)"
+
+msgid "Infinite looping"
+msgstr "Infinite looping"
+
+msgid "Endlessly scroll through album images"
+msgstr "Endlessly scroll through album images"
+
+msgid "Center mode"
+msgstr "Center mode"
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Display the currently selected image in the middle. Works best with infinite looping enabled."
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+
+msgid "Autoplay interval"
+msgstr "Autoplay interval"
+
+msgid "milliseconds"
+msgstr "milliseconds"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Show a jumbotron banner on the categroy pages."
+
+msgid "Picture page display"
+msgstr "Picture page display"
+
+msgid "Tabs below the image"
+msgstr "Tabs below the image"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Sidebar (like Boostrap Default)"
+
+msgid "Picture info display position"
+msgstr "Picture info display position"
+
+msgid "Thumbnail Link Target"
+msgstr "Thumbnail Link Target"
+
+msgid "Link thumbnail to"
+msgstr "Link thumbnail to"
+
+msgid "Picture details page"
+msgstr "Picture details page"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "PhotoSwipe Slideshow"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "Photoswipe Slideshow (Mobile devices only)"
+
+msgid "Category page display"
+msgstr "Category page display"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Display categories as Bootstrap media wells"
+
+msgid "Never"
+msgstr "Never"
+
+msgid "Always"
+msgstr "Always"
+
+msgid "On mobile devices only"
+msgstr "On mobile devices only"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+
+msgid "Show basic EXIF metadata"
+msgstr "Show basic EXIF metadata"
+
+msgid "For more information on metadata visit"
+msgstr "For more information on metadata visit"
+
+msgid "Thumbnail page display"
+msgstr "Thumbnail page display"
+
+msgid "Show image caption"
+msgstr "Show image caption"
+
+msgid "Use description rather than title for images"
+msgstr "Use description rather than title for images"
+
+msgid "from"
+msgstr "from"
+
+msgid "Site logo"
+msgstr "Site logo"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Display a site logo image instead of plain text"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "The path to the image, relative to your Piwigo installation folder"
+
+msgid "directly in the navigation bar"
+msgstr "directly in the navigation bar"
+
+msgid "Social integration"
+msgstr "Social integration"
+
+msgid "Basic"
+msgstr "Basic"
+
+msgid "HTML 5 canvas"
+msgstr "HTML 5 canvas"
+
+msgid "By"
+msgstr "By"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "A mobile-ready theme based on Bootstrap 4"
+
+msgid "If you find any issues, please report them to the"
+msgstr "If you find any issues, please report them to the"
+
+msgid "Issue tracker"
+msgstr "Issue tracker"
+
+msgid "Bug reports and feature requests"
+msgstr "Bug reports and feature requests"
+
+msgid "Display category description in grid view"
+msgstr "Display category description in grid view"
+
+msgid "Fullscreen"
+msgstr "Fullscreen"
+
+msgid "Grid view"
+msgstr "Grid view"
+
+msgid "List view"
+msgstr "List view"
+
+msgid "Discover"
+msgstr "Discover"
+
+msgid "Full width layout"
+msgstr "Full width layout"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Use full width containers that span the entire width of the viewport"
+
+msgid "Appearance"
+msgstr "Appearance"
+
+msgid "Components"
+msgstr "Components"
+
+msgid "Social Media Integration"
+msgstr "Social Integration"
+
+msgid "Card grid below the image"
+msgstr "Card grid below the image"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Display number of images in album and subalbums"
+
+msgid "Page header"
+msgstr "Page header"
+
+msgid "URL or releative path to the image"
+msgstr "URL or releative path to the image"
+
+msgid "Integrate lower navbar"
+msgstr "Integrate lower navbar"
+
+msgid "Hero image"
+msgstr "Hero image"
+
+msgid "Banner style"
+msgstr "Banner style"
+
+msgid "Span the full viewport height"
+msgstr "Span the full viewport height"
+
+msgid "Description display style"
+msgstr "Description display style"
+
+msgid "Simple"
+msgstr "Simple"
+
+msgid "Advanced"
+msgstr "Advanced"
+
+msgid "center-aligned h5 heading"
+msgstr "center-aligned h5 heading"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "left-aligned free text for advanced descriptions"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Use 6 colums for viewports >= 1680px"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Use colored share buttons instead of icons"
+
+msgid "Close (Esc)"
+msgstr "Close (Esc)"
+
+msgid "Share"
+msgstr "Share"
+
+msgid "Toggle fullscreen"
+msgstr "Toggle fullscreen"
+
+msgid "Zoom in/out"
+msgstr "Zoom in/out"
+
+msgid "Picture details"
+msgstr "Picture details"
+
+msgid "AutoPlay"
+msgstr "AutoPlay"
+
+msgid "Previous (arrow left)"
+msgstr "Previous (arrow left)"
+
+msgid "Next (arrow right)"
+msgstr "Next (arrow right)"
+
+msgid "Display number of images in breadcrumb"
+msgstr "Display number of images in breadcrumb"
+

@@ -1,0 +1,269 @@
+# Piwigo translation — ru_RU
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru_RU\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Включение \"карусели\" на странице под главным изображением"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Отображение категорий как медиа-стена Bootstrap "
+
+msgid "Autoplay interval"
+msgstr "Интервал автозапуска"
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Включение полноэранного слайшоу PhotoSwipe. Отключается, если Вы предпочитаете использовать плагин типа Fotorama или слайдшоу, входящее в Piwigo по умолчанию."
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Отображение выбранного изображения в середине. Лучше всего работает  при разрещенном бесконечном зацикливании."
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Показ категории с квадратными миниатюрами, подобно мобильной теме smartpocket."
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Показ баннера jumbotron на странице категорий."
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Доработка темной темы Bootstrap Darkroom"
+
+msgid "A color theme from"
+msgstr "Цветная тема от"
+
+msgid "By"
+msgstr "By"
+
+msgid "from"
+msgstr "от"
+
+msgid "Display category description in grid view"
+msgstr "Отображение описаний категории в табличном виде"
+
+msgid "Basic"
+msgstr "Основные"
+
+msgid "Always"
+msgstr "Всегда"
+
+msgid "Never"
+msgstr "Никогда"
+
+msgid "For more information on metadata visit"
+msgstr "Для получения дополнительной информации о метаданых перейдите "
+
+msgid "Endlessly scroll through album images"
+msgstr "Бесконечная прокрутка изображений альбома"
+
+msgid "Link thumbnail to"
+msgstr "Ссылка миниатюры "
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Боковая панель (как по умолчанию Boostrap)"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Путь к изображению, относительно папки установки Вашей Piwigo "
+
+msgid "Bug reports and feature requests"
+msgstr "Отчет об ошибках и запросы"
+
+msgid "Color theme"
+msgstr "Цветная тема"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Если Вы нашли проблемы любого рода, сообщите о них, пожалуйста "
+
+msgid "Infinite looping"
+msgstr "Зацикливание"
+
+msgid "Issue tracker"
+msgstr "Система отслеживания проблем"
+
+msgid "Picture details page"
+msgstr "Информация о деталях изображения"
+
+msgid "Picture info display position"
+msgstr "Информация об отображении позиции "
+
+msgid "Picture page display"
+msgstr "Показать страницу изображения"
+
+msgid "Thumbnail Link Target"
+msgstr "Thumbnail Link Target"
+
+msgid "Thumbnail page display"
+msgstr "Отображение эскизов страницы"
+
+msgid "On mobile devices only"
+msgstr "Только для мобильных устройств"
+
+msgid "Show basic EXIF metadata"
+msgstr "Показать основные метаданные EXIF"
+
+msgid "Show image caption"
+msgstr "Показать заголовок изображения"
+
+msgid "Tabs below the image"
+msgstr "Вкладка под изображением"
+
+msgid "directly in the navigation bar"
+msgstr "непосредственно в панели навигации"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "загружаются все изображения один за другим, при загрузке страницы (используйте осторожно!)"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "загружается изображение, как только Вы проведете над ним мышкой"
+
+msgid "lazyLoad method"
+msgstr "метод lazyLoad"
+
+msgid "milliseconds"
+msgstr "миллисекунды"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "Слайдшоу PhotoSwipe"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "Слайдшоу PhotoSwipe (только для мобильных устройств)"
+
+msgid "Site logo"
+msgstr "Логотип сайта"
+
+msgid "Social integration"
+msgstr "Интеграция с соцсетями"
+
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "HTML 5 canvas"
+msgstr "HTML 5 canvas"
+
+msgid "Bootstrap theme"
+msgstr "Тема Bootstrap "
+
+msgid "Bootstrap's default theme"
+msgstr "Тема по умолчанию"
+
+msgid "Bootswatch theme"
+msgstr "Тема Bootswatch "
+
+msgid "Category page display"
+msgstr "Отображение страницы категорий"
+
+msgid "Center mode"
+msgstr "Режим центрирования"
+
+msgid "Disabled"
+msgstr "Отключено"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Отображение логотипа сайта вместо обычного текста"
+
+msgid "Fullscreen"
+msgstr "Во весь экран"
+
+msgid "Discover"
+msgstr "Открыть"
+
+msgid "Grid view"
+msgstr "Просмотр в виде сетки"
+
+msgid "List view"
+msgstr "Просмотр в виде списка"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Использовать цветные разделители вместо иконок"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Тема для мобильных устройств основана на Bootstrap 4"
+
+msgid "Advanced"
+msgstr "Детально"
+
+msgid "Description display style"
+msgstr "Стиль отображения описания"
+
+msgid "Hero image"
+msgstr "Изображение героя"
+
+msgid "Simple"
+msgstr "Просто "
+
+msgid "Span the full viewport height"
+msgstr "Область просмотра охватывает всю высоту"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "6 колонок в области просмотра - не менее 1680 пикселей"
+
+msgid "center-aligned h5 heading"
+msgstr "центрированный заголовок"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "текст расширенного описания, выровненный по левому краю"
+
+msgid "Card grid below the image"
+msgstr "Сетка карты под изображением"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Отображение количества изображений в альбоме и под-альбомах"
+
+msgid "Full width layout"
+msgstr "Полная ширина макета"
+
+msgid "Integrate lower navbar"
+msgstr "Объединение с нижней панелью навигации"
+
+msgid "URL or releative path to the image"
+msgstr "URL-адрес или путь со слэшем к изображению"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Использовать всю ширину контейнеров, которые охватывают всю ширину окна просмотра"
+
+msgid "Appearance"
+msgstr "Внешний вид"
+
+msgid "Banner style"
+msgstr "Стиль баннера"
+
+msgid "Components"
+msgstr "Компоненты"
+
+msgid "Page header"
+msgstr "Заголовок страницы"
+
+msgid "Social Media Integration"
+msgstr "Интеграция с соцсетями"
+
+msgid "Use description rather than title for images"
+msgstr "Пользуйтесь описанием вместо заголовка для изображений"
+
+msgid "AutoPlay"
+msgstr "Автоплей"
+
+msgid "Close (Esc)"
+msgstr "Закрыть (Esc)"
+
+msgid "Next (arrow right)"
+msgstr "Следующее (стрелка вправо)"
+
+msgid "Picture details"
+msgstr "Детали изображения"
+
+msgid "Previous (arrow left)"
+msgstr "Предыдущее (стрелка влево)"
+
+msgid "Share"
+msgstr "Поделиться"
+
+msgid "Toggle fullscreen"
+msgstr "Перейти в полный экран"
+
+msgid "Zoom in/out"
+msgstr "Зум (приближение / отдаление)"
+

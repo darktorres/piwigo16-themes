@@ -1,0 +1,272 @@
+# Piwigo translation — fi_FI
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fi_FI\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "directly in the navigation bar"
+msgstr "suoraan navigointipalkissa"
+
+msgid "from"
+msgstr "lähteestä"
+
+msgid "lazyLoad method"
+msgstr "lazyLoad-menetelmä"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "Vasemmalle tasattu vapaateksti yksityiskohtaisille kuvauksille"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "Lataa kaikki kuvat peräkkäin sivun latautuessa (käytä varoen!)"
+
+msgid "milliseconds"
+msgstr "millisekuntia"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "lataa kuvan heti, kun siirryt siihen"
+
+msgid "Show image caption"
+msgstr "Näytä kuvan kuvateksti"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Sivupalkki (kuten Bootstrapin oletus)"
+
+msgid "Simple"
+msgstr "Yksinkertainen"
+
+msgid "Site logo"
+msgstr "Sivun logo"
+
+msgid "Social Media Integration"
+msgstr "Sosiaalisen median integrointi"
+
+msgid "Social integration"
+msgstr "Sosiaalisen median integrointi"
+
+msgid "Span the full viewport height"
+msgstr "Ulotu koko näkymäkorkeuteen"
+
+msgid "Tabs below the image"
+msgstr "Välilehdet kuvan alapuolella"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Polku kuvaan suhteessa Piwigo-asennuskansioon"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Tämä näyttää kategoriat media wells -tyylillä ja neliönmuotoisilla pienoiskuvilla, vastaavasti kuin smartpocket-mobiiliteema."
+
+msgid "Thumbnail Link Target"
+msgstr "Pienoiskuvan linkin kohde"
+
+msgid "Thumbnail page display"
+msgstr "Pienoiskuvien sivunäyttö"
+
+msgid "Toggle fullscreen"
+msgstr "Vaihda koko näyttö -tila"
+
+msgid "URL or releative path to the image"
+msgstr "Kuvan URL-osoite tai suhteellinen polku"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Käytä 6 saraketta näkymissä, joiden leveys on vähintään 1680 px"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Käytä värillisiä jakopainikkeita kuvakkeiden sijaan"
+
+msgid "Use description rather than title for images"
+msgstr "Käytä kuvien otsikon sijaan kuvausta"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Käytä täysleveitä säiliöitä, jotka ulottuvat koko näkymän leveydelle"
+
+msgid "Zoom in/out"
+msgstr "Lähennä / loitonna"
+
+msgid "center-aligned h5 heading"
+msgstr "Keskitetty h5-otsikko"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Jos havaitset ongelmia, ilmoitathan niistä osoitteeseen"
+
+msgid "Infinite looping"
+msgstr "Ääretön silmukka"
+
+msgid "Integrate lower navbar"
+msgstr "Integroi alempi navigointipalkki"
+
+msgid "Issue tracker"
+msgstr "Virheenseurantajärjestelmä"
+
+msgid "Link thumbnail to"
+msgstr "Linkitä pienoiskuva kohteeseen"
+
+msgid "List view"
+msgstr "Luettelonäkymä"
+
+msgid "Never"
+msgstr "Ei koskaan"
+
+msgid "Next (arrow right)"
+msgstr "Seuraava (nuoli oikealle)"
+
+msgid "On mobile devices only"
+msgstr "Vain mobiililaitteissa"
+
+msgid "Page header"
+msgstr "Sivun otsikko"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "PhotoSwipe-diaesitys"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "PhotoSwipe-diaesitys (Vain mobiililaitteissa)"
+
+msgid "Picture details"
+msgstr "Kuvan tiedot"
+
+msgid "Picture details page"
+msgstr "Kuvan tiedot -sivu"
+
+msgid "Picture info display position"
+msgstr "Kuvatietojen näyttöpaikka"
+
+msgid "Picture page display"
+msgstr "Kuvanäytön sivuasettelu"
+
+msgid "Previous (arrow left)"
+msgstr "Edellinen (nuoli vasemmalle)"
+
+msgid "Share"
+msgstr "Jaa"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Näytä jumbotron-banneri kategoriasivuilla."
+
+msgid "Show basic EXIF metadata"
+msgstr "Näytä perus-EXIF-metatiedot"
+
+msgid "Components"
+msgstr "Komponentit"
+
+msgid "Description display style"
+msgstr "Kuvauksen näyttötyyli"
+
+msgid "Disabled"
+msgstr "Poistettu käytöstä"
+
+msgid "Discover"
+msgstr "Tutustu"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Näytä sivuston logokuva pelkän tekstin sijaan"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Näytä kategoriat Bootstrapin media wells -tyylillä"
+
+msgid "Display category description in grid view"
+msgstr "Näytä kategorian kuvaus ruudukkonäkymässä"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Näytä kuvien määrä albumissa ja alialbumeissa"
+
+msgid "Display number of images in breadcrumb"
+msgstr "Näytä kuvien määrä navigointipolussa"
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Näytä valittu kuva keskellä. Toimii parhaiten, kun ääretön silmukka on käytössä."
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Ota käyttöön PhotoSwipe-koko näytön diaesitys. Poista käytöstä, jos haluat käyttää lisäosia, kuten Fotoramaa tai Piwigon oletusdiaesitystä."
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Ota käyttöön slick-karuselli pääkuvan alapuolella kuvasivulla"
+
+msgid "Enabled"
+msgstr "Käytössä"
+
+msgid "Endlessly scroll through album images"
+msgstr "Selaa albumin kuvia loputtomasti"
+
+msgid "For more information on metadata visit"
+msgstr "Lisätietoa metatiedoista saat osoitteesta"
+
+msgid "Full width layout"
+msgstr "Täysleveä asettelu"
+
+msgid "Fullscreen"
+msgstr "Kokonäyttö"
+
+msgid "Grid view"
+msgstr "Ruudukko-näkymä"
+
+msgid "HTML 5 canvas"
+msgstr "HTML5-canvas"
+
+msgid "Hero image"
+msgstr "Hero-kuva"
+
+msgid "A color theme from"
+msgstr "Väriteema lähteestä"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Mobiiliystävällinen teema, joka perustuu Bootstrap 4:ään"
+
+msgid "Advanced"
+msgstr "Lisäasetukset"
+
+msgid "Always"
+msgstr "Aina"
+
+msgid "Appearance"
+msgstr "Ulkonäkö"
+
+msgid "AutoPlay"
+msgstr "Automaattinen toisto"
+
+msgid "Autoplay interval"
+msgstr "Automaattisen toiston aikaväli"
+
+msgid "Banner style"
+msgstr "Bannerin tyyli"
+
+msgid "Basic"
+msgstr "Perus"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Bootstrap Darkroom -teeman mukautettu tumma väriteema"
+
+msgid "Bootstrap theme"
+msgstr "Bootstrap-teema"
+
+msgid "Bootstrap's default theme"
+msgstr "Bootstrapin oletusteema"
+
+msgid "Bootswatch theme"
+msgstr "Bootswatch-teema"
+
+msgid "Bug reports and feature requests"
+msgstr "Virheilmoitukset ja ominaisuustoiveet"
+
+msgid "By"
+msgstr "Tekijä:"
+
+msgid "Card grid below the image"
+msgstr "Korttiristikko kuvan alla"
+
+msgid "Category page display"
+msgstr "Kategoriasivun näyttö"
+
+msgid "Center mode"
+msgstr "Keskitystila"
+
+msgid "Close (Esc)"
+msgstr "Sulje (ESc)"
+
+msgid "Color theme"
+msgstr "Väriteema"
+

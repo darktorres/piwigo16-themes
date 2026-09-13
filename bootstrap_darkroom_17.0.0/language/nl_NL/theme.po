@@ -1,0 +1,272 @@
+# Piwigo translation — nl_NL
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl_NL\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Tabs below the image"
+msgstr "Tabs onder de foto"
+
+msgid "Thumbnail page display"
+msgstr "Miniatuur paginaweergave"
+
+msgid "directly in the navigation bar"
+msgstr "direct in de navigatiebalk"
+
+msgid "lazyLoad method"
+msgstr "lazyLoad methode"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "laadt alle foto's achter elkaar wanneer de pagina wordt geladen (voorzichtig gebruiken!)"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "zal de foto laden zodra je er naar toe schuift"
+
+msgid "For more information on metadata visit"
+msgstr "Voor meer informatie over metadata bezoek"
+
+msgid "HTML 5 canvas"
+msgstr "HTML 5 canvas"
+
+msgid "Infinite looping"
+msgstr "Oneindige loop"
+
+msgid "Link thumbnail to"
+msgstr "Link naar mini-afbeelding"
+
+msgid "On mobile devices only"
+msgstr "Alleen op mobiele apparaten"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "PhotoSwipe Diashow"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "Photoswipe Diashow (Alleen mobiele apparaten)"
+
+msgid "Picture details page"
+msgstr "Afbeelding-detailpagina"
+
+msgid "Picture info display position"
+msgstr "Positie van afbeeldinginformatie"
+
+msgid "Picture page display"
+msgstr "Afbeelding paginaweergave"
+
+msgid "A color theme from"
+msgstr "Een kleurenthema van"
+
+msgid "Autoplay interval"
+msgstr "Interval automatisch afspelen"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Bootstrap Darkroom aangepast donker kleurthema"
+
+msgid "Bootstrap theme"
+msgstr "Bootstrap thema"
+
+msgid "Bootstrap's default theme"
+msgstr "Bootstrap's standaard thema"
+
+msgid "Bootswatch theme"
+msgstr "Bootswatch thema"
+
+msgid "Bug reports and feature requests"
+msgstr "Bugrapporten en functieverzoeken"
+
+msgid "Category page display"
+msgstr "Categoriepagina weergeven"
+
+msgid "Color theme"
+msgstr "Kleurthema"
+
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Geef een websitelogo weer in plaats van tekst"
+
+msgid "Display category description in grid view"
+msgstr "Geef categorie-beschrijving weer in rasterweergave"
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Toon de geselecteerde foto in het midden. Dit werkt het beste met oneindige loop ingeschakeld."
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Schakel PhotoSwipe volle schermgrootte in. Uitschakelen als u liever plugins zoals Fotorama of Piwigo's standaard diashow wilt gebruiken."
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Schakel de slick carrousel onder de hoofd-afbeelding op de fotopagina in"
+
+msgid "Never"
+msgstr "Nooit"
+
+msgid "from"
+msgstr "van"
+
+msgid "milliseconds"
+msgstr "milliseconden"
+
+msgid "Always"
+msgstr "Altijd"
+
+msgid "By"
+msgstr "Door"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Het pad naar de foto, relatief ten opzichte van de Piwigo installatiemap"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Hierdoor worden categorieën weergegeven als media-bronnen met vierkante miniaturen, vergelijkbaar met het smartpocket mobiele thema."
+
+msgid "Thumbnail Link Target"
+msgstr "Miniatuur link-doel"
+
+msgid "Basic"
+msgstr "Basis"
+
+msgid "Center mode"
+msgstr "Midden-mode"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Categorieën weergeven als Bootstrap media-bronnen"
+
+msgid "Enabled"
+msgstr "Ingeschakeld"
+
+msgid "Endlessly scroll through album images"
+msgstr "Eindeloos bladeren door album-foto's"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Indien je problemen tegenkomt, rapporteer deze dan aan de"
+
+msgid "Issue tracker"
+msgstr "probleem-volger"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Toon een jumbotron banner op de categorie pagina's."
+
+msgid "Show basic EXIF metadata"
+msgstr "Toon basis EXIF metadata"
+
+msgid "Show image caption"
+msgstr "Toon foto-onderschrift"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Sidebar (zoals bij Bootstrap Default)"
+
+msgid "Site logo"
+msgstr "Logo van site"
+
+msgid "Social integration"
+msgstr "Sociale integratie"
+
+msgid "Fullscreen"
+msgstr "Volledig scherm"
+
+msgid "Grid view"
+msgstr "Raster-weergave"
+
+msgid "List view"
+msgstr "Lijst-weergave"
+
+msgid "center-aligned h5 heading"
+msgstr "centreer-ingestelde h5 koppen"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "links uitgelijnde vrije tekst voor geavanceerde beschrijvingen"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Een mobiel-gereed thema gebaseerd op Bootstrap 4"
+
+msgid "Advanced"
+msgstr "Gevorderd"
+
+msgid "Appearance"
+msgstr "Verschijningsvorm"
+
+msgid "Banner style"
+msgstr "Banner-stijl"
+
+msgid "Card grid below the image"
+msgstr "Kaartlijn onder de foto"
+
+msgid "Components"
+msgstr "Onderdelen"
+
+msgid "Description display style"
+msgstr "Beschrijving schermstijl"
+
+msgid "Discover"
+msgstr "Ontdek"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Toont aantal foto's in album en subalbums"
+
+msgid "Full width layout"
+msgstr "Volledige breedte lay-out"
+
+msgid "Hero image"
+msgstr "Helden foto"
+
+msgid "Integrate lower navbar"
+msgstr "Integreert de lagere navigatiebalk"
+
+msgid "Page header"
+msgstr "Kop van de pagina"
+
+msgid "Simple"
+msgstr "Eenvoudig"
+
+msgid "Social Media Integration"
+msgstr "Sociale integratie"
+
+msgid "Span the full viewport height"
+msgstr "Omlsuit de volledige kaderhoogte"
+
+msgid "URL or releative path to the image"
+msgstr "URL of bijbehorend pad naar de foto"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Gebruik 6 kolommen voor kaders >=1680 pixels"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Gebruik gekleurde deelknoppen i.p.v. iconen"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Gebruik volledige breedte containers die de totale breedte van het kader omsluiten"
+
+msgid "Use description rather than title for images"
+msgstr "Gebruik voor afbeeldingen de beschrijving in plaats van de titel "
+
+msgid "AutoPlay"
+msgstr "AutoPlay"
+
+msgid "Close (Esc)"
+msgstr "Sluit (Esc)"
+
+msgid "Next (arrow right)"
+msgstr "Volgende (rechts pijltje)"
+
+msgid "Picture details"
+msgstr "Afbeelding details"
+
+msgid "Previous (arrow left)"
+msgstr "Vorige (links pijltje)"
+
+msgid "Share"
+msgstr "Deel"
+
+msgid "Toggle fullscreen"
+msgstr "Schele volledig scherm in"
+
+msgid "Zoom in/out"
+msgstr "Zoem in/uit"
+
+msgid "Display number of images in breadcrumb"
+msgstr "Toon het aantal afbeeldingen in kruimelspoor"
+

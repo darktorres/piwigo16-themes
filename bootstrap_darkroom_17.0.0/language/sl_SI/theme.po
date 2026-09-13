@@ -1,0 +1,272 @@
+# Piwigo translation — sl_SI
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sl_SI\n"
+"Plural-Forms: nplurals=4; plural=(n % 100 == 1 ? 0 : n % 100 == 2 ? 1 : (n % 100 == 3 || n % 100 == 4) ? 2 : 3);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Color theme"
+msgstr "Barvna tema"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Namesto ikon uporabite barvne gumbe za skupno rabo"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Uporabite 6 stolpcev za vidna polja >= 1680px"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "levo poravnano prosto besedilo za napredne opise"
+
+msgid "center-aligned h5 heading"
+msgstr "sredinsko poravnani naslov h5"
+
+msgid "Simple"
+msgstr "Enostavno"
+
+msgid "Description display style"
+msgstr "Opis slog prikaza"
+
+msgid "Span the full viewport height"
+msgstr "Razširite celotno višino vidnega polja"
+
+msgid "Hero image"
+msgstr "Hero slika"
+
+msgid "Integrate lower navbar"
+msgstr "Integrirajte spodnjo navigacijsko vrstico"
+
+msgid "URL or releative path to the image"
+msgstr "URL ali ustrezna pot do slike"
+
+msgid "Page header"
+msgstr "Glava strani"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Prikaži število slik v albumu in podalbumih"
+
+msgid "Card grid below the image"
+msgstr "Mreža kartic pod sliko"
+
+msgid "Components"
+msgstr "Komponente"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Uporabite vsebnike polne širine, ki pokrivajo celotno širino prikaznega polja"
+
+msgid "Discover"
+msgstr "Odkrij"
+
+msgid "Full width layout"
+msgstr "Postavitev celotne širine"
+
+msgid "List view"
+msgstr "Pogled seznama"
+
+msgid "Grid view"
+msgstr "Mrežni pogled"
+
+msgid "Fullscreen"
+msgstr "Celozaslonsko"
+
+msgid "Display category description in grid view"
+msgstr "Prikaži opis kategorije v mrežnem pogledu"
+
+msgid "Issue tracker"
+msgstr "Sledilnik težav"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Če najdete težave, jih prijavite na"
+
+msgid "HTML 5 canvas"
+msgstr "HTML 5 platno"
+
+msgid "Social Media Integration"
+msgstr "Družbeno vključevanje"
+
+msgid "Social integration"
+msgstr "Družbeno vključevanje"
+
+msgid "directly in the navigation bar"
+msgstr "neposredno v navigacijski vrstici"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Pot do slike glede na vašo namestitveno mapo Piwigo"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Prikažite sliko logotipa spletnega mesta namesto golega besedila"
+
+msgid "Site logo"
+msgstr "Logotip spletnega mesta"
+
+msgid "Use description rather than title for images"
+msgstr "Za slike uporabite opis namesto naslova"
+
+msgid "Show image caption"
+msgstr "Pokaži napis slike"
+
+msgid "Thumbnail page display"
+msgstr "Prikaz strani s sličicami"
+
+msgid "For more information on metadata visit"
+msgstr "Za več informacij o metapodatkih obiščite"
+
+msgid "Show basic EXIF metadata"
+msgstr "Pokaži osnovne EXIF metapodatke"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Tako bodo kategorije prikazane kot medijski vodnjaki s kvadratnimi sličicami, podobno kot v mobilni temi smartpocket."
+
+msgid "On mobile devices only"
+msgstr "Samo na mobilnih napravah"
+
+msgid "Never"
+msgstr "Nikoli"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Prikaži kategorije Bootstrap kot medijske vodnjake"
+
+msgid "Category page display"
+msgstr "Prikaz strani kategorije"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "PhotoSwipe diaprojekcija (samo mobilne naprave)"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "PhotoSwipe diaprojekcija"
+
+msgid "Picture details page"
+msgstr "Stran s podrobnostmi o sliki"
+
+msgid "Link thumbnail to"
+msgstr "Povezava s sličico na"
+
+msgid "Thumbnail Link Target"
+msgstr "Ciljna povezava sličic"
+
+msgid "Picture info display position"
+msgstr "Položaj prikaza informacij o sliki"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Stranska vrstica (na primer Bootstrap privzeta)"
+
+msgid "Tabs below the image"
+msgstr "Zavihki pod sliko"
+
+msgid "Picture page display"
+msgstr "Prikaz strani s sliko"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Pokaži jumbotron pasico na straneh kategorij."
+
+msgid "milliseconds"
+msgstr "milisekundah"
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Omogoči celozaslonsko diaprojekcijo PhotoSwipe. Onemogoči, če raje uporabljate vtičnike, kot sta Fotorama ali privzeta diaprojekcija Piwigo."
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Na sredini prikaže trenutno izbrano sliko. Najbolje deluje, če je omogočeno neskončno zaporedno delovanje."
+
+msgid "Center mode"
+msgstr "Sredinski način"
+
+msgid "Endlessly scroll through album images"
+msgstr "Neskončno se pomikajte po slikah albuma"
+
+msgid "Infinite looping"
+msgstr "Neskončno zaporedno delovanje"
+
+msgid "from"
+msgstr "od"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "naloži vse slike eno za drugo, ko se stran naloži (uporabljajte previdno!)"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "bo naložil sliko takoj, ko zdrsnete nanjo"
+
+msgid "lazyLoad method"
+msgstr "metoda lazyLoad (lenobnega nalaganja)"
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Omogočite vitek vrtiljak pod glavno sliko na strani s slikami"
+
+msgid "Disabled"
+msgstr "Onemogočeno"
+
+msgid "Enabled"
+msgstr "Omogočeno"
+
+msgid "Bug reports and feature requests"
+msgstr "Poročila o napakah in zahteve za funkcije"
+
+msgid "Bootswatch theme"
+msgstr "Bootswatch tema"
+
+msgid "Bootstrap's default theme"
+msgstr "Privzeta tema Bootstrap-a"
+
+msgid "Bootstrap theme"
+msgstr "Bootstrap tema"
+
+msgid "By"
+msgstr "Od"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Tema temne barve po meri Bootstrap Darkroom"
+
+msgid "Basic"
+msgstr "Osnovni"
+
+msgid "Banner style"
+msgstr "Slog pasice"
+
+msgid "Autoplay interval"
+msgstr "Interval samodejnega predvajanja"
+
+msgid "Appearance"
+msgstr "Videz"
+
+msgid "Always"
+msgstr "Vedno"
+
+msgid "Advanced"
+msgstr "Napredno"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Tema, pripravljena za mobilne naprave, ki temelji na Bootstrap 4"
+
+msgid "A color theme from"
+msgstr "Barvna tema iz"
+
+msgid "AutoPlay"
+msgstr "Samodejno predvajanje"
+
+msgid "Close (Esc)"
+msgstr "Zapri (Esc)"
+
+msgid "Next (arrow right)"
+msgstr "Naprej (puščica desno)"
+
+msgid "Picture details"
+msgstr "Podrobnosti slike"
+
+msgid "Previous (arrow left)"
+msgstr "Nazaj (puščica levo)"
+
+msgid "Share"
+msgstr "Delite"
+
+msgid "Toggle fullscreen"
+msgstr "Preklop na celozaslonski način"
+
+msgid "Zoom in/out"
+msgstr "Povečanje/pomanjšanje"
+
+msgid "Display number of images in breadcrumb"
+msgstr "Prikaz števila slik v drobtinah"
+

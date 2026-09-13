@@ -1,0 +1,272 @@
+# Piwigo translation — el_GR
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: el_GR\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Προσαρμοσμένο σκούρο χρώμα θέματος του Bootstrap Darkroom"
+
+msgid "Basic"
+msgstr "Βασικό"
+
+msgid "Autoplay interval"
+msgstr "Διάστημα Αυτόματης Αναπαραγωγής"
+
+msgid "Always"
+msgstr "Πάντα"
+
+msgid "A color theme from"
+msgstr "Ένα θέμα χρωμάτων από"
+
+msgid "Endlessly scroll through album images"
+msgstr "Περιηγηθείτε ατελείωτα στις εικόνες άλμπουμ"
+
+msgid "Enabled"
+msgstr "Ενεργοποιημένο"
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Ενεργοποιήστε το κυλινδρικό καρουσέλ κάτω από την κύρια εικόνα στη σελίδα της εικόνας"
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Ενεργοποιήστε την προβολή παρουσίασης πλήρους οθόνης PhotoSwipe. Απενεργοποιήστε εάν προτιμάτε να χρησιμοποιείτε πρόσθετα όπως το Fotorama ή το προεπιλεγμένο slideshow του Piwigo."
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Εμφάνιση της τρέχουσας επιλεγμένης εικόνας στη μέση. Λειτουργεί καλύτερα με ενεργοποιημένο το άπειρο looping."
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Εμφάνιση κατηγοριών ως πηγάδια πολυμέσων Bootstrap"
+
+msgid "Display category description in grid view"
+msgstr "Εμφάνιση κατηγορίας εμφάνισης σε προβολή πλέγματος"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Εμφανίστε μια εικόνα λογότυπου ιστότοπου αντί για απλό κείμενο"
+
+msgid "Disabled"
+msgstr "Απενεργοποιημένο"
+
+msgid "Color theme"
+msgstr "Χρώμα θέματος"
+
+msgid "Center mode"
+msgstr "Κεντρική λειτουργία"
+
+msgid "Category page display"
+msgstr "Εμφάνιση κατηγορίας σελίδας"
+
+msgid "By"
+msgstr "Από"
+
+msgid "Bug reports and feature requests"
+msgstr "Αναφορές σφαλμάτων και αιτήματα λειτουργιών"
+
+msgid "Bootswatch theme"
+msgstr "Θέμα Bootswatch"
+
+msgid "Bootstrap's default theme"
+msgstr "Το προεπιλεγμένο θέμα του Bootstrap"
+
+msgid "Bootstrap theme"
+msgstr "Θέμα Bootstrap"
+
+msgid "Banner style"
+msgstr "Τύπος Banner"
+
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+msgid "Advanced"
+msgstr "Προχωρημένα"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Ένα θέμα φιλικό για κινητά βασισμένο στο Bootstrap 4"
+
+msgid "Fullscreen"
+msgstr "Πλήρης οθόνη"
+
+msgid "Full width layout"
+msgstr "Διαμόρφωση πλήρους πλάτους"
+
+msgid "For more information on metadata visit"
+msgstr "Για περισσότερες πληροφορίες σχετικά με τα μεταδεδομένα επισκεφτείτε"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Εμφανίζει τον αριθμό των εικόνων σε λεύκωμα και υπολεύκωμα"
+
+msgid "Discover"
+msgstr "Ανακαλύψτε"
+
+msgid "Description display style"
+msgstr "Περιγραφή στυλ εμφάνισης"
+
+msgid "Components"
+msgstr "Στοιχεία"
+
+msgid "Card grid below the image"
+msgstr "Πλέγμα κάρτας κάτω από την εικόνα"
+
+msgid "Integrate lower navbar"
+msgstr "Ενσωματώστε τη χαμηλότερη γραμμή πλοήγησης"
+
+msgid "Infinite looping"
+msgstr "άπειρο looping"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Εάν διαπιστώσετε τυχόν προβλήματα, παρακαλούμε να τα αναφέρετε στο"
+
+msgid "Hero image"
+msgstr "Hero image"
+
+msgid "HTML 5 canvas"
+msgstr "HTML 5 canvas"
+
+msgid "Grid view"
+msgstr "Grid view"
+
+msgid "Show image caption"
+msgstr "Εμφάνιση υπότιτλου εικόνας"
+
+msgid "Show basic EXIF metadata"
+msgstr "Εμφάνιση βασικών μεταδεδομένων EXIF"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Εμφανίστε ένα banner jumbotron στις σελίδες της κατηγορίας."
+
+msgid "Picture page display"
+msgstr "Εμφάνιση της σελίδας εικόνας"
+
+msgid "Picture info display position"
+msgstr "Θέση απεικόνισης πληροφοριών εικόνας"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "Photoshow Slideshow (Μόνο για κινητές συσκευές)"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "PhotoSwipe Slideshow"
+
+msgid "Picture details page"
+msgstr "Σελίδα λεπτομερειών εικόνας"
+
+msgid "Page header"
+msgstr "Κεφαλίδα σελίδας"
+
+msgid "On mobile devices only"
+msgstr "Μόνο για κινητές συσκευές"
+
+msgid "Never"
+msgstr "Ποτέ"
+
+msgid "List view"
+msgstr "Προβολή λίστας"
+
+msgid "Link thumbnail to"
+msgstr "Σύνδεσμος μικρογραφίες για "
+
+msgid "Issue tracker"
+msgstr "Πρόγραμμα παρακολούθησης θεμάτων"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "θα φορτώσει την εικόνα μόλις την σύρετε προς αυτό"
+
+msgid "milliseconds"
+msgstr "χιλιοστά του δευτερολέπτου"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "φορτώνει όλες τις εικόνες το ένα μετά το άλλο όταν φορτώνεται η σελίδα (χρησιμοποιήστε το με προσοχή!)"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "αριστερή στοίχηση ελεύθερου κειμένου για προηγμένες περιγραφές"
+
+msgid "lazyLoad method"
+msgstr "μέθοδος lazyLoad"
+
+msgid "from"
+msgstr "από"
+
+msgid "directly in the navigation bar"
+msgstr "απευθείας στη γραμμή πλοήγησης"
+
+msgid "center-aligned h5 heading"
+msgstr "κεντρική στοίχιση για την h5 επικεφαλίδα"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Χρησιμοποιήστε δοχεία πλήρους πλάτους που καλύπτουν ολόκληρο το πλάτος της viewport"
+
+msgid "Use description rather than title for images"
+msgstr "Χρησιμοποιήστε περιγραφή και όχι τίτλο για εικόνες"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Χρησιμοποιήστε χρωματιστά κουμπιά κοινής χρήσης αντί για εικονίδια"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Χρησιμοποιήστε 6 στήλες για viewports >= 1680px"
+
+msgid "URL or releative path to the image"
+msgstr "Διεύθυνση URL ή σχετική διαδρομή προς την εικόνα"
+
+msgid "Thumbnail page display"
+msgstr "Εμφάνιση σελίδας μικρογραφιών"
+
+msgid "Thumbnail Link Target"
+msgstr "Στόχος συνδέσμου μικρογραφιών"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Αυτό θα εμφανίσει κατηγορίες ως πηγάδια πολυμέσων με τετράγωνες μικρογραφίες, παρόμοια με το θέμα για φορητές συσκευές smartpocket."
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Η διαδρομή προς την εικόνα, σε σχέση με το φάκελο εγκατάστασης του Piwigo"
+
+msgid "Tabs below the image"
+msgstr "Καρτέλες κάτω από την εικόνα"
+
+msgid "Span the full viewport height"
+msgstr "Καλύπτουν όλο το ύψος του παραθύρου προβολής"
+
+msgid "Social integration"
+msgstr "Ενσωμάτωση Κοινωνικών Δικτύων"
+
+msgid "Social Media Integration"
+msgstr "Ενσωμάτωση Κοινωνικών Δικτύων"
+
+msgid "Site logo"
+msgstr "Λογότυπο ιστότοπου"
+
+msgid "Simple"
+msgstr "Απλό"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Πλευρική γραμμή (όπως προεπιλογή Bootstrap)"
+
+msgid "Zoom in/out"
+msgstr "Μεγέθυνση/σμίκρυνση"
+
+msgid "Toggle fullscreen"
+msgstr "Εναλλαγή πλήρους οθόνης"
+
+msgid "Share"
+msgstr "Κοινοποίηση"
+
+msgid "Previous (arrow left)"
+msgstr "Προηγούμενο (βέλος αριστερά)"
+
+msgid "Picture details"
+msgstr "Λεπτομέρειες εικόνας"
+
+msgid "Next (arrow right)"
+msgstr "Επόμενο (βέλος δεξιά)"
+
+msgid "Close (Esc)"
+msgstr "Κλείσιμο (Esc)"
+
+msgid "AutoPlay"
+msgstr "Αυτόματη αναπαραγωγή"
+
+msgid "Display number of images in breadcrumb"
+msgstr "Δείξε τον αριθμό των φωτογραφιών στην δυναμική περιήγηση"
+

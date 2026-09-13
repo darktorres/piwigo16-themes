@@ -1,0 +1,272 @@
+# Piwigo translation — sv_SE
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv_SE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Enabled"
+msgstr "Aktiverad"
+
+msgid "Endlessly scroll through album images"
+msgstr "Oändlig bläddring genom albumets bilder"
+
+msgid "For more information on metadata visit"
+msgstr "För mer information om metadata besök"
+
+msgid "Infinite looping"
+msgstr "Oändlig repetition"
+
+msgid "Link thumbnail to"
+msgstr "Länka miniatyrbild till"
+
+msgid "Never"
+msgstr "Aldrig"
+
+msgid "A color theme from"
+msgstr "Ett färgtema från"
+
+msgid "Always"
+msgstr "Alltid "
+
+msgid "Basic"
+msgstr "Grundläggande"
+
+msgid "Bug reports and feature requests"
+msgstr "Felrapporter och önskemål"
+
+msgid "By"
+msgstr "Från"
+
+msgid "Color theme"
+msgstr "Färgtema"
+
+msgid "Disabled"
+msgstr "Avstängd"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Visa logo istället för text "
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Visa den valda bilden i mitten. Fungerar bäst med oändlig repetition aktiverad."
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Aktivera PhotoSwipe fullskärmsbildspel. Stäng av om du föredrar insticksmoduler som Fotorama eller Piwigos standard bildspel"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Visa en jumbotronbanderoll på kategorisidor."
+
+msgid "Show basic EXIF metadata"
+msgstr "Visa grundläggande EXIF metadata"
+
+msgid "Show image caption"
+msgstr "Visa bildrubrik"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Sidofält (som Bootstrap standard)"
+
+msgid "Site logo"
+msgstr "Webbplatslogga"
+
+msgid "Social integration"
+msgstr "Social integration"
+
+msgid "Tabs below the image"
+msgstr "Flikar under bilden"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Sökvägen till bilden, i förhållande till din Piwigo installations mapp"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Detta kommer att visa kategorier som mediakällor med kvadratiska miniatyrbilder, liknande smartpocket mobile temat."
+
+msgid "Thumbnail Link Target"
+msgstr "Mål för miniatyrlänkar"
+
+msgid "Thumbnail page display"
+msgstr "Miniatyrsidovisning"
+
+msgid "directly in the navigation bar"
+msgstr "direkt i navigationsfältet"
+
+msgid "from"
+msgstr "från"
+
+msgid "lazyLoad method"
+msgstr "lazyload metod"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "laddar alla bilder efter varandra när sidan laddas (använd försiktigt!)"
+
+msgid "milliseconds"
+msgstr "millisekunder"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "kommer att ladda bilden så fort du glider över till den"
+
+msgid "Picture page display"
+msgstr "Bildsidevisning"
+
+msgid "Autoplay interval"
+msgstr "Autospelsintervall"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Bootstrap Darkroom's anpassade mörka färgtema"
+
+msgid "Bootstrap theme"
+msgstr "Bootstraptema"
+
+msgid "Bootstrap's default theme"
+msgstr "Bootstrap's standardtema"
+
+msgid "Bootswatch theme"
+msgstr "Bootswatchtema"
+
+msgid "Category page display"
+msgstr "Kategorisidans visning"
+
+msgid "Center mode"
+msgstr "Center-läge"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Visa kategorier som Bootstrapmediakällor"
+
+msgid "Display category description in grid view"
+msgstr "Vias kategoribeskrivning i rutnätsvy"
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Aktivera den smarta karusellen under huvudbilden på bildsidan"
+
+msgid "HTML 5 canvas"
+msgstr "HTML 5 canvas"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Om du hittar några problem, rapportera dem till"
+
+msgid "Issue tracker"
+msgstr "Problemspåraren"
+
+msgid "On mobile devices only"
+msgstr "Bara på mobila enheter"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "PhotoSwipe-bildspel"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "Photoswipe-bildspel (bara på mobila enheter)"
+
+msgid "Picture details page"
+msgstr "Bilddetaljsida"
+
+msgid "Picture info display position"
+msgstr "Position för bildinfovisning"
+
+msgid "Appearance"
+msgstr "Utseende"
+
+msgid "Banner style"
+msgstr "Banderrollstil"
+
+msgid "Card grid below the image"
+msgstr "Kortnät under bilden"
+
+msgid "Components"
+msgstr "Komponenter"
+
+msgid "Discover"
+msgstr "Upptäck"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Visa antal bilder i album och underalbum"
+
+msgid "Full width layout"
+msgstr "Fullbreddslayout"
+
+msgid "Fullscreen"
+msgstr "Fullskärm"
+
+msgid "Grid view"
+msgstr "Rutnätsvy"
+
+msgid "Integrate lower navbar"
+msgstr "Integrera nedre navigeringsfältet "
+
+msgid "List view"
+msgstr "Listvy"
+
+msgid "Page header"
+msgstr "Sidhuvud"
+
+msgid "Social Media Integration"
+msgstr "Social integration"
+
+msgid "URL or releative path to the image"
+msgstr "URL eller relativ sökväg till bild"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Använd fullbreddbehållare som sträcker sig över hela bredden av visningsporten"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "Vänsterjusterad fritext för avancerad beskrivning"
+
+msgid "center-aligned h5 heading"
+msgstr "Centrerad h5-rubrik"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Använd färgade dela-knappar istället för ikoner"
+
+msgid "Span the full viewport height"
+msgstr "Använd hela visningsområdeshöjden"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Använd sex kolumner för visningsområde >=1680px"
+
+msgid "Simple"
+msgstr "Enkel"
+
+msgid "Hero image"
+msgstr "Hjälteimage"
+
+msgid "Description display style"
+msgstr "Visningsstil för beskrivning"
+
+msgid "Advanced"
+msgstr "Avancerat"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Ett mobilvinklat tema baserat på Bootstrap 4"
+
+msgid "Use description rather than title for images"
+msgstr "Använd beskrivningen hellre än titeln för foton"
+
+msgid "AutoPlay"
+msgstr "Spela automatiskt"
+
+msgid "Close (Esc)"
+msgstr "Stäng (Esc)"
+
+msgid "Next (arrow right)"
+msgstr "Nästa (pil höger)"
+
+msgid "Picture details"
+msgstr "Bilddetaljer"
+
+msgid "Previous (arrow left)"
+msgstr "Föregående (pil vänster)"
+
+msgid "Share"
+msgstr "Dela"
+
+msgid "Toggle fullscreen"
+msgstr "Växla helskärm"
+
+msgid "Zoom in/out"
+msgstr "Zooma in/ut"
+
+msgid "Display number of images in breadcrumb"
+msgstr "Visa antalet bilder i brödsmula"
+

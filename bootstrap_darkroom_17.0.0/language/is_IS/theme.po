@@ -1,0 +1,272 @@
+# Piwigo translation — is_IS
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: is_IS\n"
+"Plural-Forms: nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Span the full viewport height"
+msgstr "Spanna alla hæð útsýnisgáttarinnar"
+
+msgid "Tabs below the image"
+msgstr "Flipar fyrir neðan myndina"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Slóðin að myndinni, miðað við þína Piwigo uppsetningarmöppu"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Þetta mun birta flokka sem gagnabrunn með ferningasmámyndum, svipað og smartpocket farsímaþemað."
+
+msgid "Thumbnail Link Target"
+msgstr "Tengill fyrir smámyndir"
+
+msgid "Thumbnail page display"
+msgstr "Birting smámyndasíðu"
+
+msgid "URL or releative path to the image"
+msgstr "Vefslóð eða tilvísunarslóð að myndinni"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Notaðu 6 dálka fyrir útsýnisgáttir >= 1680px"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Notaðu litaða deilingarhnappa í stað tákna"
+
+msgid "Use description rather than title for images"
+msgstr "Notaðu lýsingu frekar en titil fyrir myndir"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Notaðu vefsíðu í fullri breidd sem spannar alla breidd vefskoðarans"
+
+msgid "center-aligned h5 heading"
+msgstr "miðstillt h5 fyrirsögn"
+
+msgid "directly in the navigation bar"
+msgstr "beint á leiðsögustikunni"
+
+msgid "from"
+msgstr "frá"
+
+msgid "lazyLoad method"
+msgstr "lazyLoad aðferð"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "vinstrijafnaður frjáls texti fyrir ítarlegar lýsingar"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "hleður öllum myndum hverri á eftir annarri þegar síðan hleðst (notið varlega!)"
+
+msgid "milliseconds"
+msgstr "millisekúndur"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "mun hlaða myndinni um leið og þú rennir að henni"
+
+msgid "Issue tracker"
+msgstr "Vandamálarakning"
+
+msgid "Link thumbnail to"
+msgstr "Tengdu smámynd við"
+
+msgid "List view"
+msgstr "Listasýn"
+
+msgid "Never"
+msgstr "Aldrei"
+
+msgid "On mobile devices only"
+msgstr "Aðeins í farsímum"
+
+msgid "Page header"
+msgstr "Síðuhaus"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "PhotoSwipe Skyggnusýning"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "Photoswipe Skyggnusýning (aðeins fyrir farsíma)"
+
+msgid "Picture details page"
+msgstr "Myndaupplýsingasíða"
+
+msgid "Picture info display position"
+msgstr "Birtingarstaða myndupplýsinga"
+
+msgid "Picture page display"
+msgstr "Birting myndasíðu"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Sýndu jumbotron borða á flokkasíðunum."
+
+msgid "Show basic EXIF metadata"
+msgstr "Sýndu grunn EXIF lýsigögn"
+
+msgid "Show image caption"
+msgstr "Sýndu myndatexta"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Hliðarstika (eins og Bootstrap Sjálfgefið)"
+
+msgid "Simple"
+msgstr "Einfalt"
+
+msgid "Site logo"
+msgstr "Vefsíðulógó"
+
+msgid "Social Media Integration"
+msgstr "Samfélags Samþætting"
+
+msgid "Social integration"
+msgstr "Samfélags samþætting"
+
+msgid "Disabled"
+msgstr "Afvirkjað"
+
+msgid "Discover"
+msgstr "Skoða"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Birtu lógómynd vefsíðunnar í stað venjulegs texta"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Birta flokka sem Bootstrap gagnabrunna"
+
+msgid "Display category description in grid view"
+msgstr "Birta flokkalýsingu í töfluyfirliti"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Birta fjölda mynda í albúmi og undiralbúmum"
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Sýndu myndina sem er valin í miðjunni. Virkar best með óendanlega lykkju virka."
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Virkjaðu PhotoSwipe skyggnusýningu á öllum skjánum. Slökktu ef þú vilt frekar nota viðbætur eins og Fotorama eða sjálfgefna myndasýningu Piwigo."
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Virkjaðu klóku hringekjuna fyrir neðan aðalmyndina á myndasíðunni"
+
+msgid "Enabled"
+msgstr "Virkjað"
+
+msgid "Endlessly scroll through album images"
+msgstr "Skrunaðu endalaust í gegnum albúmmyndir"
+
+msgid "For more information on metadata visit"
+msgstr "Fyrir frekari upplýsingar um lýsigögn heimsóttu"
+
+msgid "Full width layout"
+msgstr "Skipulag í fullri breidd"
+
+msgid "Fullscreen"
+msgstr "Fullskjár"
+
+msgid "Grid view"
+msgstr "Töflusýn"
+
+msgid "HTML 5 canvas"
+msgstr "HTML 5 strigi"
+
+msgid "Hero image"
+msgstr "Auðkennismynd"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Ef þú finnur einhver vandamál, vinsamlegast tilkynntu þau til"
+
+msgid "Infinite looping"
+msgstr "Óendanleg lykkja"
+
+msgid "Integrate lower navbar"
+msgstr "Samþættu neðri leiðsögustiku"
+
+msgid "A color theme from"
+msgstr "Litaþema frá"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Farsímatilbúið þema byggt á Bootstrap 4"
+
+msgid "Advanced"
+msgstr "Ítarlegri"
+
+msgid "Always"
+msgstr "Alltaf"
+
+msgid "Appearance"
+msgstr "Útlit"
+
+msgid "Autoplay interval"
+msgstr "Sjálfspilunarbil"
+
+msgid "Banner style"
+msgstr "Borðastíll"
+
+msgid "Basic"
+msgstr "Grunnþema"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Sérsniðið dökkt litaþema Bootstrap Darkroom"
+
+msgid "Bootstrap theme"
+msgstr "Bootstrap þema"
+
+msgid "Bootstrap's default theme"
+msgstr "Bootstrap sjálfgefið þema"
+
+msgid "Bootswatch theme"
+msgstr "Bootwatch þema"
+
+msgid "Bug reports and feature requests"
+msgstr "Villuskýrslur og eiginleikabeiðnir"
+
+msgid "By"
+msgstr "Eftir"
+
+msgid "Card grid below the image"
+msgstr "Kortatöflu fyrir neðan myndina"
+
+msgid "Category page display"
+msgstr "Birting flokkasíðu"
+
+msgid "Center mode"
+msgstr "Miðjuhamur"
+
+msgid "Color theme"
+msgstr "Litaþema"
+
+msgid "Components"
+msgstr "Einingar"
+
+msgid "Description display style"
+msgstr "Birtingarstíll lýsingar"
+
+msgid "AutoPlay"
+msgstr "Sjálfvirk spilun"
+
+msgid "Close (Esc)"
+msgstr "Loka (Esc)"
+
+msgid "Next (arrow right)"
+msgstr "Næsta (ör til hægri)"
+
+msgid "Picture details"
+msgstr "Upplýsingar um mynd"
+
+msgid "Previous (arrow left)"
+msgstr "Fyrri (ör til vinstri)"
+
+msgid "Share"
+msgstr "Deila"
+
+msgid "Toggle fullscreen"
+msgstr "Skipta í/úr fullskjá"
+
+msgid "Zoom in/out"
+msgstr "Þysja inn/út"
+
+msgid "Display number of images in breadcrumb"
+msgstr "Birta fjölda mynda í slóð"
+

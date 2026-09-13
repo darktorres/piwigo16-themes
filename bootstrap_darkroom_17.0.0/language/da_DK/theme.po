@@ -1,0 +1,272 @@
+# Piwigo translation — da_DK
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: da_DK\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Show basic EXIF metadata"
+msgstr "Vis basale EXIF-metadata"
+
+msgid "Show image caption"
+msgstr "Vis billedoverskrift"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Sidebar (som Bootstrap Default)"
+
+msgid "Site logo"
+msgstr "Webstedslogo"
+
+msgid "Social integration"
+msgstr "Social integration"
+
+msgid "Tabs below the image"
+msgstr "Faner under billedet"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Stien til billedet, relativ til den mappe din Piwigo er installeret i"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Dette vil vise albummer som mediekilder med kvadratiske miniaturebilleder, svarende til mobiltemaet smartpocket."
+
+msgid "Thumbnail Link Target"
+msgstr "Mål for miniaturebilledlink"
+
+msgid "Thumbnail page display"
+msgstr "Vis miniaturebilledside"
+
+msgid "directly in the navigation bar"
+msgstr "direkte i navigeringsbjælken"
+
+msgid "from"
+msgstr "fra"
+
+msgid "lazyLoad method"
+msgstr "Doven indlæsning-metode"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "indlæser alle billeder et efter et, når siden indlæses (benyt med omtanke!)"
+
+msgid "milliseconds"
+msgstr "millisekunder"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "indlæser billedet så snart du skifter til det"
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Aktiver den flotte karrusel under hovedbilledet på billedsiden"
+
+msgid "Enabled"
+msgstr "Aktiveret"
+
+msgid "Endlessly scroll through album images"
+msgstr "Rul endeløst gennem albumbilleder"
+
+msgid "For more information on metadata visit"
+msgstr "For flere oplysninger om metadata, besøg"
+
+msgid "HTML 5 canvas"
+msgstr "HTML 5-lærred"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Hvis du opdager problemer, så rapporter dem til "
+
+msgid "Infinite looping"
+msgstr "Uendelig løkke"
+
+msgid "Issue tracker"
+msgstr "Fejlsporing"
+
+msgid "Link thumbnail to"
+msgstr "Link miniaturebilleder til"
+
+msgid "Never"
+msgstr "Aldrig"
+
+msgid "On mobile devices only"
+msgstr "Kun på mobile enheder"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "PhotoSwipe Slideshow"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "PhotoSwipe Slideshow (kun mobile enheder)"
+
+msgid "Picture details page"
+msgstr "Billeddetaljeside"
+
+msgid "Picture info display position"
+msgstr "Position for visning af billedoplysninger"
+
+msgid "Picture page display"
+msgstr "Visning af billedside"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Vis et jumbotronbanner på albumsider."
+
+msgid "Always"
+msgstr "Altid"
+
+msgid "Autoplay interval"
+msgstr "Autoafspilningsinterval"
+
+msgid "Basic"
+msgstr "Basal"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Bootstrap Darkrooms skræddersyede farvetema"
+
+msgid "Bootstrap theme"
+msgstr "Bootstrap-tema"
+
+msgid "Bootstrap's default theme"
+msgstr "Bootstraps standardtema"
+
+msgid "Bootswatch theme"
+msgstr "Bootswatch-tema"
+
+msgid "Bug reports and feature requests"
+msgstr "Fejlrapporter og udvidelsesønsker"
+
+msgid "By"
+msgstr "Af"
+
+msgid "Category page display"
+msgstr "Visning af albumside"
+
+msgid "Center mode"
+msgstr "Centreret tilstand"
+
+msgid "Color theme"
+msgstr "Farvetema"
+
+msgid "Disabled"
+msgstr "Deaktiveret"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Vis et webstedslogo i stedet for simpel tekst"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Vis albummer som Bootstrap-mediekilder"
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Vis det aktuelt valgte billede i midten. Fungerer bedst når uendelig løkke er aktiveret."
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Aktiver PhotoSwipe-fuldskærmsslideshow. Deaktiver hvis du foretrækker at anvende plugins så som Fotorama eller Piwigos standardslideshow."
+
+msgid "A color theme from"
+msgstr "Et farvetema fra"
+
+msgid "Display category description in grid view"
+msgstr "Vis albumbeskrivelse i gittervisning"
+
+msgid "Fullscreen"
+msgstr "Hele skærmen"
+
+msgid "Grid view"
+msgstr "Gittervisning"
+
+msgid "List view"
+msgstr "Listevisning"
+
+msgid "Discover"
+msgstr "Opdag"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Vis antal billeder i album og underalbummer"
+
+msgid "Card grid below the image"
+msgstr "Kortgitter under billedet"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Anvender containere i fuld bredde; de benytter viewport'ens totale bredde"
+
+msgid "Social Media Integration"
+msgstr "Social integration"
+
+msgid "Full width layout"
+msgstr "Layout i fuld bredde"
+
+msgid "Appearance"
+msgstr "Udseende"
+
+msgid "Components"
+msgstr "Komponenter"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Et mobilparat tema baseret på Bootstrap 4"
+
+msgid "Advanced"
+msgstr "Avanceret"
+
+msgid "Description display style"
+msgstr "Visningsstil for beskrivelser"
+
+msgid "Hero image"
+msgstr "Heltebillede"
+
+msgid "Simple"
+msgstr "Simpel"
+
+msgid "Span the full viewport height"
+msgstr "Breder sig over hele viewportens højde"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Anvender 6 kolonner til viewports >= 1680px"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Anvender farvede delingsknapper i stedet for ikoner"
+
+msgid "center-aligned h5 heading"
+msgstr "midterjusteret h5-overskrift"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "venstrejusteret fri tekst til avancerede beskrivelser"
+
+msgid "Banner style"
+msgstr "Bannerstil"
+
+msgid "Integrate lower navbar"
+msgstr "Integrer nedre navigationsbjælke"
+
+msgid "Page header"
+msgstr "Sidetop"
+
+msgid "URL or releative path to the image"
+msgstr "URL eller relativ sti til billedet"
+
+msgid "Use description rather than title for images"
+msgstr "Anvender ved billeder beskrivelsen i stedet for titlen"
+
+msgid "AutoPlay"
+msgstr "Autoafspil"
+
+msgid "Close (Esc)"
+msgstr "Luk (Esc)"
+
+msgid "Next (arrow right)"
+msgstr "Næste (pil til højre)"
+
+msgid "Picture details"
+msgstr "Billeddetaljer"
+
+msgid "Previous (arrow left)"
+msgstr "Foregående (pil til venstre)"
+
+msgid "Share"
+msgstr "Del"
+
+msgid "Toggle fullscreen"
+msgstr "Fuldskærm til/fra"
+
+msgid "Zoom in/out"
+msgstr "Zoom ind/ud"
+
+msgid "Display number of images in breadcrumb"
+msgstr "Vis antal billeder i en brødkrumme"
+

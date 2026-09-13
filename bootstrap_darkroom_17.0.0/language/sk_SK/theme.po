@@ -1,0 +1,272 @@
+# Piwigo translation — sk_SK
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sk_SK\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Zoom in/out"
+msgstr "Priblížiť/Oddialiť"
+
+msgid "from"
+msgstr "z"
+
+msgid "Tabs below the image"
+msgstr "Karty pod obrázkom"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Cesta k obrázku, vzhľadom na váš priečinok s inštaláciou Piwigo"
+
+msgid "Toggle fullscreen"
+msgstr "Prepnúť zobrazenie na celú obrazovku"
+
+msgid "URL or releative path to the image"
+msgstr "URL adresa alebo relatívna cesta k obrázku"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Používať farebné tlačidlá zdieľania miesto ikon"
+
+msgid "Use description rather than title for images"
+msgstr "Používať popisy miesto názvov obrázkov"
+
+msgid "Picture details page"
+msgstr "Stránka s podrobnosťami o obrázku"
+
+msgid "Picture info display position"
+msgstr "Umiestnenie informácií o obrázku"
+
+msgid "Picture page display"
+msgstr "Zobrazenie stránky s obrázkom"
+
+msgid "Previous (arrow left)"
+msgstr "Predchádzajúci (šípka vľavo)"
+
+msgid "Share"
+msgstr "Zdieľať"
+
+msgid "Show basic EXIF metadata"
+msgstr "Zobraziť základné informácie EXIF"
+
+msgid "Show image caption"
+msgstr "Zobraziť popis obrázka"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Bočná lista (predvolený Bootstrap)"
+
+msgid "Simple"
+msgstr "Jednoduché"
+
+msgid "Site logo"
+msgstr "Logo webstránky"
+
+msgid "HTML 5 canvas"
+msgstr "Plátno HTML 5"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Ak nájdete akýkoľvek problém, nahláste ho prosím na"
+
+msgid "Infinite looping"
+msgstr "Nekonečná slučka"
+
+msgid "Integrate lower navbar"
+msgstr "Integrovať spodnú navigačnú lištu"
+
+msgid "Issue tracker"
+msgstr "Hlásenie chýb"
+
+msgid "Link thumbnail to"
+msgstr "Prepojiť náhľad s"
+
+msgid "List view"
+msgstr "Zobrazenie zoznamu"
+
+msgid "Never"
+msgstr "Nikdy"
+
+msgid "Next (arrow right)"
+msgstr "Ďalej (šípka vpravo)"
+
+msgid "On mobile devices only"
+msgstr "Iba na mobilných zariadeniach"
+
+msgid "Page header"
+msgstr "Hlavička stránky"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "Prezentácia PhotoSwipe"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "Prezentácia PhotoSwipe (iba mobilné zariadenia)"
+
+msgid "Picture details"
+msgstr "Podrobnosti obrázka"
+
+msgid "Card grid below the image"
+msgstr "Mriežka s kartami pod obrázkom"
+
+msgid "Components"
+msgstr "Súčasti"
+
+msgid "Description display style"
+msgstr "Štýl zobrazenia popisu"
+
+msgid "Disabled"
+msgstr "Vypnuté"
+
+msgid "Discover"
+msgstr "Objavte"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Zobraziť obrázok loga webstránky miesto obyčajného textu"
+
+msgid "Display category description in grid view"
+msgstr "Zobraziť popis kategórie v zobrazení mriežky"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Zobraziť počet obrázkov a albumoch a podalbumoch"
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Zobraziť aktuálne vybraný obrázok v strede. Najlepšie funguje pri povolení nekonečného skrolovania."
+
+msgid "Enabled"
+msgstr "Povolené"
+
+msgid "Endlessly scroll through album images"
+msgstr "Nekonečné skrolovanie obrázkov v albume"
+
+msgid "For more information on metadata visit"
+msgstr "Pre viac informácií o metadátach navštívte"
+
+msgid "Full width layout"
+msgstr "Rozloženie na celú šírku"
+
+msgid "Fullscreen"
+msgstr "Celá obrazovka"
+
+msgid "Grid view"
+msgstr "Zobrazenie mriežky"
+
+msgid "A color theme from"
+msgstr "Farebný motív z"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Motív vhodný aj pre mobilné zariadenia postavený na Bootstrap 4"
+
+msgid "Advanced"
+msgstr "Pokročilé"
+
+msgid "Always"
+msgstr "Vždy"
+
+msgid "Appearance"
+msgstr "Vzhľad"
+
+msgid "AutoPlay"
+msgstr "Automatické prehrávanie"
+
+msgid "Autoplay interval"
+msgstr "Interval pre autom. prehrávanie"
+
+msgid "Basic"
+msgstr "Základný"
+
+msgid "Bootstrap theme"
+msgstr "Motív Bootstrap"
+
+msgid "Bootstrap's default theme"
+msgstr "Predvolený motív Bootstrap"
+
+msgid "Bootswatch theme"
+msgstr "Motív Bootswatch"
+
+msgid "Bug reports and feature requests"
+msgstr "Hlásenia chýb a žiadosti o pridanie funkcie"
+
+msgid "By"
+msgstr "Od"
+
+msgid "Category page display"
+msgstr "Zobrazenie stránky s kategóriami"
+
+msgid "Center mode"
+msgstr "Režim vystredenia"
+
+msgid "Close (Esc)"
+msgstr "Zavrieť (Esc)"
+
+msgid "Color theme"
+msgstr "Farebný motív"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "načíta všetky obrázky jeden po druhom pri načítaní stránky (používajte opatrne!)"
+
+msgid "milliseconds"
+msgstr "milisekundy"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "načíta obrázok hneď, ako naň prejdete"
+
+msgid "Banner style"
+msgstr "Štýl reklamy"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Vlastná tmavá farebná téma Bootstrap Darkroom"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Zobrazenie kategórií ako studne médií Bootstrap"
+
+msgid "Display number of images in breadcrumb"
+msgstr "Zobraziť počet obrázkov v navigácii."
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Povoľte režim celého zariadenia pre Prezentáciu obrázkov PhotoSwipe. Deaktivujte, ak uprednostňujete používanie pluginov ako Fotorama alebo predvolenú prezentáciu obrázkov Piwigo."
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Povolte slick carousel pod hlavným obrázkom na stránke s obrázkom."
+
+msgid "Hero image"
+msgstr "Obrázok hrdinu"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Zobrazte banner jumbotronu na stránkach kategórie."
+
+msgid "Social Media Integration"
+msgstr "Sociálna integrácia"
+
+msgid "Social integration"
+msgstr "Sociálna integrácia"
+
+msgid "Span the full viewport height"
+msgstr "Rozpína sa na celú výšku zobrazenia"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Kategórie sa zobrazia ako mediálne jamky so štvorcovými miniatúrami, podobne ako v mobilnej téme smartpocket."
+
+msgid "Thumbnail Link Target"
+msgstr "Cieľová miniatúra prepojenia"
+
+msgid "Thumbnail page display"
+msgstr "Zobrazenie miniatúr stránky"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Použitie 6 stĺpcov pre zobrazovacie porty >= 1680px"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Používanie kontajnerov na celú šírku, ktoré pokrývajú celú šírku zobrazenia"
+
+msgid "center-aligned h5 heading"
+msgstr "nadpis h5 zarovnaný na stred"
+
+msgid "directly in the navigation bar"
+msgstr "priamo v navigačnom paneli"
+
+msgid "lazyLoad method"
+msgstr "metóda lazyLoad"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "voľný text zarovnaný vľavo pre rozšírené popisy"
+

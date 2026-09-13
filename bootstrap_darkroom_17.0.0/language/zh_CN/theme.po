@@ -1,0 +1,272 @@
+# Piwigo translation — zh_CN
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=(0);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Thumbnail Link Target"
+msgstr "缩略图链接目标"
+
+msgid "Thumbnail page display"
+msgstr "缩略图页面"
+
+msgid "directly in the navigation bar"
+msgstr "直接显示于导航栏"
+
+msgid "from"
+msgstr "来自"
+
+msgid "lazyLoad method"
+msgstr "惰性加载方式"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "页面打开时，依次加载全部图片（慎用！）"
+
+msgid "milliseconds"
+msgstr "毫秒"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "当页面滚动到图片位置时，加载图片"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "左侧为正方形缩略图、右侧为文字信息的列表样式，与 SmartPocket 移动设备主题类似。"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "图片的相对路径（相对于 Piwigo 安装目录）"
+
+msgid "Show basic EXIF metadata"
+msgstr "显示基础的 EXIF 元数据"
+
+msgid "Show image caption"
+msgstr "显示图片名称"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "页面右侧边栏（Boostrap 默认）"
+
+msgid "Site logo"
+msgstr "网站 Logo"
+
+msgid "Social integration"
+msgstr "分享到社交媒体"
+
+msgid "Tabs below the image"
+msgstr "图片下方标签"
+
+msgid "Picture page display"
+msgstr "图片详情页面"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "在目录页上显示超大banner"
+
+msgid "Issue tracker"
+msgstr "问题跟踪器"
+
+msgid "Link thumbnail to"
+msgstr "将缩略图链接至"
+
+msgid "Never"
+msgstr "从不"
+
+msgid "On mobile devices only"
+msgstr "仅用于移动设备"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "PhotoSwipe 幻灯"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "PhotoSwipe 幻灯（仅用于移动设备）"
+
+msgid "Picture details page"
+msgstr "图片详情页面"
+
+msgid "Picture info display position"
+msgstr "信息显示位置"
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "启用图片页面上主图片下方的 Slick Carousel"
+
+msgid "Enabled"
+msgstr "启用"
+
+msgid "Endlessly scroll through album images"
+msgstr "相册图片无限循环滚动"
+
+msgid "For more information on metadata visit"
+msgstr "关于元数据的更多信息，请访问"
+
+msgid "Fullscreen"
+msgstr "全屏"
+
+msgid "HTML 5 canvas"
+msgstr "HTML 5 canvas"
+
+msgid "If you find any issues, please report them to the"
+msgstr "如果发现任何问题，请将问题提交到"
+
+msgid "Infinite looping"
+msgstr "无限循环"
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "启用 PhotoSwipe 全屏幻灯。如果你更喜欢使用 Fotorama 之类的插件或 Piwigo 的默认幻灯，则禁用它。"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "将目录显示为 Bootstrap Media Wells"
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "在中间显示当前选中图片。启用无限循环模式时效果最好。"
+
+msgid "Display category description in grid view"
+msgstr "在网格视图中显示目录描述"
+
+msgid "A color theme from"
+msgstr "一组彩色主题，来自"
+
+msgid "Always"
+msgstr "始终"
+
+msgid "Autoplay interval"
+msgstr "自动播放时间间隔"
+
+msgid "Basic"
+msgstr "基础"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Bootstrap Darkroom 定制的暗色主题"
+
+msgid "Bootstrap theme"
+msgstr "Bootstrap 主题"
+
+msgid "Bootstrap's default theme"
+msgstr "Bootstrap 默认主题"
+
+msgid "Bootswatch theme"
+msgstr "Bootswatch 主题"
+
+msgid "Bug reports and feature requests"
+msgstr "Bug 报告和用户建议"
+
+msgid "By"
+msgstr "作者"
+
+msgid "Category page display"
+msgstr "目录页面"
+
+msgid "Center mode"
+msgstr "中心模式"
+
+msgid "Color theme"
+msgstr "颜色主题"
+
+msgid "Disabled"
+msgstr "禁用"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "左上角显示网站 Logo，而不是网站名称"
+
+msgid "Grid view"
+msgstr "网格视图"
+
+msgid "List view"
+msgstr "列表视图"
+
+msgid "center-aligned h5 heading"
+msgstr "文字居中，五级标题样式"
+
+msgid "Discover"
+msgstr "探索"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "文字左对齐"
+
+msgid "Hero image"
+msgstr "主页横幅图片"
+
+msgid "Integrate lower navbar"
+msgstr "背景图片涵盖下方导航栏"
+
+msgid "Span the full viewport height"
+msgstr "占据整个可视区域的高度"
+
+msgid "URL or releative path to the image"
+msgstr "图片的相对路径或 URL"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "浏览器可视区域宽度 >= 1680px 时，使用 6 栏布局"
+
+msgid "Full width layout"
+msgstr "全屏宽度"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "在大屏设备上，让内容占据整个页面，两侧不留白"
+
+msgid "Page header"
+msgstr "页面顶栏"
+
+msgid "Simple"
+msgstr "简单"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "用带文字和颜色的分享按钮代替默认图标"
+
+msgid "Social Media Integration"
+msgstr "社交媒体"
+
+msgid "Use description rather than title for images"
+msgstr "用图片的描述（而不是标题）作为图片名称"
+
+msgid "Description display style"
+msgstr "描述文字显示样式"
+
+msgid "Card grid below the image"
+msgstr "图片下方卡片"
+
+msgid "Appearance"
+msgstr "外观"
+
+msgid "Banner style"
+msgstr "Banner 样式"
+
+msgid "Display number of images in album and subalbums"
+msgstr "显示相册和子相册中图片的数量"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "对移动设备友好的 Piwigo 主题，基于 Bootstrap 4 开发"
+
+msgid "Advanced"
+msgstr "高级"
+
+msgid "Components"
+msgstr "组件"
+
+msgid "AutoPlay"
+msgstr "自动播放"
+
+msgid "Close (Esc)"
+msgstr "关闭 (Esc)"
+
+msgid "Next (arrow right)"
+msgstr "下一页（向右箭头）"
+
+msgid "Picture details"
+msgstr "图片详情"
+
+msgid "Previous (arrow left)"
+msgstr "上一页（向左箭头）"
+
+msgid "Share"
+msgstr "分享"
+
+msgid "Toggle fullscreen"
+msgstr "切换全屏"
+
+msgid "Zoom in/out"
+msgstr "放大/缩小"
+
+msgid "Display number of images in breadcrumb"
+msgstr "在面包屑导航中显示图片数量"
+

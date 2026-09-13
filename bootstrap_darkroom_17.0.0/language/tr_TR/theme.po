@@ -1,0 +1,272 @@
+# Piwigo translation — tr_TR
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr_TR\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+msgid "Always"
+msgstr "Her zaman"
+
+msgid "Appearance"
+msgstr "Görünüm"
+
+msgid "Autoplay interval"
+msgstr "Otomatik oynatma aralığı"
+
+msgid "Banner style"
+msgstr "Afiş tarzı"
+
+msgid "Basic"
+msgstr "Temel"
+
+msgid "Full width layout"
+msgstr "Tam genişlik görünümü"
+
+msgid "Enabled"
+msgstr "Aktif"
+
+msgid "Endlessly scroll through album images"
+msgstr "Albüm resimleriyle bitmeyen kaydırma"
+
+msgid "For more information on metadata visit"
+msgstr "Metadata ile ilgili daha fazla bilgi için ziyaret edin:"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Eğer herhangi bir hata ile karşılaşırsanız lütfen raporlayın:"
+
+msgid "HTML 5 canvas"
+msgstr "HTML5 tuval"
+
+msgid "Discover"
+msgstr "Keşfet"
+
+msgid "Disabled"
+msgstr "Pasif"
+
+msgid "Fullscreen"
+msgstr "Tam ekran"
+
+msgid "Grid view"
+msgstr "Izgaralı görünüm"
+
+msgid "Hero image"
+msgstr "Hero resmi"
+
+msgid "Infinite looping"
+msgstr "Sonsuz döngü"
+
+msgid "Integrate lower navbar"
+msgstr "Alt gezinti çubuğuna entegre et"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Bootstrap Darkroom'un kişiselleştirilmiş koyu renk teması"
+
+msgid "Card grid below the image"
+msgstr "Kart karesi resmin altında"
+
+msgid "Category page display"
+msgstr "Kategori sayfası gösterimi"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Bootstrap 4 temelli mobil görünüme hazır bir tema"
+
+msgid "A color theme from"
+msgstr "Bir renk teması"
+
+msgid "By"
+msgstr "."
+
+msgid "Description display style"
+msgstr "Açıklama gösterim tarzı"
+
+msgid "Components"
+msgstr "Bileşenler"
+
+msgid "Color theme"
+msgstr "Renk teması"
+
+msgid "Center mode"
+msgstr "Ortalama modu"
+
+msgid "Bug reports and feature requests"
+msgstr "Hata raporları ve geliştirme istekleri"
+
+msgid "Bootswatch theme"
+msgstr "Bootswatch teması"
+
+msgid "Bootstrap's default theme"
+msgstr "Bootstrap'ın varsayılan teması"
+
+msgid "Bootstrap theme"
+msgstr "Bootstrap teması"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Kategorileri Bootstrap ortamı olarak görüntüleme"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "Photoswipe Slayt Gösterisi (yalnızca mobil cihazlar)"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Kategori sayfalarında bir jumbotron başlığı gösterin."
+
+msgid "Span the full viewport height"
+msgstr "Tam görüntü alanı yüksekliğini yayma"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Kenar çubuğu (Önyükleme Varsayılanı gibi)"
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Seçili görüntüyü ortada görüntüler. Sonsuz döngü etkinken en iyi şekilde çalışır."
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "PhotoSwipe tam ekran slayt gösterisini etkinleştir. Fotorama veya Piwigo'nun varsayılan slayt gösterisi gibi eklentileri kullanmayı tercih ediyorsanız devre dışı bırakın."
+
+msgid "Tabs below the image"
+msgstr "Sekmeler görüntünün altında"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Piwigo kurulum klasörünüze göre imaj dosyası konumu"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Bu, kategorileri smartpocket mobil temasına benzer şekilde kare minik resimlere sahip medya ortamı olarak görüntüler."
+
+msgid "Show image caption"
+msgstr "Resim başlığını görüntüle"
+
+msgid "Simple"
+msgstr "Basit"
+
+msgid "Site logo"
+msgstr "Site logosu"
+
+msgid "Social Media Integration"
+msgstr "Sosyal bütünleştirme"
+
+msgid "Social integration"
+msgstr "Sosyal bütünleştirme"
+
+msgid "Thumbnail Link Target"
+msgstr "Küçük Resim Bağlantı Hedefi"
+
+msgid "Thumbnail page display"
+msgstr "Küçük resim sayfası görüntüleme"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "PhotoSwipe Slayt Gösterisi"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Albümdeki ve alt albümlerdeki imaj sayısını görüntüleme"
+
+msgid "Display category description in grid view"
+msgstr "Kategori açıklamasını ızgara görünümünde görüntüle"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "görüntüyü kaydırdığınızda yükler"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "sayfa yüklendiğinde tüm görüntüleri arka arkaya yükler (dikkatli kullanın!)"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "geniş açıklamalar için sola hizalanmış serbest yazı alanı"
+
+msgid "directly in the navigation bar"
+msgstr "doğrudan gezinme çubuğunda"
+
+msgid "center-aligned h5 heading"
+msgstr "ortaya hizalanmış h5 başlığı"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Görünüm penceresinin tüm genişliği boyunca tam genişlikte kaplar kullanın"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Görünüm penceresi >= 1680px için 6 kolon kullanın"
+
+msgid "Use description rather than title for images"
+msgstr "Resimler için başlık yerine açıklama kullan"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Simgeler yerine renkli paylaşım düğmelerini kullan"
+
+msgid "URL or releative path to the image"
+msgstr "URL veya resmin relatif konumu"
+
+msgid "from"
+msgstr "'dan"
+
+msgid "lazyLoad method"
+msgstr "lazyLoad metodu"
+
+msgid "milliseconds"
+msgstr "milisaniye"
+
+msgid "Issue tracker"
+msgstr "Sorun takipçisi"
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Resim sayfasındaki ana görüntünün altında kaygan karuseli etkinleştirin"
+
+msgid "Link thumbnail to"
+msgstr "Küçük resmi bağlantıya ata"
+
+msgid "Picture info display position"
+msgstr "Resim bilgisi görüntüleme konumu"
+
+msgid "Picture page display"
+msgstr "Resim sayfası görüntüleme"
+
+msgid "Show basic EXIF metadata"
+msgstr "Temel EXIF metadata görüntüle"
+
+msgid "Picture details page"
+msgstr "Resim detayları sayfası"
+
+msgid "Page header"
+msgstr "Sayfa başlığı"
+
+msgid "On mobile devices only"
+msgstr "Sadece mobil cihazlarda"
+
+msgid "Never"
+msgstr "Asla"
+
+msgid "List view"
+msgstr "Liste görünümü"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Düz metin yerine bir logo görüntülensin"
+
+msgid "AutoPlay"
+msgstr "Otomatik oynatma"
+
+msgid "Close (Esc)"
+msgstr "Kapat (Esc)"
+
+msgid "Next (arrow right)"
+msgstr "Sonraki (sağ ok)"
+
+msgid "Picture details"
+msgstr "Resim ayrıntıları"
+
+msgid "Previous (arrow left)"
+msgstr "Önceki (sol ok)"
+
+msgid "Share"
+msgstr "Paylaş"
+
+msgid "Toggle fullscreen"
+msgstr "Tam ekrana geç"
+
+msgid "Zoom in/out"
+msgstr "Yakınlaştır/uzaklaştır"
+
+msgid "Display number of images in breadcrumb"
+msgstr "breadcrumb içindeki imaj sayısını göster"
+

@@ -1,0 +1,272 @@
+# Piwigo translation — fr_FR
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=3; plural=((n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Enabled"
+msgstr "Activé"
+
+msgid "Disabled"
+msgstr "Désactivé"
+
+msgid "Color theme"
+msgstr "Thème"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Bootstrap Darkroom custom de couleur sombre"
+
+msgid "A color theme from"
+msgstr "Un thème de"
+
+msgid "Bootstrap's default theme"
+msgstr "Le thème standard de Bootstrap"
+
+msgid "Bootswatch theme"
+msgstr "Thème Bootswatch"
+
+msgid "Bootstrap theme"
+msgstr "Thème Bootstrap"
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Active le Slick Carousel sous l'image de la page image"
+
+msgid "lazyLoad method"
+msgstr "Méthode lazyLoad"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "chargera l'image dès que vous glisserez sur elle"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "charge les images l'une après l'autre au chargement de la page (à utiliser avec prudence !)"
+
+msgid "Infinite looping"
+msgstr "Boucle infinie"
+
+msgid "Endlessly scroll through album images"
+msgstr "Permet le défilement infini à travers les photos de l'album."
+
+msgid "Center mode"
+msgstr "Mode de centrage"
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Affiche l'image actuelle dans le centre des carrousels. Fonctionne mieux avec la répétition sans fin activée."
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Activer le diaporama PhotoSwipe en plein écran. Désactiver si vous préférez des plugins comme Fotorama ou le diaporama de Piwigo."
+
+msgid "Autoplay interval"
+msgstr "Intervalle de lecture automatique"
+
+msgid "milliseconds"
+msgstr "millisecondes"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Afficher un bandeau Jumbotron sur les pages de catégories."
+
+msgid "Picture page display"
+msgstr "Affichage de la page image"
+
+msgid "Tabs below the image"
+msgstr "Onglets sous l'image"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Sidebar (comme Boostrap Default)"
+
+msgid "Picture info display position"
+msgstr "Position des informations de l'image"
+
+msgid "Thumbnail Link Target"
+msgstr "Cible des miniatures"
+
+msgid "Link thumbnail to"
+msgstr "Cliquer sur les miniatures ouvre"
+
+msgid "Picture details page"
+msgstr "Page détaillée de l'image"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "Diaporama PhotoSwipe"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "Diaporama PhotoSwipe (uniquement sur les périphériques mobiles)"
+
+msgid "Category page display"
+msgstr "Affichage de la page des catégories"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Afficher les catégories comme Bootstrap Media Wells"
+
+msgid "Never"
+msgstr "Jamais"
+
+msgid "Always"
+msgstr "Toujours"
+
+msgid "On mobile devices only"
+msgstr "Sur périphériques mobiles uniquementn"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Cela affichera les catégories avec des miniatures carrées, similaire au thème mobile smartpocket."
+
+msgid "Show basic EXIF metadata"
+msgstr "Afficher les métadonnées EXIF de base"
+
+msgid "For more information on metadata visit"
+msgstr "Pour plus d'informations sur les métadonnées, visitez"
+
+msgid "Thumbnail page display"
+msgstr "Affichage de la page des miniatures"
+
+msgid "Show image caption"
+msgstr "Afficher la légende des images."
+
+msgid "from"
+msgstr "de"
+
+msgid "Site logo"
+msgstr "Logo du site"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Affiche le logo du site au lieu du nom"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Le chemin d'accès à l'image, par rapport à votre dossier d'installation Piwigo."
+
+msgid "directly in the navigation bar"
+msgstr "directement dans la barre de navigation."
+
+msgid "Social integration"
+msgstr "Intégration des réseaux sociaux"
+
+msgid "Basic"
+msgstr "Basique"
+
+msgid "HTML 5 canvas"
+msgstr "HTML 5"
+
+msgid "By"
+msgstr "De "
+
+msgid "If you find any issues, please report them to the"
+msgstr "Si vous rencontrez des problèmes, veuillez les signaler sur le"
+
+msgid "Issue tracker"
+msgstr "Bug Tracker."
+
+msgid "Bug reports and feature requests"
+msgstr "Rapports de bugs et demandes de fonctionnalités"
+
+msgid "Grid view"
+msgstr "Grille"
+
+msgid "List view"
+msgstr "Liste"
+
+msgid "Display category description in grid view"
+msgstr "Afficher les descriptions des albums dans une grille"
+
+msgid "Fullscreen"
+msgstr "Plein écran"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Utiliser des champs pleine largeur qui occupent la largeur des vues"
+
+msgid "Social Media Integration"
+msgstr "Intégration des Réseaux Sociaux"
+
+msgid "Full width layout"
+msgstr "Pleine largeur"
+
+msgid "Discover"
+msgstr "Découvrir"
+
+msgid "Components"
+msgstr "Composants"
+
+msgid "Appearance"
+msgstr "Aspect"
+
+msgid "Integrate lower navbar"
+msgstr "Descendre la barre de navigation"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Utiliser 6 colonnes pour les zones >=1680px"
+
+msgid "Span the full viewport height"
+msgstr "Étendre sur toute la hauteur de la zone"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "Texte libre pour les descriptions détaillées aligné à gauche"
+
+msgid "Hero image"
+msgstr "Image à la une"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Utiliser des boutons colorés au lieu d'icônes"
+
+msgid "Use description rather than title for images"
+msgstr "Utiliser la description au lieu du titre pour les images"
+
+msgid "center-aligned h5 heading"
+msgstr "Titre H5 aligné-centré"
+
+msgid "URL or releative path to the image"
+msgstr "URL ou chemin relatif de l'image"
+
+msgid "Simple"
+msgstr "Simple"
+
+msgid "Page header"
+msgstr "En-tête de page"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Afficher le nombre d'images dans les albums et sous-albums"
+
+msgid "Card grid below the image"
+msgstr "Grille sous l'image"
+
+msgid "Description display style"
+msgstr "Style d'affichage de la description"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Un thème pour mobile en Bootstrap 4"
+
+msgid "Banner style"
+msgstr "Style de bannière"
+
+msgid "Advanced"
+msgstr "Avancé"
+
+msgid "Close (Esc)"
+msgstr "Fermer (Esc)"
+
+msgid "Share"
+msgstr "Partager"
+
+msgid "Toggle fullscreen"
+msgstr "Toggle fullscreen"
+
+msgid "Zoom in/out"
+msgstr "Zoom avant/arrière"
+
+msgid "Picture details"
+msgstr "Détails de l'image"
+
+msgid "AutoPlay"
+msgstr "Lecture automatique"
+
+msgid "Previous (arrow left)"
+msgstr "Précédent (flèche gauche)"
+
+msgid "Next (arrow right)"
+msgstr "Suivant (flèche droite)"
+
+msgid "Display number of images in breadcrumb"
+msgstr "Afficher le nombre d'images dans le fil d'arianne"
+

@@ -1,0 +1,272 @@
+# Piwigo translation — ca_ES
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ca_ES\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Picture page display"
+msgstr "Visualització de la pàgina de fotos"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Mostra una pancarta de jumbotron a la pàgina de categories."
+
+msgid "Show basic EXIF metadata"
+msgstr "Mostra les metadades EXIF bàsiques"
+
+msgid "Show image caption"
+msgstr "Mostra el peu de foto"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Barra lateral (com la predeterminada de Bootstrap)"
+
+msgid "Simple"
+msgstr "Simple"
+
+msgid "Site logo"
+msgstr "Logo del lloc"
+
+msgid "Social Media Integration"
+msgstr "Integració social"
+
+msgid "Social integration"
+msgstr "Integració social"
+
+msgid "Span the full viewport height"
+msgstr "Abarca tota l'alçada de la visualització"
+
+msgid "Tabs below the image"
+msgstr "Pestanyes sota la imatge"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Camí fins a la imatge, relatiu a la carpeta d'instal·lació del Piwigo"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Això mostrarà les categories com a pous de medis amb miniatures quadrades, de manera semblant al tema mòbil de smartpocket."
+
+msgid "Thumbnail Link Target"
+msgstr "Destinació de l'enllaç de la miniatura"
+
+msgid "Thumbnail page display"
+msgstr "Visualització de la pàgina de miniatures"
+
+msgid "URL or releative path to the image"
+msgstr "URL o camí relatiu a la imatge"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Utilitza 6 columnes per a visualitzacions >= 1680px"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Utilitza botons de compartir en color en comptes d'icones"
+
+msgid "Use description rather than title for images"
+msgstr "Utilitza la descripció en comptes del títol per a les imatges"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Utilitza contenidors amples que ocupin tot l'ample de la visualització"
+
+msgid "center-aligned h5 heading"
+msgstr "capçalera h5 centrada"
+
+msgid "directly in the navigation bar"
+msgstr "directament a la barra de navegació"
+
+msgid "from"
+msgstr "de"
+
+msgid "lazyLoad method"
+msgstr "mètode lazyLoad"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "text lliure alineat a l'esquerra per a les descripcions avançades"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "carrega totes les imatges una rere l'altra quan es carrega la pàgina (utilitzeu amb compte!)"
+
+msgid "milliseconds"
+msgstr "mil·lisegons"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "carregarà la imatge tan bon punt us desplaceu cap a ella"
+
+msgid "Display category description in grid view"
+msgstr "Mostra la descripció de les categories en la vista de reixeta"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Mostra el nombre d'imatges a l'àlbum i els sub-àlbums"
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Mostra la imatge seleccionada actualment al mig. Funciona millor amb el bucle infinit activat."
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Habilita la presentació de diapositives a pantalla completa de PhotoSwipe. Inhabiliteu-lo si preferiu utilitzar connectors com Fotorama o la presentació de diapositives per defecte de Piwigo."
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Habilita el carrusel sota la imatge principal a la pàgina de fotos"
+
+msgid "Enabled"
+msgstr "Habilitat"
+
+msgid "Endlessly scroll through album images"
+msgstr "Desplaçament infinit a través de les imatges de l'àlbum"
+
+msgid "For more information on metadata visit"
+msgstr "Per a més informació sobre les metadades, visiteu"
+
+msgid "Full width layout"
+msgstr "Disseny d'amplada completa"
+
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+msgid "Grid view"
+msgstr "Vista de reixeta"
+
+msgid "HTML 5 canvas"
+msgstr "Llenç d'HTML 5"
+
+msgid "Hero image"
+msgstr "Imatge de Hero"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Si trobeu qualsevol problema, comuniqueu-lo a "
+
+msgid "Infinite looping"
+msgstr "Bucle infinit"
+
+msgid "Integrate lower navbar"
+msgstr "Integra la barra de navegació inferior"
+
+msgid "Issue tracker"
+msgstr "Rastrejador de problemes"
+
+msgid "Link thumbnail to"
+msgstr "Enllaça la miniatura a"
+
+msgid "List view"
+msgstr "Vista de llista"
+
+msgid "Never"
+msgstr "Mai"
+
+msgid "On mobile devices only"
+msgstr "Només en dispositius mòbils"
+
+msgid "Page header"
+msgstr "Capçalera de pàgina"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "Presentació de diapositives de PhotoSwipe"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "Presentació de diapositives de PhotoSwipe (només dispositius mòbils)"
+
+msgid "Picture details page"
+msgstr "Pàgina de detalls de la foto"
+
+msgid "Picture info display position"
+msgstr "Posició de visualització de la informació de la foto"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Mostra les categories com a pous de mitjans de Bootstrap"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Mostra una imatge del logo del lloc en comptes de text senzill"
+
+msgid "Discover"
+msgstr "Descobreix"
+
+msgid "A color theme from"
+msgstr "Un tema de color de"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Un tema preparat per a mòbils basat en Bootstrap 4"
+
+msgid "Advanced"
+msgstr "Avançat"
+
+msgid "Always"
+msgstr "Sempre"
+
+msgid "Appearance"
+msgstr "Apariència"
+
+msgid "Autoplay interval"
+msgstr "Intèrval de reproducció automàtica"
+
+msgid "Banner style"
+msgstr "Estil del banner"
+
+msgid "Basic"
+msgstr "Bàsic"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Tema de color fosc personalitzat de Bootstrap Darkroom"
+
+msgid "Bootstrap theme"
+msgstr "Tema de Bootstrap"
+
+msgid "Bootstrap's default theme"
+msgstr "Tema predeterminat de Bootstrap"
+
+msgid "Bootswatch theme"
+msgstr "Tema de Bootswatch"
+
+msgid "Bug reports and feature requests"
+msgstr "Informe d'errors i sol·licituds de característiques"
+
+msgid "Center mode"
+msgstr "Mode centrat"
+
+msgid "By"
+msgstr "Per"
+
+msgid "Card grid below the image"
+msgstr "Reixeta de targetes a sota de la imatge"
+
+msgid "Category page display"
+msgstr "Visualització de pàgina de categories"
+
+msgid "Color theme"
+msgstr "Tema de color"
+
+msgid "Description display style"
+msgstr "Estil de visualització de la descripció"
+
+msgid "Components"
+msgstr "Components"
+
+msgid "Disabled"
+msgstr "Inhabilitat"
+
+msgid "AutoPlay"
+msgstr "Reproducció automàtica"
+
+msgid "Close (Esc)"
+msgstr "Tanca (Esc)"
+
+msgid "Next (arrow right)"
+msgstr "Següent (fletxa dreta)"
+
+msgid "Picture details"
+msgstr "Detalls de la imatge"
+
+msgid "Previous (arrow left)"
+msgstr "Anterior (fletxa esquerra)"
+
+msgid "Share"
+msgstr "Comparteix"
+
+msgid "Toggle fullscreen"
+msgstr "Commuta la pantalla completa"
+
+msgid "Zoom in/out"
+msgstr "Aproxima/allunya"
+
+msgid "Display number of images in breadcrumb"
+msgstr "Mostra el nombre d'imatges en la ruta de navegació"
+

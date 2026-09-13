@@ -1,0 +1,245 @@
+# Piwigo translation — lv_LV
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: lv_LV\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= 19 ? 0 : n % 10 == 1 && n % 100 != 11 ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Disabled"
+msgstr "Atspējots"
+
+msgid "Basic"
+msgstr "Pamata"
+
+msgid "Always"
+msgstr "Vienmēr"
+
+msgid "Enabled"
+msgstr "Iespējots"
+
+msgid "Autoplay interval"
+msgstr "Autorādīšans intervāls"
+
+msgid "Display category description in grid view"
+msgstr "Rādīt kategorijas aprakstu skalas skatā"
+
+msgid "Endlessly scroll through album images"
+msgstr "Bezgalīgi ritināt albuma attēlus"
+
+msgid "Thumbnail Link Target"
+msgstr "Sīkbildes Saites Mērķis"
+
+msgid "Show image caption"
+msgstr "Rādīt sagūstīto attēlu"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Sānu josla (kā Bootstrap pēc noklusējuma)"
+
+msgid "Show basic EXIF metadata"
+msgstr "Rādīt EXIF pamata metadatus"
+
+msgid "Tabs below the image"
+msgstr "Cilnes zem attēla"
+
+msgid "directly in the navigation bar"
+msgstr "tieši navigācijas joslā"
+
+msgid "milliseconds"
+msgstr "milisekundes"
+
+msgid "from"
+msgstr "no"
+
+msgid "Social integration"
+msgstr "sociālā integrācija"
+
+msgid "Site logo"
+msgstr "Lapas logo"
+
+msgid "Picture details page"
+msgstr "Attēla informācijas lapa"
+
+msgid "Issue tracker"
+msgstr "Problēmu izsekotājs"
+
+msgid "On mobile devices only"
+msgstr "Tikai mobīlajām iekārtām"
+
+msgid "Link thumbnail to"
+msgstr "Piesaistīt sīkbildi"
+
+msgid "Never"
+msgstr "Nekad"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Ja atrodat problēmas, lūdzu, ziņojiet par to uz"
+
+msgid "Infinite looping"
+msgstr "bezgalīga atkārtošana"
+
+msgid "HTML 5 canvas"
+msgstr "HTML 5 audekli"
+
+msgid "Bootswatch theme"
+msgstr "Bootswatch tēma"
+
+msgid "Bootstrap's default theme"
+msgstr "Bootstrap tēma pēc noklusējuma"
+
+msgid "Color theme"
+msgstr "Krāsu tēma"
+
+msgid "Center mode"
+msgstr "Centra režīms"
+
+msgid "Bootstrap theme"
+msgstr "Bootstrap tēma"
+
+msgid "A color theme from"
+msgstr "Krāsu tēma no"
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Iespējot PhotoSwipe pilnekrāna slaidrādi. Atspējot, ja vēlaties izmantot Fotorama spraudņus vai Piwigo noklusējuma slīdrādi."
+
+msgid "By"
+msgstr "Ar"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Rādīt jumbotron banneri kategoriju lapās."
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "Photoswipe Slaidrāde (Tikai Mobilām ierīcēm)"
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Attēlot patlaban izvēlēto attēlu vidū. Vislabāk darbojas ar iespējotu bezgalīgu atkārtošanu."
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Attēlot kategorijas kā Sāknēšanas mediju krātuves"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Rādīt vietnes logo attēlu gludā teksta vietā"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Sāknēšanas Darkroom pielāgotā tumšās krāsas tēma"
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Iespējojiet slīdošo karuseli zem galvenā attēla uz attēla lapas"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "PhotoSwipe Slaidrāde"
+
+msgid "Picture info display position"
+msgstr "Attēla informācijas attēlošanas pozīcija"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Ceļš uz attēlu, līdzīgi kā uz jūsu Piwigo instalācijas mapi"
+
+msgid "Picture page display"
+msgstr "Attēla lapas attēlojums"
+
+msgid "For more information on metadata visit"
+msgstr "\nLai iegūtu vairāk informāciju par metadatiem, apmeklējiet"
+
+msgid "Bug reports and feature requests"
+msgstr "Kļūdu ziņojumi un funkciju pieprasījumi"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Tas attēlos kategorijas kā mediju krātuves ar kvadrātveida sīktēliem, līdzīgi kā smartpocket mobilās tēmas."
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "ielādē visus attēlus vienu pēc otra, kad lapa ielādējas (lietot uzmanīgi!)"
+
+msgid "Thumbnail page display"
+msgstr "Sīktēlu lapas atainojums"
+
+msgid "lazyLoad method"
+msgstr "lazyLoad metode"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "attēls tiks ielādēts tiklīdz uzvadīsit uz tā kursoru"
+
+msgid "Category page display"
+msgstr "Kategorijas lapas atainojums"
+
+msgid "List view"
+msgstr "Saraksta skats"
+
+msgid "Grid view"
+msgstr "Režģa skats"
+
+msgid "Fullscreen"
+msgstr "Pilnekrāna režīms"
+
+msgid "Hero image"
+msgstr "Vietnes galvenais attēls"
+
+msgid "center-aligned h5 heading"
+msgstr "centrēti līmeņots h5 virsraksts"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Izmantot pilna platuma konteinerus, kas aptver visu viewport platumu"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Izmantojiet 6 kolonas viewportiem >= 1680px"
+
+msgid "Integrate lower navbar"
+msgstr "Integrēt apakšējo navigācijas joslu"
+
+msgid "URL or releative path to the image"
+msgstr "URL vai relalīvais ceļs uz attēlu"
+
+msgid "Span the full viewport height"
+msgstr "Aptvert pilnu viewport augstumu"
+
+msgid "Social Media Integration"
+msgstr "Sociālā integrācija"
+
+msgid "Discover"
+msgstr "Atklāt"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Parādīt attēlu skaitu albūmos un apakšalbūmos"
+
+msgid "Card grid below the image"
+msgstr "Kartītes režģis zem attēla"
+
+msgid "Advanced"
+msgstr "Papildus"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "pa kreisi līdzināts brīvās formas teksts papildu aprakstiem"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Izmantojiet krāsainās koplietojuma pogas nevis ikonas"
+
+msgid "Simple"
+msgstr "Vienkāršs"
+
+msgid "Full width layout"
+msgstr "Pilna platuma izkārtojums"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Mobilierīcēm pielāgotā tēma, kas balstīta uz Bootstrap 4"
+
+msgid "Description display style"
+msgstr "Apraksts attēlojuma stils"
+
+msgid "Components"
+msgstr "Komponentes"
+
+msgid "Appearance"
+msgstr "Izskats"
+
+msgid "Page header"
+msgstr "Lapas galvene"
+
+msgid "Banner style"
+msgstr "Banera stils"
+
+msgid "Use description rather than title for images"
+msgstr "Lietot aprakstu nevis attēla nosaukumu"
+

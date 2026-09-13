@@ -1,0 +1,272 @@
+# Piwigo translation — pl_PL
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl_PL\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Thumbnail Link Target"
+msgstr "Cel linku miniaturki"
+
+msgid "Thumbnail page display"
+msgstr "Strona wyświetlania miniaturek"
+
+msgid "Social Media Integration"
+msgstr "Integracja z mediami społecznościowymi"
+
+msgid "Social integration"
+msgstr "Integracja z mediami społecznościowymi"
+
+msgid "Tabs below the image"
+msgstr "Zakładki poniżej zdjęcia"
+
+msgid "Show basic EXIF metadata"
+msgstr "Pokaż podstawowe metadane EXIF"
+
+msgid "Show image caption"
+msgstr "Pokaż podpis zdjęcia"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Pasek boczny (jak w standardowym Bootstrap)"
+
+msgid "Simple"
+msgstr "Prosty"
+
+msgid "Site logo"
+msgstr "Logo strony"
+
+msgid "HTML 5 canvas"
+msgstr "HTML 5 canvas"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "Pokaz zdjęć PhotoSwipe"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "Pokaz zdjęć PhotoSwipe (tylko urządzenia mobilne)"
+
+msgid "Picture info display position"
+msgstr "Miejsce wyświetlania informacji o zdjęciu"
+
+msgid "Picture page display"
+msgstr "Strona wyświetlania zdjęcia"
+
+msgid "On mobile devices only"
+msgstr "Tylko na urządzeniach przenośnych"
+
+msgid "Page header"
+msgstr "Nagłówek strony"
+
+msgid "Picture details page"
+msgstr "Strona z informacjami o zdjęciu"
+
+msgid "Endlessly scroll through album images"
+msgstr "Przewijaj bez końca przez obrazki albumu"
+
+msgid "For more information on metadata visit"
+msgstr "By uzyskać więcej informacji o metadanych, odwiedź"
+
+msgid "Link thumbnail to"
+msgstr "Podlinkuj miniaturki do"
+
+msgid "List view"
+msgstr "Widok listy"
+
+msgid "Never"
+msgstr "Nigdy"
+
+msgid "Display category description in grid view"
+msgstr "Wyświetl opis kategorii w postaci siatki"
+
+msgid "Infinite looping"
+msgstr "Nieskończone zapętlanie"
+
+msgid "Integrate lower navbar"
+msgstr "Wstaw dolny pasek nawigacji"
+
+msgid "Enabled"
+msgstr "Włączony"
+
+msgid "Full width layout"
+msgstr "Użyj pełnej szerokości"
+
+msgid "Fullscreen"
+msgstr "Pełen ekran"
+
+msgid "Grid view"
+msgstr "Widok siatki"
+
+msgid "Banner style"
+msgstr "Styl baneru"
+
+msgid "Bug reports and feature requests"
+msgstr "Zgłaszanie błędów i propozycji nowych funkcjonalności"
+
+msgid "By"
+msgstr "Przez"
+
+msgid "Display number of images in album and subalbums"
+msgstr "Wyświetl ilość obrazków w albumie i podalbumów"
+
+msgid "Bootstrap theme"
+msgstr "Motyw Bootstrap"
+
+msgid "Bootstrap's default theme"
+msgstr "Domyślny motyw Bootstrap"
+
+msgid "Category page display"
+msgstr "Wyświetlanie strony kategorii"
+
+msgid "Color theme"
+msgstr "Kolor motywu"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Wyświetl logo strony, zamiast tekstu"
+
+msgid "Components"
+msgstr "Komponenty"
+
+msgid "Description display style"
+msgstr "Styl wyświetlania opisu"
+
+msgid "Disabled"
+msgstr "Wyłączony"
+
+msgid "Discover"
+msgstr "Odkryj"
+
+msgid "Advanced"
+msgstr "Zaawansowany"
+
+msgid "Appearance"
+msgstr "Wygląd"
+
+msgid "Always"
+msgstr "Zawsze"
+
+msgid "Basic"
+msgstr "Podstawowy"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Użyj kolorowych przycisków zamiast ikon"
+
+msgid "directly in the navigation bar"
+msgstr "bezpośrednio w pasku navigacji"
+
+msgid "from"
+msgstr "z"
+
+msgid "Hero image"
+msgstr "Obraz bohatera"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Jeśli znajdziesz jakiś problem, zgłoś go proszę do"
+
+msgid "Issue tracker"
+msgstr "Śledzenie problemów"
+
+msgid "URL or releative path to the image"
+msgstr "URL lub relatywna ścieżka do obrazu"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Użyj 6 kolumn dla panelu >= 1680px"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Ścieżka do zdjęcia, wewnątrz folderu instalacji Piwigo"
+
+msgid "Center mode"
+msgstr "Tryb wyśrodkowany"
+
+msgid "Use description rather than title for images"
+msgstr "Używaj opisu zamiast tytułu zdjęć"
+
+msgid "center-aligned h5 heading"
+msgstr "wyśrodkowany nagłówek H5"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "tekst zaawansowanego opisu (wyrównany do lewej)"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "wczyta wszystkie obrazy podczas ładowania strony (używaj ostrożnie!)"
+
+msgid "milliseconds"
+msgstr "milisekundy"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "wczyta obraz po najechaniu na niego"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Wyświetl kategorie jako studnie Bootstrap"
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Włącz slider (karuzelę) pod zdjęciem na stronie zdjęcia"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "Ta opcja wyświetla kategorie jako studnie z kwadratowymi miniaturkami, podobnie jak w motywie na urządzenia przenośne (smartpocket)."
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Włącz pokaz slajdów PhotoSwipe. Wyłącz jeżeli chcesz użyć wtyczki jak Fotorama lub domyślnego stylu pokazu slajdów Piwigo\n"
+
+msgid "Span the full viewport height"
+msgstr "Rozszerz na całą wysokość"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Rozszerz szerokości strony na całą szerokość okna"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Ciemny motyw kolorów Bootstrap Darkroom"
+
+msgid "lazyLoad method"
+msgstr "metoda lazyLoad"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Pokaż baner jumbotron na stronach kategorii"
+
+msgid "Card grid below the image"
+msgstr "Siatka kart pod obrazem"
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Wyświetl bieżący po środku. Działa najlepiej z nieskończonym zapętlaniem"
+
+msgid "A color theme from"
+msgstr "Kolor motywu z"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Motyw na urządzenia mobilne oparty na Bootstrap 4"
+
+msgid "Autoplay interval"
+msgstr "Interwał autoodtwarzania"
+
+msgid "Bootswatch theme"
+msgstr "Motyw Bootswatch"
+
+msgid "Picture details"
+msgstr "Szczegóły zdjęcia"
+
+msgid "Previous (arrow left)"
+msgstr "Poprzednie (strzałka w lewo)"
+
+msgid "Share"
+msgstr "Udostępnij"
+
+msgid "Toggle fullscreen"
+msgstr "Przełącz pełny widok"
+
+msgid "Close (Esc)"
+msgstr "Zamknij (Esc)"
+
+msgid "Next (arrow right)"
+msgstr "Następne (strzałka w prawo)"
+
+msgid "AutoPlay"
+msgstr "Automatyczne odtwarzanie"
+
+msgid "Zoom in/out"
+msgstr "Powiększenie/pomniejszenie"
+
+msgid "Display number of images in breadcrumb"
+msgstr "Wyświetl liczbę zdjęć w nawigacji okruszkowej"
+

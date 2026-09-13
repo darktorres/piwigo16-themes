@@ -1,0 +1,269 @@
+# Piwigo translation — et_EE
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: et_EE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "Color theme"
+msgstr "Värvi teema"
+
+msgid "Close (Esc)"
+msgstr "Sule (Esc)"
+
+msgid "Card grid below the image"
+msgstr "Pildi all olev kaardiruudustik"
+
+msgid "Category page display"
+msgstr "Kategooria lehe kuvamine"
+
+msgid "Center mode"
+msgstr "Keskmine režiim"
+
+msgid "By"
+msgstr "Autor"
+
+msgid "Bug reports and feature requests"
+msgstr "Veaaruanded ja funktsioonitaotlused"
+
+msgid "Bootswatch theme"
+msgstr "Bootswatchi teema"
+
+msgid "Bootstrap's default theme"
+msgstr "Bootstrapi vaiketeema"
+
+msgid "Bootstrap theme"
+msgstr "Bootstrapi teema"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "Bootstrap Darkroomi kohandatud tumedate värvide teema"
+
+msgid "A color theme from"
+msgstr "Värviteema alates"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "Mobiili jaoks sobiv teema, mis põhineb Bootstrap 4-l"
+
+msgid "Basic"
+msgstr "Põhiline"
+
+msgid "Banner style"
+msgstr "Bänneri stiil"
+
+msgid "Autoplay interval"
+msgstr "Automaatesituse intervall"
+
+msgid "AutoPlay"
+msgstr "AutoPlay"
+
+msgid "Appearance"
+msgstr "Välimus"
+
+msgid "Always"
+msgstr "Alati"
+
+msgid "Advanced"
+msgstr "Täpsemalt"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "Kasutage ikoonide asemel värvilisi jagamisnuppe"
+
+msgid "Use description rather than title for images"
+msgstr "Kasutage piltide pealkirja asemel kirjeldust"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "Kasutage täislaiusega konteinereid, mis katavad kogu vaateava laiuse"
+
+msgid "Zoom in/out"
+msgstr "Suumi sisse/välja"
+
+msgid "center-aligned h5 heading"
+msgstr "keskele joondatud h5 päis"
+
+msgid "directly in the navigation bar"
+msgstr "otse navigeerimisribal"
+
+msgid "from"
+msgstr "alates"
+
+msgid "lazyLoad method"
+msgstr "lazyLoad meetod"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "vasakule joondatud vaba tekst täpsemate kirjelduste jaoks"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "laadib lehe laadimisel kõik pildid üksteise järel (kasutage ettevaatlikult!)"
+
+msgid "milliseconds"
+msgstr "millisekundid"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "laadib pildi kohe, kui sellele libistate"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "Kasutage 6 veergu viewports >= 1680px"
+
+msgid "URL or releative path to the image"
+msgstr "URL või suhteline tee pildini"
+
+msgid "Toggle fullscreen"
+msgstr "Lülitage täisekraan sisse"
+
+msgid "Picture details"
+msgstr "Pildi üksikasjad"
+
+msgid "Picture details page"
+msgstr "Pildi üksikasjade leht"
+
+msgid "Picture info display position"
+msgstr "Pildi teabe kuvamise asukoht"
+
+msgid "Picture page display"
+msgstr "Pildilehe kuvamine"
+
+msgid "Previous (arrow left)"
+msgstr "Eelmine (nool vasakule)"
+
+msgid "Share"
+msgstr "Jaga"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "Näidake kategooria lehtedel jumbotroni bännerit."
+
+msgid "Show basic EXIF metadata"
+msgstr "Kuva põhilised EXIF-i metaandmed"
+
+msgid "Show image caption"
+msgstr "Kuva pildi pealkiri"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "Külgriba (nagu Boostrap vaikeseade)"
+
+msgid "Simple"
+msgstr "Lihtne"
+
+msgid "Site logo"
+msgstr "Saidi logo"
+
+msgid "Social Media Integration"
+msgstr "Sotsiaalne integratsioon"
+
+msgid "Social integration"
+msgstr "Sotsiaalne integratsioon"
+
+msgid "Span the full viewport height"
+msgstr "Katkestada kogu vaateava kõrgus"
+
+msgid "Tabs below the image"
+msgstr "Pildi all olevad vahelehed"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "Pildi tee teie Piwigo installikausta suhtes"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "See kuvab kategooriad ruudukujuliste pisipiltidega meediakaevudena, sarnaselt smartpocketi mobiiliteemaga."
+
+msgid "Thumbnail Link Target"
+msgstr "Pisipildi lingi sihtmärk"
+
+msgid "Thumbnail page display"
+msgstr "Pisipiltide lehe kuvamine"
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "Lubage pildilehel põhipildi all olev \"slick carousel\""
+
+msgid "Endlessly scroll through album images"
+msgstr "Kerige lõputult albumipilte"
+
+msgid "For more information on metadata visit"
+msgstr "Metaandmete kohta lisateabe saamiseks külastage"
+
+msgid "Full width layout"
+msgstr "Täislaiuses paigutus"
+
+msgid "Fullscreen"
+msgstr "Täisekraan"
+
+msgid "Grid view"
+msgstr "Võrgustikvaade"
+
+msgid "HTML 5 canvas"
+msgstr "HTML 5 lõuend"
+
+msgid "Hero image"
+msgstr "Kangelase pilt"
+
+msgid "If you find any issues, please report them to the"
+msgstr "Kui leiate probleeme, andke neist teada"
+
+msgid "Infinite looping"
+msgstr "Lõpmatu looping"
+
+msgid "Integrate lower navbar"
+msgstr "Integreerige alumine navigeerimisriba"
+
+msgid "Issue tracker"
+msgstr "Probleemi jälgija"
+
+msgid "Link thumbnail to"
+msgstr "Linkige pisipilt"
+
+msgid "List view"
+msgstr "Loendivaade"
+
+msgid "Never"
+msgstr "Mitte kunagi"
+
+msgid "Next (arrow right)"
+msgstr "Järgmine (nool paremale)"
+
+msgid "On mobile devices only"
+msgstr "Ainult mobiilsetes seadmetes"
+
+msgid "Page header"
+msgstr "Lehe päis"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "PhotoSwipe-i slaidiseanss"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "Photoswipe-i slaidiseanss (ainult mobiilsed seadmed)"
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "Luba PhotoSwipe täisekraanil slaidiseanss. Keelake, kui eelistate kasutada pluginaid, nagu Fotorama või Piwigo vaikeslaidiseanss."
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "Hetkel kuvatakse valitud pilt keskel. Töötab kõige paremini. "
+
+msgid "Display number of images in album and subalbums"
+msgstr "Kuvage piltide arv albumis ja alamalbumis"
+
+msgid "Display category description in grid view"
+msgstr "Kuva kategooria kirjeldus ruudustikuvaates"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "Kuva kategooriad Bootstrapi meediumipesadena"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "Lihtteksti asemel kuvage saidi logo kujutis"
+
+msgid "Discover"
+msgstr "Avastage"
+
+msgid "Description display style"
+msgstr "Kirjelduse kuvamise stiil"
+
+msgid "Components"
+msgstr "Komponendid"
+
+msgid "Disabled"
+msgstr "Keelatud"
+
+msgid "Enabled"
+msgstr "Lubatud"
+

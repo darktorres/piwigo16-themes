@@ -1,0 +1,272 @@
+# Piwigo translation — he_IL
+# Source: theme.lang.php
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he_IL\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 2 ? 1 : 2);\n"
+"X-Piwigo-Direction: ltr\n"
+"X-Piwigo-Zero-Plural: false\n"
+
+msgid "from"
+msgstr "מתוך"
+
+msgid "lazyLoad method"
+msgstr "שיטת lazyLoad"
+
+msgid "left-aligned free text for advanced descriptions"
+msgstr "טקסט חופשי מיושר לשמאל לתיאורים מתקדמים"
+
+msgid "loads all images one after another when the page loads (use carefully!)"
+msgstr "טוען את כל התמונות אחת אחרי השנייה כאשר העמוד נטען (שימוש בזהירות!)"
+
+msgid "milliseconds"
+msgstr "מילישניות"
+
+msgid "will load the image as soon as you slide to it"
+msgstr "יטען את התמונה מייד כאשר תגלול אליה"
+
+msgid "Sidebar (like Boostrap Default)"
+msgstr "סרגל צד (כמו בבוטסטראפ ברירת מחדל)"
+
+msgid "Simple"
+msgstr "פשוט"
+
+msgid "Site logo"
+msgstr "לוגו האתר"
+
+msgid "Social Media Integration"
+msgstr "שילוב חברתי"
+
+msgid "Social integration"
+msgstr "שילוב חברתי"
+
+msgid "Span the full viewport height"
+msgstr "להרחיב את גובה כל המסך"
+
+msgid "Tabs below the image"
+msgstr "כרטיסיות מתחת לתמונה"
+
+msgid "The path to the image, relative to your Piwigo installation folder"
+msgstr "הנתיב לתמונה, יחסית לתיקיית ההתקנה של Piwigo שלך"
+
+msgid "This will display categories as media wells with squared thumbnails, similar to the smartpocket mobile theme."
+msgstr "זה יציג קטגוריות כמדיה וולס עם תמונות מרובעות, דומה לערכת הנייד של סמארטפוקט."
+
+msgid "Thumbnail Link Target"
+msgstr "מטרת קישור תמונה ממוזערת"
+
+msgid "Thumbnail page display"
+msgstr "תצוגת עמוד תמונה ממוזערת"
+
+msgid "Toggle fullscreen"
+msgstr "להחליף למסך מלא"
+
+msgid "URL or releative path to the image"
+msgstr "כתובת URL או נתיב יחסי לתמונה"
+
+msgid "Use 6 colums for viewports >= 1680px"
+msgstr "להשתמש ב-6 עמודות עבור רוחבי מסך >= 1680 פיקסלים"
+
+msgid "Use colored share buttons instead of icons"
+msgstr "להשתמש בכפתורי שיתוף מודגשים במקום סמלים"
+
+msgid "Use description rather than title for images"
+msgstr "להשתמש בתיאור במקום כותרת לתמונות"
+
+msgid "Use full width containers that span the entire width of the viewport"
+msgstr "להשתמש במיכלים ברוחב מלא שמכסים את רוחב המסך"
+
+msgid "Zoom in/out"
+msgstr "להתקרב/להתרחק"
+
+msgid "center-aligned h5 heading"
+msgstr "כותרת h5 ממורכזת במרכז"
+
+msgid "directly in the navigation bar"
+msgstr "ישירות בתפריט הניווט"
+
+msgid "Infinite looping"
+msgstr "לולאת אינסוף"
+
+msgid "Integrate lower navbar"
+msgstr "שלב תחתון לשורת ניווט"
+
+msgid "Issue tracker"
+msgstr "מעקב איסורים"
+
+msgid "Link thumbnail to"
+msgstr "קישור תמונה ממוזערת אל"
+
+msgid "List view"
+msgstr "תצוגת רשימה"
+
+msgid "Never"
+msgstr "אף פעם"
+
+msgid "Next (arrow right)"
+msgstr "הבא (חץ ימין)"
+
+msgid "On mobile devices only"
+msgstr "על מכשירים ניידים בלבד"
+
+msgid "Page header"
+msgstr "כותרת עמוד"
+
+msgid "PhotoSwipe Slideshow"
+msgstr "מצגת PhotoSwipe"
+
+msgid "Photoswipe Slideshow (Mobile devices only)"
+msgstr "מצגת Photoswipe (מכשירים ניידים בלבד)"
+
+msgid "Picture details"
+msgstr "פרטי תמונה"
+
+msgid "Picture details page"
+msgstr "עמוד פרטי תמונה"
+
+msgid "Picture info display position"
+msgstr "מיקום תצוגת מידע תמונה"
+
+msgid "Picture page display"
+msgstr "תצוגת עמוד תמונה"
+
+msgid "Previous (arrow left)"
+msgstr "הקודם (חץ שמאל)"
+
+msgid "Share"
+msgstr "שיתוף"
+
+msgid "Show a jumbotron banner on the categroy pages."
+msgstr "הצגת באנר Jumbotron בעמודי הקטגוריות"
+
+msgid "Show basic EXIF metadata"
+msgstr "הצגת מטה-נתוני EXIF בסיסיים"
+
+msgid "Show image caption"
+msgstr "הצגת תיאור תמונה"
+
+msgid "Components"
+msgstr "רכיבים"
+
+msgid "Description display style"
+msgstr "סגנון תצוגת תיאור"
+
+msgid "Disabled"
+msgstr "מושבת"
+
+msgid "Discover"
+msgstr "גלה"
+
+msgid "Display a site logo image instead of plain text"
+msgstr "הצג תמונת לוגו של האתר במקום טקסט פשוט"
+
+msgid "Display categories as Bootstrap media wells"
+msgstr "הצג קטגוריות כקרונות מדיה של Bootstrap"
+
+msgid "Display category description in grid view"
+msgstr "הצג תיאור קטגוריה בתצוגת רשת"
+
+msgid "Display number of images in album and subalbums"
+msgstr "הצג מספר תמונות באלבום ובתתי אלבומים"
+
+msgid "Display the currently selected image in the middle. Works best with infinite looping enabled."
+msgstr "הצג את התמונה שנבחרה כעת באמצע. עובד הכי טוב עם חזרה אינסופית מאופשרת."
+
+msgid "Enable PhotoSwipe fullscreen slideshow. Disable if you prefer to use Plugins like Fotorama or Piwigo's default slideshow."
+msgstr "הפעל מצגת מלאה במסך של PhotoSwipe. השבת אם אתה מעדיף להשתמש בתוספים כמו Fotorama או מצגת ברירת המחדל של Piwigo."
+
+msgid "Enable the slick carousel below the main image on the picture page"
+msgstr "הפעל את הקרוסלה החלקה מתחת לתמונה הראשית בדף התמונה"
+
+msgid "Enabled"
+msgstr "מופעל"
+
+msgid "Endlessly scroll through album images"
+msgstr "גלישה אינסופית דרך תמונות אלבום"
+
+msgid "For more information on metadata visit"
+msgstr "למידע נוסף על מטא-נתונים בקרו ב"
+
+msgid "Full width layout"
+msgstr "פריסה ברוחב מלא"
+
+msgid "Fullscreen"
+msgstr "מסך מלא"
+
+msgid "Grid view"
+msgstr "תצוגת רשת"
+
+msgid "HTML 5 canvas"
+msgstr "קנבס HTML 5"
+
+msgid "Hero image"
+msgstr "תמונת גיבור"
+
+msgid "If you find any issues, please report them to the"
+msgstr "אם מצאתם בעיות, אנא דווחו עליהם ל"
+
+msgid "A color theme from"
+msgstr "ערכת צבע מתוך"
+
+msgid "A mobile-ready theme based on Bootstrap 4"
+msgstr "ערכת ניידת מבוססת על Bootstrap 4"
+
+msgid "Advanced"
+msgstr "מתקדם"
+
+msgid "Always"
+msgstr "תמיד"
+
+msgid "Appearance"
+msgstr "מראה"
+
+msgid "AutoPlay"
+msgstr "הפעלה אוטומטית"
+
+msgid "Autoplay interval"
+msgstr "מרווח הפעלה אוטומטית"
+
+msgid "Banner style"
+msgstr "סגנון באנר"
+
+msgid "Basic"
+msgstr "בסיסי"
+
+msgid "Bootstrap Darkroom's custom dark color theme"
+msgstr "ערכת צבע כהה מותאמת אישית של Bootstrap Darkroom"
+
+msgid "Bootstrap theme"
+msgstr "ערכת Bootstrap"
+
+msgid "Bootstrap's default theme"
+msgstr "ערכת ברירת המחדל של Bootstrap"
+
+msgid "Bootswatch theme"
+msgstr "ערכת Bootswatch"
+
+msgid "Bug reports and feature requests"
+msgstr "דיווחי באגים ובקשות לתכונות"
+
+msgid "By"
+msgstr "על ידי"
+
+msgid "Card grid below the image"
+msgstr "רשת כרטיסים מתחת לתמונה"
+
+msgid "Category page display"
+msgstr "תצוגת עמוד קטגוריה"
+
+msgid "Center mode"
+msgstr "מצב מרכז"
+
+msgid "Close (Esc)"
+msgstr "סגירה (Esc)"
+
+msgid "Color theme"
+msgstr "ערכת צבע"
+
+msgid "Display number of images in breadcrumb"
+msgstr "הצג מספר תמונות בשביל ניווט"
+
