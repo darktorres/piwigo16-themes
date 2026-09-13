@@ -14,17 +14,24 @@ zero knowledge of `themeconf.inc.php`, so an unported theme simply can't
 be activated (`ThemeRegistry::loadManifest()` throws `ThemeValidationException`,
 "no validated manifest," for anything without a real `theme.json`).
 
-**Reverted 2026-08-25: zero themes are ported right now.** The 51
-`*_17.0.0/` ports that existed (50 from the 2026-08-14 "Verified
-migration outcome" table below, plus one entry with no matching
-directory) were found not to have been ported properly, the same
-quality problem as `../piwigo16-plugins`'s ports — see that repo's
-`CLAUDE.md` for the concrete AdminTools example. All port directories
-and zips, and their `manifest.json` entries, were deleted; re-porting
-starts fresh, this time with more rigorous verification before calling
-anything done. Remaining first-party/bundled theme targets, still
-unstarted in the target repo's own `themes/` directory (P29.6):
-`elegant_16.3.0`, `modus_16.3.0.1`, `smartpocket_16.3.0`.
+**Reverted 2026-08-25, then re-ported properly.** The 51 `*_17.0.0/`
+mechanical-batch ports that existed at that date (50 from the 2026-08-14
+"Verified migration outcome" table below, plus one entry with no
+matching directory) were found not to have been ported properly, the
+same quality problem as `../piwigo16-plugins`'s ports — see that repo's
+`CLAUDE.md` for the concrete AdminTools example. All were deleted;
+re-porting started fresh, one theme at a time through a rigorous
+individual-analysis process instead. **Two real ports exist as of
+2026-09-12: `modus_17.0.0/` (P29.6, substantively complete) and
+`bootstrap_darkroom_17.0.0/` (P61, Phases 1-6 done, 7-10 in progress)** —
+see `THEME_PORTING_AUDIT.md`'s `Migrated` column for both rows and
+`../piwigo17-rewrite/docs/theme-porting/modus-port-analysis.md`/
+`bootstrap-darkroom-port-analysis.md` for the design work behind each.
+Remaining first-party/bundled theme targets, still unstarted in the
+*target repo's own* `themes/` directory (a separate, deliberately
+different thing from a sibling-repo port here — P29.6/P61 landed
+`modus`/`bootstrap_darkroom` in this repo instead, not bundled into
+`piwigo17-rewrite/themes/`): `elegant_16.3.0`, `smartpocket_16.3.0`.
 (An earlier `elegant_17.0.0/` WIP port existed only as an uncommitted
 working-tree state in a prior session and is gone — not on disk, never
 committed, no history of it anywhere in this repo. Don't reference it as
@@ -53,7 +60,7 @@ event-class lookup recipe from the plugins guide applies unchanged.
 has: `parent` (parent theme id for inheritance), `loadParentCss`,
 `loadParentLocalHead`, `assets`, `localHead` (a template fragment
 injected into `<head>`), `colorscheme`, `useStandardPages`, `iconDir`,
-`imgDir`, `mimeIconDir`. Schema:
+`adminIconDir`, `imgDir`, `mimeIconDir`. Schema:
 `../piwigo17-rewrite/docs/schemas/theme.schema.json`. Same hard
 requirement as plugins: `id` must equal the installed directory
 basename, or `ThemeRegistry::loadManifest()` throws.
@@ -81,8 +88,9 @@ basename, or `ThemeRegistry::loadManifest()` throws.
   recognized at all — there's no 2.7-style `.class.php` check for
   themes the way plugins have one. Don't assume such a file is
   load-bearing; only the `admin/maintain.inc.php` path counts. 29 real
-  themes in this repo have one, including both remaining P29.6 theme
-  targets, `smartpocket_16.3.0` and `modus_16.3.0.1`.
+  themes in this repo have one, including `smartpocket_16.3.0` (still a
+  bundling target, see above) and `modus_16.3.0.1` (now a real
+  `modus_17.0.0/` port).
 - The base `ThemeMaintain` class
   (`piwigo16/include/functions_plugins.inc.php:73-95`) only declares
   **3 hooks**, not 5: `activate($theme_version): array`,
@@ -132,11 +140,14 @@ extensible on demand), the mutate-in-place `dispatch()` contract for any
 filter event a theme does subscribe to, the event-class lookup via
 `docs/events-legacy-map.md`, the `$template->assign()` →
 `template()->concat()` rebuild, the zip-repackaging requirement (bare
-`<id>` internal folder, e.g. `bakary_17.0.0.zip` → `bakary/`), and the
-`manifest.json` `<id>_17.0.0` bookkeeping (`revision_id:
-"local-<id>-<version>"`, now a real precedent across all 50 ported
-themes, still not formal policy). Verify end-to-end against a live
-`piwigo17-rewrite` instance before calling a theme port done.
+`<id>` internal folder, e.g. `modus_17.0.0.zip` → `modus/`, confirmed
+directly against the real zip's own contents), and the `manifest.json`
+`<id>_17.0.0` bookkeeping (`revision_id: "local-<id>-<version>"`, a real
+precedent from `modus_17.0.0`/`bootstrap_darkroom_17.0.0` — the 50
+mechanical-batch ports that previously grounded this claim were the ones
+deleted in the 2026-08-25 revert, still not formal policy). Verify
+end-to-end against a live `piwigo17-rewrite` instance before calling a
+theme port done.
 
 ### Known gaps beyond one theme's lifecycle hooks
 
@@ -144,10 +155,18 @@ Same methodology as `../piwigo16-plugins/CLAUDE.md`'s own "Known gaps"
 section: surveyed all 137 themes in this repo via a byte-level scan
 (not `grep` — same ISO-8859-1-encoding caveat as the plugins repo can
 apply here too), and adversarially checked against real dispatch code.
-Full per-theme breakdown: `THEME_PORTING_AUDIT.md`.
+Full per-theme breakdown: `THEME_PORTING_AUDIT.md`. Revalidated
+2026-09-12 directly against `../piwigo17-rewrite`'s current
+`ExtensionContext` source now that its own refactoring campaigns are
+substantively complete — the 137-theme inventory is unchanged; the
+bullets below are updated in place, not appended, and cross-reference
+the two port-analysis docs' own Tier-numbered items
+(`../piwigo17-rewrite/docs/theme-porting/modus-port-analysis.md`/
+`bootstrap-darkroom-port-analysis.md`) wherever a capability those docs
+flagged missing has since landed.
 
 - **Admin settings pages — same as plugins: no raw-include path exists
-  at all anymore, every one needs a real rewrite.** 35/137 themes (26%)
+  at all anymore, every one needs a real rewrite.** 35/137 themes (25%)
   ship their own `admin/admin.inc.php` settings page. `Controller\
   Admin\ThemeSubController` used to `include_once` a theme's raw
   `admin/admin.inc.php`, which fataled for the 3/35 using `global
@@ -159,8 +178,10 @@ Full per-theme breakdown: `THEME_PORTING_AUDIT.md`.
   bootForSettingsPage()`.
 - **Raw DB access in maintain hooks — still fully open**: 22/137 themes
   (16%) call `pwg_query()` in `admin/maintain.inc.php` —
-  `modus_16.3.0.1` (cited above) is one concrete example, not the only
-  one. `ExtensionContext` still has no general DB surface.
+  `modus_16.3.0.1` (cited above, now a real `modus_17.0.0/` port) is one
+  concrete example, not the only one. `ExtensionContext` still has no
+  general DB surface — only the narrow `images()`/`users()`/`themes()`
+  read facades and `imagesWrite()`/`categoriesWrite()` write facades.
 - **Settings-delete — closed, same as plugins.** Only 1/137 themes
   (`smartpocket_16.3.0`, cited above) calls `conf_delete_param()` in its
   maintain hook — vs. 95/406 (23%) in `../piwigo16-plugins` — but
@@ -183,10 +204,46 @@ Full per-theme breakdown: `THEME_PORTING_AUDIT.md`.
   migration run: `Versa_0.7` and `simpleng_15.b` both call
   `pwg_set_session_var('show_metadata', true)` unconditionally at
   `themeconf.inc.php` load time — a write to the same shared,
-  un-namespaced core session key `PictureController.php`/
-  `SessionService.php` still read/write in `piwigo17-rewrite`
-  today. Same "check for the wrapper functions too" correction applies
-  to `../piwigo16-plugins/CLAUDE.md`'s own `$_SESSION` count.
+  un-namespaced core session key. Now closed:
+  `ExtensionContext::isShowMetadataEnabled()`/`setShowMetadataEnabled()`
+  read/write it directly (added for `bootstrap_darkroom` itself, P61),
+  alongside `coreIndexDeriv()`/`corePictureDeriv()`/
+  `setCorePictureDeriv()` for the other two shared core session keys
+  (`pwg_index_deriv`/`pwg_picture_deriv`) a theme might need — added for
+  `modus`'s own HDPI-aware derivative-size logic. Same "check for the
+  wrapper functions too" correction applies to
+  `../piwigo16-plugins/CLAUDE.md`'s own `$_SESSION` count.
+- **Cookies — closed.** `ExtensionContext::cookies(): ExtensionCookie`
+  (namespaced `pwg_*` cookie read/write) exists now, added for `modus`'s
+  own `?skin=`-adjacent capability probes.
+- **`ImageStdParams`, `Paths`, current-section state — all closed.**
+  `imageStdParams(): ImageStdParams` (a settings page listing real
+  derivative-size choices, `modus`), `paths(): Paths` (a theme-owned
+  settings file under the site's local directory, `bootstrap_darkroom`'s
+  own `custom.css`), and `currentSection(): ?SectionContext` (real
+  `isHomepage`/section/category/items state, `bootstrap_darkroom`'s own
+  `checkIfHomepage()`/`stripBreadcrumbs()`) are all real
+  `ExtensionContext` accessors now — none existed when this section was
+  first written.
+- **`CurrentConfig::$tagLettersColumnNumber`/`$fileExtensions` — closed.**
+  Both are confirmed plain mutable public properties, not `private(set)`
+  — `$context->config()->tagLettersColumnNumber = ...` and appending to
+  `$fileExtensions` both work directly from `boot()`, no extra capability
+  needed for either (`modus`'s per-device column count,
+  `bootstrap_darkroom`'s own video-extension registration).
+- **Theme/plugin translation auto-loading — closed, as designed.**
+  `LangService::loadLanguageForPlugin()`/`isInstalledLocale()` are
+  deleted; `ThemeRegistry::bootCurrent()` now calls
+  `$this->lang->load('theme.lang', ...)` directly, and `PluginRegistry`
+  implements `Core\SubscriberInterface`, subscribing to
+  `Lang\Event\LoadingLang` to load each booted plugin's own
+  `plugin.lang` — confirmed directly in both classes' current source,
+  the asymmetric design both `modus`'s and `bootstrap_darkroom`'s own
+  port-analysis docs converged on independently.
+- **`GetPageAssets` theme-JS delivery — no longer a bare mechanism.**
+  `Template.php`/`Renderer.php` are real, non-test production consumers
+  now; a theme's own `subscribedEvents() => [GetPageAssets::class =>
+  ...]` handler reaches a real page, not just a unit test.
 
 ### New gap categories, found only by attempting a real migration (2026-08-14)
 

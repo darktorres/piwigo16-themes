@@ -8,6 +8,17 @@ source. Same methodology and caveat as
 not a runtime test -- see "Verified migration outcome" below for what that
 meant in practice for themes specifically.
 
+Revalidated 2026-09-12: the 137-theme inventory is unchanged (every row
+below still has a matching directory; the only other new directory,
+`MockTestTheme_17.0.0/`, is a Browser-test fixture, outside scope).
+`modus_16.3.0.1`/`bootstrap_darkroom_16.d` now have real `modus_17.0.0/`/
+`bootstrap_darkroom_17.0.0/` ports (done via the individual-analysis
+process, not the reverted batch below) -- their `Migrated` cells are
+updated accordingly, but neither joins the outcome table/counts below,
+which stays an exact historical record of that one 2026-08-14 run.
+`CLAUDE.md`'s own "Known gaps" section is updated in place with the
+`ExtensionContext` capabilities that landed while porting them.
+
 ## Verified migration outcome (2026-08-14)
 
 **Reverted 2026-08-25.** The "genuinely clean" verdict below turned out not
@@ -68,7 +79,9 @@ folders (`Borealis_1.0.1`: 6 color variants; `Pack_D1_1_0_4`,
 `Pack_blue_v2_0_5`, `Pack_grey_v2_0_5`: 2-3 sub-themes each; `yoga_os_2`: an
 OS_* theme-family pack). Each real sub-theme inside needs its own separate
 port; the wrapping directory itself isn't a portable unit.
-A third, large bucket (11 themes) turned out not to be real, portable Piwigo
+A third, large bucket (10 themes -- corrected 2026-09-12, the list right
+after this sentence and the per-theme table's own `stopped:not-a-real-extension`
+tag both count 10, not 11) turned out not to be real, portable Piwigo
 2.x+ themes at all -- PhpWebGallery-era "template" packages (2005-2006,
 `piwigo_compat` as low as `["1.4"]`) with zero PHP files anywhere, predating
 `themeconf.inc.php` entirely (`mixmax-1.0.0`, `phpwebgallery-jillij-v7`,
@@ -140,7 +153,7 @@ begin with).
 |bakary|none|-|-|-|-|-|-|-|ported|
 |blacknblue|none|-|-|-|-|-|-|-|stopped:legacy-template-family|
 |blancmontxl_15.a|inc-proc|-|yes|risky|-|-|-|-|-|
-|bootstrap_darkroom_16.d|none|-|-|risky*|-|-|-|-|-|
+|bootstrap_darkroom_16.d|none|-|-|risky*|-|-|-|-|in-progress (P61, see below)|
 |bootstrapdefault-1.0.7|none|-|-|risky*|-|-|-|-|-|
 |Borealis_1.0.1|none|-|-|-|-|-|-|-|stopped:theme-pack-bundle|
 |Bubble_1.0.5|none|-|-|-|-|-|-|-|stopped:legacy-template-family|
@@ -186,7 +199,7 @@ begin with).
 |marine-1.0.0|none|-|-|-|-|-|-|-|ported|
 |Metal_1.2|none|-|-|-|-|-|-|-|ported|
 |mixmax-1.0.0|none|-|-|-|-|-|-|-|stopped:not-a-real-extension|
-|modus_16.3.0.1|inc-proc|-|yes|risky*|-|-|-|-|-|
+|modus_16.3.0.1|inc-proc|-|yes|risky*|-|-|-|-|ported (P29.6, see below)|
 |Moewp|none|-|-|-|-|-|-|-|ported|
 |montblanc_v1.0.4|none|-|-|-|-|-|-|-|ported|
 |montblancxl-fun|none|-|-|-|-|-|-|-|ported|
