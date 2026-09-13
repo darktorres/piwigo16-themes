@@ -687,6 +687,14 @@
     color: var(--darkroom-color-text-muted);
   }
 
+  .darkroom-share-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-block-end: 1rem;
+  }
+
   .darkroom-picture-info {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));

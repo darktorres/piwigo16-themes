@@ -6,7 +6,11 @@ namespace Piwigo\Theme\BootstrapDarkroom;
 
 use Closure;
 use Override;
+use Piwigo\Asset\Event\GetPageAssets;
+use Piwigo\Controller\Event\RenderElementContent;
+use Piwigo\Controller\Projection\PictureElement;
 use Piwigo\Core\View;
+use Piwigo\Image\ImageStdParams;
 use Piwigo\Metadata\Event\FormatExifData;
 use Piwigo\PluginConfig\ExtensionContext;
 use Piwigo\PluginConfig\ExtensionInterface;
@@ -50,6 +54,16 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
     private const string SETTINGS_KEY = 'bootstrap_darkroom';
 
     private ?ExtensionContext $context = null;
+
+    /**
+     * Set by `onRenderElementContent()`, read by `onGetPageAssets()` --
+     * both fire once per request, in that order (`RenderElementContent`
+     * dispatches from `PictureController` well before `Renderer::render()`
+     * ever calls `Template::dispatchPageAssetsOnce()`), and only the
+     * picture page ever dispatches `RenderElementContent` at all, so this
+     * stays null on every other page.
+     */
+    private ?PictureElement $currentPicture = null;
 
     /**
      * Real legacy `themeconf.inc.php` boot-time video-extension
@@ -120,7 +134,83 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
     {
         return [
             FormatExifData::class => $this->onFormatExifData(...),
+            RenderElementContent::class => $this->onRenderElementContent(...),
+            GetPageAssets::class => $this->onGetPageAssets(...),
         ];
+    }
+
+    /**
+     * Read-only observer: captures the picture page's own current image
+     * for `onGetPageAssets()` to build absolute share URLs from --
+     * `$event->content` (the mutable field other, real handlers populate)
+     * is never touched here.
+     */
+    public function onRenderElementContent(RenderElementContent $event): RenderElementContent
+    {
+        $this->currentPicture = $event->currentPicture;
+
+        return $event;
+    }
+
+    /**
+     * Carries this theme's own social-share settings into `picture.latte`
+     * via the real, established `assignContext()` pattern (see
+     * `BootstrapDarkroomSocialSharingPageContext`'s own docblock) --
+     * `PictureView` is a core class this theme can't add properties to,
+     * and `GetPageAssets` is the safe, already-proven hook for this
+     * (fires once per page, after `CurrentTemplate` is set, same timing
+     * `modus`'s own `onGetPageAssets()` uses for its page-banner
+     * visibility flag).
+     */
+    public function onGetPageAssets(GetPageAssets $event): GetPageAssets
+    {
+        $settings = $this->currentSettings();
+        [$pictureUrl, $largeImageUrl] = $this->buildAbsoluteShareUrls();
+
+        $this->requireContext()->template()->assignContext(new BootstrapDarkroomSocialSharingPageContext(
+            enabled: $settings->socialEnabled,
+            buttons: $settings->socialButtons,
+            twitter: $settings->socialTwitter,
+            facebook: $settings->socialFacebook,
+            pinterest: $settings->socialPinterest,
+            vk: $settings->socialVk,
+            pictureUrl: $pictureUrl,
+            largeImageUrl: $largeImageUrl,
+        ));
+
+        return $event;
+    }
+
+    /**
+     * `UrlServiceInterface::makePictureUrl()`/derivative `getUrl()` both
+     * build page-relative URLs by default (`getRootUrl()`, a `../`-chain
+     * prefix) -- wrong for a link opened on an external site. Toggling
+     * `setMakeFullUrl()` first is the same real, established pattern
+     * `FeedController` already uses for this exact problem (an absolute
+     * picture URL needed outside this install).
+     *
+     * @return array{0: ?string, 1: ?string}
+     */
+    private function buildAbsoluteShareUrls(): array
+    {
+        if ($this->currentPicture === null) {
+            return [null, null];
+        }
+
+        $urlService = $this->requireContext()->url();
+        $urlService->setMakeFullUrl();
+        try {
+            $pictureUrl = $urlService->makePictureUrl([
+                'image_id' => $this->currentPicture->image->id->value,
+                'image_file' => $this->currentPicture->image->file,
+            ]);
+            $largeImageDerivative = $this->currentPicture->derivatives[ImageStdParams::LARGE] ?? null;
+            $largeImageUrl = $largeImageDerivative?->getUrl();
+        } finally {
+            $urlService->unsetMakeFullUrl();
+        }
+
+        return [$pictureUrl, $largeImageUrl];
     }
 
     /**

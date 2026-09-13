@@ -6,21 +6,23 @@
   (`BootstrapDarkroomThemeSettings`'s own docblock) -- this file is the
   single surviving "cards" layout, consolidated, not one of several.
 
-  Known, documented gap: legacy's own social-share buttons
-  (`$theme_config->social_*`) are NOT ported here. `BootstrapDarkroomThemeSettings`
-  already carries the real toggle fields (Phase 3), but there is no
-  established channel for a theme's own settings blob to reach a
-  CORE-rendered page's template vars -- `PictureView` (core) exposes
-  real plugin extension points (`$pluginPictureButtons`/
-  `$pluginPictureActions`/`$pluginPictureInfoRows`, all populated via
-  `Template::addPictureButton()`/etc.) but `ExtensionContext` has no
-  passthrough to any of them today, and finding/subscribing to the
-  right lifecycle event is real, new core-touching work beyond this
-  port's already-approved Phase 1 additions -- not solved speculatively
-  here. The share button URLs themselves need no settings at all (built
-  from `$current`'s own title/page URL, matching legacy's exact
-  `onclick="window.open(...)"` pattern) -- only *which* buttons show is
-  settings-gated, which is the actual missing plumbing.
+  Correction, found starting Phase 7: the social-share gap noted here
+  earlier was wrong -- `assignContext()` (`Piwigo\Core\TemplatePageContext`)
+  IS the real, already-established channel for a theme's own settings to
+  reach a core-rendered page's template vars (confirmed:
+  `Template::renderView()` merges `$this->vars` -- populated by
+  `assignContext()` -- with the View's own `get_object_vars()` for every
+  render, `Template.php:821`; `modus`'s own real, shipped
+  `ModusPageBannerVisibilityPageContext` already uses exactly this
+  pattern for the same kind of problem). `$pluginPictureButtons`/etc. was
+  the wrong mechanism to reach for -- those are plugin CONTENT-injection
+  points, not a settings channel; this page only needed the latter.
+  `Theme::onGetPageAssets()` now assigns `BootstrapDarkroomSocialSharingPageContext`
+  (`DARKROOM_SOCIAL_*` vars below) every request, real and wired.
+  No icon glyphs exist for Twitter/Facebook/Pinterest/VK in this theme's
+  `pwg-icon` font (confirmed: zero matches) -- rendered as plain text
+  links instead of legacy's Font-Awesome-icon buttons, a real, honest
+  simplification, not a placeholder.
 
   Also out of scope here, confirmed real Phase 7 work: the thumbnail
   filmstrip carousel (`slick-carousel` dropped for a CSS `scroll-snap`
@@ -148,6 +150,39 @@
         <p n:if="isset($uSlideshowStop)"><a href="{$uSlideshowStop}">{='stop the slideshow'|translate}</a></p>
       </div>
     </div>
+
+    {if $DARKROOM_SOCIAL_ENABLED and isset($DARKROOM_SOCIAL_PICTURE_URL)}
+      <div class="darkroom-share-buttons">
+        <a
+          n:if="$DARKROOM_SOCIAL_TWITTER"
+          href="https://twitter.com/share?text={$navCurrent->element->title}&amp;url={$DARKROOM_SOCIAL_PICTURE_URL}"
+          onclick="window.open(this.href, 'twitter-share', 'width=550,height=235'); return false;"
+          title="{='Share on Twitter'|translate}"
+          class="{if $DARKROOM_SOCIAL_BUTTONS}darkroom-btn{else}darkroom-icon-btn{/if}"
+        >{='Share on Twitter'|translate}</a>
+        <a
+          n:if="$DARKROOM_SOCIAL_FACEBOOK"
+          href="https://www.facebook.com/sharer/sharer.php?u={$DARKROOM_SOCIAL_PICTURE_URL}"
+          onclick="window.open(this.href, 'facebook-share', 'width=580,height=296'); return false;"
+          title="{='Share on Facebook'|translate}"
+          class="{if $DARKROOM_SOCIAL_BUTTONS}darkroom-btn{else}darkroom-icon-btn{/if}"
+        >{='Share on Facebook'|translate}</a>
+        <a
+          n:if="$DARKROOM_SOCIAL_PINTEREST"
+          href="https://www.pinterest.com/pin/create/button/?url={$DARKROOM_SOCIAL_PICTURE_URL}{if isset($DARKROOM_SOCIAL_LARGE_IMAGE_URL)}&amp;media={$DARKROOM_SOCIAL_LARGE_IMAGE_URL}{/if}"
+          onclick="window.open(this.href, 'pinterest-share', 'width=490,height=530'); return false;"
+          title="{='Pin on Pinterest'|translate}"
+          class="{if $DARKROOM_SOCIAL_BUTTONS}darkroom-btn{else}darkroom-icon-btn{/if}"
+        >{='Pin on Pinterest'|translate}</a>
+        <a
+          n:if="$DARKROOM_SOCIAL_VK"
+          href="https://vkontakte.ru/share.php?url={$DARKROOM_SOCIAL_PICTURE_URL}{if isset($DARKROOM_SOCIAL_LARGE_IMAGE_URL)}&amp;image={$DARKROOM_SOCIAL_LARGE_IMAGE_URL}{/if}"
+          onclick="window.open(this.href, 'vk-share', 'width=490,height=530'); return false;"
+          title="{='Share on VK'|translate}"
+          class="{if $DARKROOM_SOCIAL_BUTTONS}darkroom-btn{else}darkroom-icon-btn{/if}"
+        >{='Share on VK'|translate}</a>
+      </div>
+    {/if}
 
     <div class="darkroom-picture-info">
       <div class="darkroom-info-column">
