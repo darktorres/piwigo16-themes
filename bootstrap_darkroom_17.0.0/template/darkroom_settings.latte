@@ -4,6 +4,30 @@
 
 <form method="post" action="">
   <fieldset>
+    <legend>{='Page header'|translate}</legend>
+    <label>
+      {='Banner style'|translate}
+      <select name="page_header_style">
+        <option value="jumbotron" {if $settings->pageHeaderStyle === 'jumbotron'}selected{/if}>{='Jumbotron'|translate}</option>
+        <option value="hero" {if $settings->pageHeaderStyle === 'hero'}selected{/if}>{='Hero image'|translate}</option>
+        <option value="disabled" {if $settings->pageHeaderStyle === 'disabled'}selected{/if}>{='Disabled'|translate}</option>
+      </select>
+    </label>
+    <br>
+    <label>
+      {='Background image'|translate}
+      <input
+        type="text"
+        name="page_header_image"
+        size="50"
+        value="{$settings->pageHeaderImage}"
+        placeholder="{='URL or relative path to the image'|translate}"
+      >
+    </label>
+    <span class="info">{='Only used by the Hero image style'|translate}</span>
+  </fieldset>
+
+  <fieldset>
     <legend>{='Site logo'|translate}</legend>
     <label class="font-checkbox">
       <span class="icon-check"></span>

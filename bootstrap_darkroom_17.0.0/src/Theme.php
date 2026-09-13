@@ -219,6 +219,10 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
         $context->template()->assignContext(new BootstrapDarkroomViewModePageContext(
             viewMode: $context->cookies()->get('view') === 'list' ? 'list' : 'grid',
         ));
+        $context->template()->assignContext(new BootstrapDarkroomPageHeaderPageContext(
+            style: $settings->pageHeaderStyle,
+            image: $settings->pageHeaderImage,
+        ));
         // Real legacy `caps.ts`-style cookie-path passthrough (see
         // `modus`'s own `Theme.php`, `new CookieService()->cookiePath()`)
         // -- `js/view-toggle.ts` needs this to write the SAME cookie path

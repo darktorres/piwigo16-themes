@@ -616,6 +616,61 @@
     margin: 0;
   }
 
+  /**
+   * P61 closing work: real legacy `header.tpl`'s own "Jumbotron"/"Hero
+   * image" page-banner styles (BootstrapDarkroomPageHeaderPageContext),
+   * found missing during the live install-and-compare validation pass
+   * against a real Piwigo 16.x reference instance -- `layout.latte`'s
+   * `{block pageBanner}` had a real content seam but zero CSS, so
+   * `#theHeader` rendered as bare unstyled text. Legacy's real
+   * `$jumbotron-bg: $black` (scss/darkroom-colors/_variables.scss) maps
+   * directly to this file's own `--darkroom-color-black`.
+   */
+  .darkroom-page-header {
+    margin-block-end: 1.5rem;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+
+  .darkroom-page-header--jumbotron {
+    background: var(--darkroom-color-black);
+    color: var(--darkroom-color-white);
+  }
+
+  .darkroom-page-header--jumbotron #theHeader h1,
+  .darkroom-page-header--jumbotron #theHeader h2 {
+    color: var(--darkroom-color-white);
+  }
+
+  .darkroom-page-header--hero {
+    min-height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--darkroom-color-black);
+    background-position: center center;
+    background-size: cover;
+    position: relative;
+  }
+
+  .darkroom-page-header--hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0.4);
+  }
+
+  .darkroom-page-header--hero .darkroom-page-header-content {
+    position: relative;
+    max-width: 880px;
+    color: var(--darkroom-color-white);
+  }
+
+  .darkroom-page-header--hero .darkroom-page-header-content h1,
+  .darkroom-page-header--hero .darkroom-page-header-content h2 {
+    color: var(--darkroom-color-white);
+  }
+
   .darkroom-search-results {
     margin-block-end: 1rem;
   }

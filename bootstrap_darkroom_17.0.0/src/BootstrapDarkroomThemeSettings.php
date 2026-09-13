@@ -20,9 +20,7 @@ namespace Piwigo\Theme\BootstrapDarkroom;
  * `bootstrap_theme`/`bootswatch_theme`/`material_color`/`navbar_*`/
  * `fluid_width*` (Bootstrap skin/grid selection -- one fixed palette,
  * framework-free CSS, no per-skin navbar classes to compute);
- * `page_header*` (Bootstrap "jumbotron"/"fancy hero" banner styles --
- * core's own generic `pageBanner`/`RenderPageBanner` mechanism replaces
- * this, no per-theme variant needed); `category_wells` (a Bootstrap
+ * `category_wells` (a Bootstrap
  * "media well" display mode); `comments_type`/
  * `comments_disqus_shortname` (confirmed zero Disqus integration
  * anywhere in this fork, P61 Phase 2); `tag_cloud_type` (the canvas
@@ -30,6 +28,27 @@ namespace Piwigo\Theme\BootstrapDarkroom;
  * `picture_info` (collapsed to one shared cards layout, no user choice
  * left); `slick_*` (the slick-carousel library itself is dropped for a
  * native CSS `scroll-snap` filmstrip with no settings of its own).
+ *
+ * **Correction (found during the live install-and-compare validation
+ * pass against a real Piwigo 16.x reference instance, P61 closing
+ * work): `page_header`/`page_header_image` are real, kept fields, not
+ * dropped.** An earlier version of this docblock claimed core's own
+ * generic `pageBanner`/`RenderPageBanner` mechanism made a per-theme
+ * variant unnecessary -- that was wrong: core only ever supplies the
+ * banner's *content*, never a visual treatment for it, and this
+ * theme's own `layout.latte` shipped with zero CSS for `#theHeader`,
+ * so the real legacy default (a full-width dark "Jumbotron" hero box)
+ * rendered as bare unstyled text. `pageHeaderStyle`/`pageHeaderImage`
+ * restore real parity with legacy's exact 3-way choice
+ * (`jumbotron`/`hero`/`disabled` -- `fancy` renamed `hero` here, this
+ * port's own vocabulary). `page_header_full` ("span the full viewport
+ * height") and `page_header_both_navs` ("integrate lower navbar") are
+ * still dropped: both exist only to configure legacy's own
+ * scroll-driven navbar-opacity JS effect (`header.tpl`'s inline
+ * `setNavbarOpacity()`), which this port deliberately does not carry
+ * over -- the `hero` style here is a static CSS background image, the
+ * same "drop the JS behavior, keep a CSS-only equivalent" choice
+ * already made for the navbar/dropdown family (P61 Phase 5-A).
  *
  * `customCss` is deliberately NOT a field here despite being a real,
  * kept feature -- legacy stores it as a *separate file*
@@ -49,7 +68,14 @@ final readonly class BootstrapDarkroomThemeSettings
      */
     public const array THUMBNAIL_CAT_DESC_OPTIONS = ['simple', 'advanced'];
 
+    /**
+     * @var list<string>
+     */
+    public const array PAGE_HEADER_STYLE_OPTIONS = ['jumbotron', 'hero', 'disabled'];
+
     private function __construct(
+        public string $pageHeaderStyle,
+        public ?string $pageHeaderImage,
         public bool $logoImageEnabled,
         public ?string $logoImagePath,
         public bool $photoswipeEnabled,
@@ -77,6 +103,8 @@ final readonly class BootstrapDarkroomThemeSettings
     public static function defaults(): self
     {
         return new self(
+            pageHeaderStyle: 'jumbotron',
+            pageHeaderImage: null,
             logoImageEnabled: false,
             logoImagePath: null,
             photoswipeEnabled: true,
@@ -145,6 +173,14 @@ final readonly class BootstrapDarkroomThemeSettings
             return $value === null ? $default : (bool) $value;
         };
 
+        $pageHeaderStyleRaw = $data['page_header_style'] ?? null;
+        $pageHeaderStyle = is_string($pageHeaderStyleRaw) && in_array($pageHeaderStyleRaw, self::PAGE_HEADER_STYLE_OPTIONS, true)
+            ? $pageHeaderStyleRaw
+            : $defaults->pageHeaderStyle;
+
+        $pageHeaderImageRaw = $data['page_header_image'] ?? null;
+        $pageHeaderImage = is_string($pageHeaderImageRaw) && $pageHeaderImageRaw !== '' ? $pageHeaderImageRaw : null;
+
         $logoImagePathRaw = $data['logo_image_path'] ?? null;
         $logoImagePath = is_string($logoImagePathRaw) && $logoImagePathRaw !== '' ? $logoImagePathRaw : null;
 
@@ -174,6 +210,8 @@ final readonly class BootstrapDarkroomThemeSettings
             : $defaults->photoswipeInterval;
 
         return new self(
+            pageHeaderStyle: $pageHeaderStyle,
+            pageHeaderImage: $pageHeaderImage,
             logoImageEnabled: $bool('logo_image_enabled', $defaults->logoImageEnabled),
             logoImagePath: $logoImagePath,
             photoswipeEnabled: $photoswipeEnabled,
@@ -196,11 +234,13 @@ final readonly class BootstrapDarkroomThemeSettings
     }
 
     /**
-     * @return array{logo_image_enabled: bool, logo_image_path: ?string, photoswipe: bool, photoswipe_interval: int, quicksearch_navbar: bool, cat_descriptions: bool, cat_nb_images: bool, thumbnail_caption: bool, thumbnail_desc: bool, thumbnail_linkto: string, thumbnail_cat_desc: string, thumbnail_nb_images: bool, social_enabled: bool, social_buttons: bool, social_twitter: bool, social_facebook: bool, social_pinterest: bool, social_vk: bool}
+     * @return array{page_header_style: string, page_header_image: ?string, logo_image_enabled: bool, logo_image_path: ?string, photoswipe: bool, photoswipe_interval: int, quicksearch_navbar: bool, cat_descriptions: bool, cat_nb_images: bool, thumbnail_caption: bool, thumbnail_desc: bool, thumbnail_linkto: string, thumbnail_cat_desc: string, thumbnail_nb_images: bool, social_enabled: bool, social_buttons: bool, social_twitter: bool, social_facebook: bool, social_pinterest: bool, social_vk: bool}
      */
     public function toArray(): array
     {
         return [
+            'page_header_style' => $this->pageHeaderStyle,
+            'page_header_image' => $this->pageHeaderImage,
             'logo_image_enabled' => $this->logoImageEnabled,
             'logo_image_path' => $this->logoImagePath,
             'photoswipe' => $this->photoswipeEnabled,

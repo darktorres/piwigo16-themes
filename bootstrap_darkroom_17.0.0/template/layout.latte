@@ -1,11 +1,40 @@
 {*
-  Bare skeleton (P61 Phase 2): forwards to default's own real layout via
-  the ThemeChainLoader-safe absolute-path jump (Piwigo\Template\Latte\
-  ThemeChainLoader, P29.6-U) -- the same mechanism modus's own
-  layout.latte override uses. `loadParentCss: false` (theme.json) means
-  default's own theme.css does not load either, so a page renders with
-  no CSS at all until Phase 4 lands darkroom's own framework-free
-  stylesheet. Real block overrides (page banner, etc.) land in Phase 5/6,
-  not here.
+  Forwards to default's own real layout via the ThemeChainLoader-safe
+  absolute-path jump (Piwigo\Template\Latte\ThemeChainLoader, P29.6-U) --
+  the same mechanism modus's own layout.latte override uses.
+  `loadParentCss: false` (theme.json) means default's own theme.css does
+  not load, so all real styling comes from this theme's own theme.css.
+
+  {block pageBanner} below is the one real structural override: legacy's
+  own `header.tpl` gives the core-supplied $PAGE_BANNER content one of 3
+  visual treatments (Jumbotron/Hero image/Disabled -- this port's own
+  $DARKROOM_PAGE_HEADER_STYLE, BootstrapDarkroomPageHeaderPageContext),
+  which default's own bare `<div id="theHeader">{$PAGE_BANNER}</div>`
+  has no concept of. Found missing during the live install-and-compare
+  validation pass against a real Piwigo 16.x reference instance (P61
+  closing work) -- default's own block renders unconditionally
+  regardless of banner emptiness, matched here via the same
+  `(string) $PAGE_BANNER !== ''` idiom already used elsewhere in this
+  port for the same nullable-Html-cast check.
 *}
 {layout $ROOT_PATH . 'themes/default/template/layout.latte'}
+
+{varType string $DARKROOM_PAGE_HEADER_STYLE}
+{varType string|null $DARKROOM_PAGE_HEADER_IMAGE}
+
+{block pageBanner}
+  {if $DARKROOM_PAGE_HEADER_STYLE !== 'disabled' && (string) $PAGE_BANNER !== ''}
+    {if $DARKROOM_PAGE_HEADER_STYLE === 'hero'}
+      <div
+        class="darkroom-page-header darkroom-page-header--hero"
+        n:attr="style: $DARKROOM_PAGE_HEADER_IMAGE !== null ? 'background-image: url(' . $DARKROOM_PAGE_HEADER_IMAGE . ')' : null"
+      >
+        <div id="theHeader" class="darkroom-page-header-content">{$PAGE_BANNER}</div>
+      </div>
+    {else}
+      <div class="darkroom-page-header darkroom-page-header--jumbotron">
+        <div id="theHeader">{$PAGE_BANNER}</div>
+      </div>
+    {/if}
+  {/if}
+{/block}
