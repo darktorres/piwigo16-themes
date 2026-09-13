@@ -25,6 +25,8 @@ use Piwigo\Config\ConfigRepository;
 use Piwigo\Config\ConfigService;
 use Piwigo\Config\CurrentConfig;
 use Piwigo\Config\DeploymentPolicy;
+use Piwigo\Controller\Projection\PictureContentView;
+use Piwigo\Controller\Projection\PictureElement;
 use Piwigo\Core\AdminContext;
 use Piwigo\Core\ApiContext;
 use Piwigo\Core\CurrentLogger;
@@ -41,6 +43,7 @@ use Piwigo\Db\DbConnection;
 use Piwigo\Db\EntityManagerFactory;
 use Piwigo\Db\TypedRepository;
 use Piwigo\Html\HtmlService;
+use Piwigo\Image\DerivativeImage;
 use Piwigo\Image\ImageRepository;
 use Piwigo\Image\ImageService;
 use Piwigo\Image\ImageStdParams;
@@ -68,6 +71,7 @@ use Piwigo\Tests\Support\CurrentConfigServiceTestFactory;
 use Piwigo\Tests\Support\CurrentConfigTestFactory;
 use Piwigo\Tests\Support\CurrentTemplateTestFactory;
 use Piwigo\Tests\Support\DbTransactionTestOverride;
+use Piwigo\Tests\Support\PictureElementTestFactory;
 use Piwigo\Tests\Support\TemplateTestFactory;
 use Piwigo\Theme\BootstrapDarkroom\BootstrapDarkroomAboutView;
 use Piwigo\Theme\BootstrapDarkroom\BootstrapDarkroomSettingsView;
@@ -410,6 +414,64 @@ final class BootstrapDarkroomThemeIntegrationTest extends IntegrationTestCase
             unlink($customCssPath);
             @rmdir(dirname($customCssPath));
         }
+    }
+
+    /**
+     * Real legacy `themeconf.inc.php`'s own `file_ext` video registration
+     * (P61 Phase 2) has a real second half: `picture_content.latte`'s own
+     * inline `<video>` playback branch for `pathExt === 'mp4'/'m4v'`
+     * (Phase 6-C). Renders the real template end to end -- no fixture
+     * video file needed, since the branch is a pure string comparison on
+     * `PictureElement::$pathExt`, not a real decode/probe of file
+     * contents.
+     */
+    public function testPictureContentRendersARealVideoElementForAnMp4PathExt(): void
+    {
+        $registry = $this->realRegistry();
+        $registry->install('bootstrap_darkroom');
+        $registry->activate('bootstrap_darkroom');
+
+        $template = TemplateTestFactory::build(
+            root: rtrim($this->extractedThemesDir, '/'),
+            theme: 'bootstrap_darkroom',
+        );
+        CurrentTemplateTestFactory::get()
+            ->set($template);
+
+        $registry->bootCurrent(ThemeId::from('bootstrap_darkroom'));
+
+        $jpgElement = PictureElementTestFactory::build();
+        $srcImage = $jpgElement->srcImage;
+        $videoElement = new PictureElement(
+            image: $jpgElement->image,
+            srcImage: $srcImage,
+            derivatives: $jpgElement->derivatives,
+            pathExt: 'mp4',
+            fileExt: 'mp4',
+            url: $jpgElement->url,
+            title: $jpgElement->title,
+            elementUrl: $jpgElement->elementUrl,
+            downloadUrl: $jpgElement->downloadUrl,
+        );
+
+        $view = new PictureContentView(
+            uOriginal: null,
+            altImg: 'A video',
+            cookiePath: '/',
+            pdfViewerFilesizeThreshold: null,
+            current: $videoElement,
+            selectedDerivative: DerivativeImage::getAll($srcImage)[ImageStdParams::LARGE],
+            sizeOptions: [],
+            rootUrl: 'http://example.test/',
+            iconDir: 'themes/default/icon',
+        );
+
+        $html = (string) new Renderer($this->containerGet(CurrentTemplate::class))
+            ->render($view);
+
+        self::assertStringContainsString('<video', $html);
+        self::assertStringContainsString('class="darkroom-video"', $html);
+        self::assertStringContainsString('type="video/mp4"', $html);
     }
 
     /**
