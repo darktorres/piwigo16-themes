@@ -10,7 +10,11 @@ use Piwigo\Asset\Event\GetPageAssets;
 use Piwigo\Controller\Event\RenderElementContent;
 use Piwigo\Controller\Projection\PictureElement;
 use Piwigo\Core\View;
+use Piwigo\Image\DerivativeImage;
 use Piwigo\Image\ImageStdParams;
+use Piwigo\Image\Projection\Image;
+use Piwigo\Image\Projection\SrcImageInfo;
+use Piwigo\Image\SrcImage;
 use Piwigo\Metadata\Event\FormatExifData;
 use Piwigo\PluginConfig\ExtensionContext;
 use Piwigo\PluginConfig\ExtensionInterface;
@@ -45,9 +49,14 @@ use Psr\Http\Message\ServerRequestInterface;
  *   template family (§5.10) respectively.
  * - `showUpgradeWarning()` is a one-time migration off pre-2018
  *   theme-selector values with no reachable path on a fresh port.
- * - `registerPictureTemplates()`/`returnPageStart()`/
- *   `getAllThumbnailsInCategory()` are real but belong to later phases
- *   (6/7), not this manifest/skeleton phase.
+ * - `registerPictureTemplates()`/`returnPageStart()` have no real
+ *   referent left: `registerPictureTemplates()` only ever registered the
+ *   4 legacy picture-info layout variants Phase 3 already collapsed to
+ *   one; `returnPageStart()` only ever exposed `$page['start']`, which
+ *   this port's own carousel data assembly (`onGetPageAssets()`, P61
+ *   Phase 7) never needed (it reads `SectionContext::$items` directly).
+ *   `getAllThumbnailsInCategory()` itself IS ported, in
+ *   `onGetPageAssets()` below.
  */
 final class Theme implements ExtensionInterface, SettingsPageInterface
 {
@@ -167,7 +176,8 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
         $settings = $this->currentSettings();
         [$pictureUrl, $largeImageUrl] = $this->buildAbsoluteShareUrls();
 
-        $this->requireContext()->template()->assignContext(new BootstrapDarkroomSocialSharingPageContext(
+        $context = $this->requireContext();
+        $context->template()->assignContext(new BootstrapDarkroomSocialSharingPageContext(
             enabled: $settings->socialEnabled,
             buttons: $settings->socialButtons,
             twitter: $settings->socialTwitter,
@@ -177,8 +187,80 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
             pictureUrl: $pictureUrl,
             largeImageUrl: $largeImageUrl,
         ));
+        $context->template()->assignContext(new BootstrapDarkroomCarouselPageContext(
+            items: $this->buildCarouselItems(),
+        ));
 
         return $event;
+    }
+
+    /**
+     * Real port of legacy `getAllThumbnailsInCategory()`
+     * (`include/themecontroller.php:169-254`, hooked on `loc_end_picture`/
+     * `loc_end_index`) -- this phase only wires the picture page (the
+     * carousel's own real caller today; `index.latte`'s thumbnails grid
+     * has no filmstrip). `SectionContext::$items` is the modern
+     * equivalent of legacy's `$page['items']` (both: the ordered id list
+     * of every image in the current browsing context) --
+     * `ImageReadFacade::findByIdsOrdered()` (P61-B) fetches them back in
+     * that exact order.
+     *
+     * @return list<BootstrapDarkroomCarouselItem>
+     */
+    private function buildCarouselItems(): array
+    {
+        if ($this->currentPicture === null) {
+            return [];
+        }
+
+        $context = $this->requireContext();
+        $section = $context->currentSection();
+        if ($section === null) {
+            return [];
+        }
+        $items = $section->items;
+        if ($items === [] || count($items) > BootstrapDarkroomCarouselPageContext::MAX_ITEMS) {
+            return [];
+        }
+
+        $images = $context->images()->findByIdsOrdered($items);
+        $currentImageId = $this->currentPicture->image->id->value;
+        $urlService = $context->url();
+
+        $carouselItems = [];
+        foreach ($images as $image) {
+            $squareUrl = $this->squareThumbnailUrl($image);
+            if ($squareUrl === null) {
+                continue;
+            }
+            $carouselItems[] = new BootstrapDarkroomCarouselItem(
+                imageId: $image->id->value,
+                pictureUrl: $urlService->duplicatePictureUrl([
+                    'image_id' => $image->id->value,
+                    'image_file' => $image->file,
+                ], ['start']),
+                squareUrl: $squareUrl,
+                name: $image->name ?? $image->file,
+                description: $image->comment ?? '',
+                isActive: $image->id->value === $currentImageId,
+            );
+        }
+
+        return $carouselItems;
+    }
+
+    private function squareThumbnailUrl(Image $image): ?string
+    {
+        $srcImage = new SrcImage(new SrcImageInfo(
+            id: $image->id->value,
+            path: $image->path,
+            representativeExt: $image->representativeExt,
+            width: $image->width,
+            height: $image->height,
+            rotation: $image->rotation,
+        ));
+
+        return DerivativeImage::getOne(ImageStdParams::SQUARE, $srcImage)?->getUrl();
     }
 
     /**

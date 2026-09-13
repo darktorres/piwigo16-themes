@@ -1,0 +1,21 @@
+{*
+  P61 Phase 7: real port of legacy `getAllThumbnailsInCategory()`'s own
+  carousel markup (`_slick_js.tpl`/`_photoswipe_js.tpl`'s shared `<a>`
+  list) -- a plain CSS `scroll-snap` filmstrip for this sub-item, no
+  PhotoSwipe click-to-open wiring yet (a later, separate sub-item; each
+  `<a>` here is a real, working link straight to that picture's own page
+  in the meantime, never a dead placeholder). `$DARKROOM_CAROUSEL_ITEMS`
+  is a plain `assignContext()` var (`Theme::onGetPageAssets()`), same
+  channel as `$DARKROOM_SOCIAL_*` in `picture.latte` -- see
+  `BootstrapDarkroomCarouselPageContext`'s own docblock.
+*}
+{if $DARKROOM_CAROUSEL_ITEMS !== []}
+  <div class="darkroom-carousel">
+    <a
+      n:foreach="$DARKROOM_CAROUSEL_ITEMS as $item"
+      href="{$item->pictureUrl}"
+      title="{$item->name}"
+      class="darkroom-carousel-item{if $item->isActive} is-active{/if}"
+    ><img src="{$item->squareUrl}" alt="{$item->name}" loading="lazy"></a>
+  </div>
+{/if}

@@ -695,6 +695,39 @@
     margin-block-end: 1rem;
   }
 
+  .darkroom-carousel {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-block-end: 0.5rem;
+    margin-block-end: 1rem;
+  }
+
+  .darkroom-carousel-item {
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+    opacity: 0.6;
+    border-block-end: 2px solid transparent;
+  }
+
+  .darkroom-carousel-item:hover,
+  .darkroom-carousel-item:focus {
+    opacity: 0.85;
+  }
+
+  .darkroom-carousel-item.is-active {
+    opacity: 1;
+    border-block-end-color: var(--darkroom-color-emphasis);
+  }
+
+  .darkroom-carousel-item img {
+    display: block;
+    height: 5rem;
+    width: 5rem;
+    object-fit: cover;
+  }
+
   .darkroom-picture-info {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
