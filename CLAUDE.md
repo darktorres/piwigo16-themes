@@ -176,19 +176,37 @@ flagged missing has since landed.
   pages" entry for the replacement `SettingsPageInterface` mechanism,
   which applies identically to themes via `ThemeRegistry::
   bootForSettingsPage()`.
-- **Raw DB access in maintain hooks — still fully open**: 22/137 themes
-  (16%) call `pwg_query()` in `admin/maintain.inc.php` —
-  `modus_16.3.0.1` (cited above, now a real `modus_17.0.0/` port) is one
-  concrete example, not the only one. `ExtensionContext` still has no
-  general DB surface — only the narrow `images()`/`users()`/`themes()`
-  read facades and `imagesWrite()`/`categoriesWrite()` write facades.
+- **Raw DB access in maintain hooks — closed, and it turned out to be a
+  non-issue, not just a solved one.** `ExtensionContext::db()` now
+  exists (`PluginId|ThemeId`-generic from the start, confirmed live:
+  `ThemeRegistry` really does call
+  `ExtensionContextFactory::build(ThemeId::from(...))` at every one of
+  its own lifecycle-hook call sites). But re-reading all 22/137 themes
+  (16%) that call `pwg_query()` in `admin/maintain.inc.php` — not a
+  sample, every one — found every single call is a `CONFIG_TABLE`
+  read/write, already `getSetting()`/`setSetting()`/`deleteSetting()`
+  territory. `modus_16.3.0.1` (cited in the old version of this note as
+  "one concrete example" of a real raw-DB need) is itself just `DELETE
+  FROM CONFIG_TABLE WHERE param="modus_theme"` — no theme in this
+  corpus ever actually needed row-addressable custom-table access the
+  way plugins' `BanIP_13.0.a`/`AdditionalPages_14.a` did.
 - **Settings-delete — closed, same as plugins.** Only 1/137 themes
   (`smartpocket_16.3.0`, cited above) calls `conf_delete_param()` in its
   maintain hook — vs. 95/406 (23%) in `../piwigo16-plugins` — but
   `ExtensionContext::deleteSetting()` now covers it either way.
 - **Raw DB access live in `themeconf.inc.php`**: 7/137 themes (5%) —
   smaller than plugins' 97/406, but real; check before assuming a
-  theme's own `themeconf.inc.php` is DB-free.
+  theme's own `themeconf.inc.php` is DB-free. 3 of the 7
+  (`hr_os_2.5.3`/`hr_os_xl_2.5.3`/`hr_glass_xl_2.4.3`) are the same
+  `CONFIG_TABLE`-only shape as the maintain-hook bullet above, just
+  located here instead. Of the other 4, `elegant_slick_1.0`/
+  `stripped_15.h`/`stripped_responsive_15.b` all run the same real
+  query shape (`SELECT ... FROM images WHERE id IN (...) ORDER BY
+  FIELD(id, ...)`) — an exact match for `ExtensionContext::images()`'s
+  `ImageReadFacade::findByIdsOrdered()`, already built. Only
+  `gally-default_1.5.1` (a comment-id → image-id lookup) has no
+  covering accessor today; no current port targets this theme, so
+  descoped as speculative rather than built ahead of a real caller.
 - **`pwg_mail()`, `ws_add_methods` — genuinely zero across every theme
   in this repo**, confirmed independently (not a script artifact —
   cross-checked with a separate plain `grep`, also zero). Unlike
