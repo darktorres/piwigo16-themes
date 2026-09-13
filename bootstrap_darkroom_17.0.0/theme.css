@@ -182,6 +182,21 @@
     color: inherit;
   }
 
+  /* `<button class="darkroom-icon-btn">` (the grid/list view toggle) needs
+     the browser's own default button chrome reset to match its `<a>`
+     siblings. */
+  button.darkroom-icon-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .darkroom-icon-btn.is-active {
+    color: var(--darkroom-color-emphasis);
+  }
+
   /* real values, themes/default/theme.css's own tagLevel1-5 scale
      (excluded here by loadParentCss: false, so re-declared) */
   .darkroom-tag-level5 {
@@ -625,6 +640,29 @@
     display: block;
   }
 
+  /* P61 Phase 7-C: real grid/list view toggle (legacy's own
+     `#btn-grid`/`#btn-list`, `js/view-toggle.ts`) -- a single column,
+     each row's own image/caption laid out side by side instead of
+     stacked, matching legacy's real `card-img-top`→`card-img-left`
+     switch without any per-thumbnail markup change (both
+     `thumbnails.latte`/`mainpage_categories.latte` stay `default`'s own
+     unmodified templates, CSS-only per Phase 5-D). */
+  #content.is-list-view #thumbnails.thumbnails,
+  #content.is-list-view .thumbnailCategories {
+    grid-template-columns: 1fr;
+  }
+
+  #content.is-list-view #thumbnails .wrap1 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: start;
+  }
+
+  #content.is-list-view #thumbnails .wrap2 {
+    flex: none;
+  }
+
   /* a plain nav-item link (no dropdown) needs the same block/padding
      treatment as .darkroom-dropdown-summary so adjacent nav items
      don't run together with no visible separation */
@@ -782,6 +820,31 @@
   .darkroom-rate-btn.is-selected {
     font-weight: bold;
     color: var(--darkroom-color-emphasis);
+  }
+
+  /* P61 Phase 7-C: real classes `themes/default/js/rating.ts` assigns
+     directly to each rate button once it hydrates `#rateForm`
+     (`button.className = "rateButtonStar(Full|Empty)"`, replacing
+     `.darkroom-rate-btn`/`.is-selected` above entirely) -- core's own
+     `default`-theme `rating-stars.gif` sprite is the real, already-
+     shared asset `modus`'s own real port already reuses this same way
+     (`themes/default/icon/rating-stars.gif`), not a per-theme icon. */
+  .rateButtonStarFull,
+  .rateButtonStarEmpty {
+    display: inline-block;
+    inline-size: 16px;
+    block-size: 16px;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    background-image: url("../default/icon/rating-stars.gif");
+    background-repeat: no-repeat;
+    background-position: 0 center;
+    cursor: pointer;
+  }
+
+  .rateButtonStarFull {
+    background-position: -16px center;
   }
 
   .darkroom-comment-form {

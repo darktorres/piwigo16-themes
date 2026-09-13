@@ -20,7 +20,7 @@
     {include 'infos_errors.latte'}
   </div>
 
-  <div id="content" class="darkroom-content{if isset($MENUBAR)} darkroom-content-with-menu{/if}">
+  <div id="content" class="darkroom-content{if isset($MENUBAR)} darkroom-content-with-menu{/if}{if $DARKROOM_VIEW_MODE === 'list'} is-list-view{/if}">
     <nav class="darkroom-navbar darkroom-navbar-contextual">
       <div class="darkroom-navbar-brand">
         <h2>{$title}<span n:if="$nbItems > 0" class="darkroom-badge">{$nbItems}</span></h2>
@@ -136,6 +136,15 @@
             <span class="{$action->icon}"></span> {$action->label}
           </a>
         </li>
+
+        {if isset($CATEGORIES) or isset($THUMBNAILS)}
+          <li class="darkroom-nav-item">
+            <button id="btn-grid" type="button" class="darkroom-icon-btn{if $DARKROOM_VIEW_MODE !== 'list'} is-active{/if}">{='Grid view'|translate}</button>
+          </li>
+          <li class="darkroom-nav-item">
+            <button id="btn-list" type="button" class="darkroom-icon-btn{if $DARKROOM_VIEW_MODE === 'list'} is-active{/if}">{='List view'|translate}</button>
+          </li>
+        {/if}
       </ul>
     </nav>
 

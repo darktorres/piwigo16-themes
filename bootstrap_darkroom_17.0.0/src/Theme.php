@@ -9,6 +9,7 @@ use Override;
 use Piwigo\Asset\AssetContribution;
 use Piwigo\Asset\Event\GetPageAssets;
 use Piwigo\Asset\LoadMode;
+use Piwigo\Auth\CookieService;
 use Piwigo\Controller\Event\RenderElementContent;
 use Piwigo\Controller\Projection\PictureElement;
 use Piwigo\Core\View;
@@ -214,6 +215,25 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
                 version: '17.0.0',
             );
         }
+
+        $context->template()->assignContext(new BootstrapDarkroomViewModePageContext(
+            viewMode: $context->cookies()->get('view') === 'list' ? 'list' : 'grid',
+        ));
+        // Real legacy `caps.ts`-style cookie-path passthrough (see
+        // `modus`'s own `Theme.php`, `new CookieService()->cookiePath()`)
+        // -- `js/view-toggle.ts` needs this to write the SAME cookie path
+        // the server reads back on the next page load. Contributed
+        // unconditionally, same real "no per-View asset hook reachable"
+        // compromise `modus` already accepts for its own caps/banner
+        // scripts -- the toggle buttons themselves only ever render on
+        // index.latte, and this script no-ops when they aren't present.
+        $context->template()->exposeData('darkroom_view_cookie_path', (new CookieService())->cookiePath());
+        $event->assets[] = AssetContribution::script(
+            'darkroom-view-toggle',
+            'themes/bootstrap_darkroom/dist/view-toggle.js',
+            loadMode: LoadMode::Footer,
+            version: '17.0.0',
+        );
 
         return $event;
     }
