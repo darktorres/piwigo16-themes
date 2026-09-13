@@ -91,7 +91,32 @@
    * rows, indent computed once, in CSS.
    */
   .darkroom-navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     background: var(--darkroom-color-accent);
+  }
+
+  /**
+   * Real legacy `header.tpl` navbar-main brand slot, found missing
+   * during the P61 closing audit (`BootstrapDarkroomLogoPageContext`).
+   */
+  .darkroom-site-brand {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    color: var(--darkroom-color-text);
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .darkroom-site-brand:hover,
+  .darkroom-site-brand:focus {
+    color: var(--darkroom-color-emphasis);
+  }
+
+  .darkroom-site-brand img {
+    max-height: 2rem;
   }
 
   .darkroom-navbar-nav {
@@ -532,6 +557,30 @@
   .thumbnails .nb-comments,
   .thumbnails .nb-hits {
     color: var(--darkroom-color-text-muted);
+  }
+
+  /**
+   * Real legacy `thumbnails.tpl`'s own `$theme_config->thumbnail_caption`
+   * effect (found missing during the P61 closing audit,
+   * `BootstrapDarkroomViewModePageContext`'s own docblock): grid-view-only
+   * refinement on top of core's own separate, global
+   * `show_thumbnail_caption` toggle -- captions stay visible in list view
+   * regardless.
+   */
+  #content.darkroom-hide-grid-captions:not(.is-list-view) .thumbLegend {
+    display: none;
+  }
+
+  /**
+   * Real legacy `thumbnails.tpl`'s own `thumbnail_cat_desc` styles
+   * (found missing during the P61 closing audit): 'simple' centers the
+   * description in a heading-weight line, 'advanced' (the default class
+   * shape, no extra rule needed) keeps it as plain left-aligned text.
+   */
+  .darkroom-thumb-desc-simple {
+    display: block;
+    text-align: center;
+    font-weight: bold;
   }
 
   /* month_calendar.latte */

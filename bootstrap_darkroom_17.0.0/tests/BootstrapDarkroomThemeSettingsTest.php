@@ -11,7 +11,11 @@ use Piwigo\Theme\BootstrapDarkroom\BootstrapDarkroomThemeSettings;
 test('defaults() matches legacy include/config.php\'s own $defaults exactly, for every field kept in this port', function (): void {
     $defaults = BootstrapDarkroomThemeSettings::defaults();
 
-    expect($defaults->logoImageEnabled)
+    expect($defaults->pageHeaderStyle)
+        ->toBe('jumbotron')
+        ->and($defaults->pageHeaderImage)
+        ->toBeNull()
+        ->and($defaults->logoImageEnabled)
         ->toBeFalse()
         ->and($defaults->logoImagePath)
         ->toBeNull()
@@ -59,6 +63,22 @@ test('fromArray() rejects an unknown thumbnail_linkto value', function (): void 
         'photoswipe' => true,
         'thumbnail_linkto' => 'not-a-real-target',
     ])->thumbnailLinkTo)->toBe('picture');
+});
+
+test('fromArray() rejects an unknown page_header_style value', function (): void {
+    expect(BootstrapDarkroomThemeSettings::fromArray([
+        'page_header_style' => 'not-a-real-style',
+    ])->pageHeaderStyle)->toBe('jumbotron');
+});
+
+test('fromArray() treats an empty page_header_image the same as absent, both null', function (): void {
+    expect(BootstrapDarkroomThemeSettings::fromArray([
+        'page_header_image' => '',
+    ])->pageHeaderImage)->toBeNull()
+        ->and(BootstrapDarkroomThemeSettings::fromArray([])->pageHeaderImage)->toBeNull()
+        ->and(BootstrapDarkroomThemeSettings::fromArray([
+            'page_header_image' => 'img/hero.jpg',
+        ])->pageHeaderImage)->toBe('img/hero.jpg');
 });
 
 test('fromArray() rejects an unknown thumbnail_cat_desc value', function (): void {
@@ -116,6 +136,8 @@ test('fromArray() treats an empty logo_image_path the same as absent, both null'
 
 test('fromArray() round-trips real, valid data exactly', function (): void {
     $data = [
+        'page_header_style' => 'hero',
+        'page_header_image' => 'img/hero.jpg',
         'logo_image_enabled' => true,
         'logo_image_path' => 'img/logo.png',
         'photoswipe' => true,

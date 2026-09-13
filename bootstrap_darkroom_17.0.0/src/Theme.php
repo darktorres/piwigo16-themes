@@ -83,10 +83,16 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
     private ?PictureElement $currentPicture = null;
 
     /**
-     * Real legacy `themeconf.inc.php` boot-time video-extension
-     * registration: `$conf['file_ext'] = array_merge($conf['file_ext'],
-     * $video_ext, array_map('strtoupper', $video_ext));` with
-     * `$video_ext = ['mp4', 'm4v']`.
+     * Real legacy `themeconf.inc.php` boot-time registration, both real
+     * halves of it -- found split apart during the P61 closing audit
+     * (only the video-extension half had ever actually been wired):
+     * `$conf['file_ext'] = array_merge($conf['file_ext'], $video_ext,
+     * array_map('strtoupper', $video_ext));` with `$video_ext = ['mp4',
+     * 'm4v']`, and `pwg_set_session_var('show_metadata', true);` (the
+     * picture page's EXIF/IPTC metadata panel starts expanded by
+     * default, matching `ExtensionContext::setShowMetadataEnabled()`'s
+     * own docblock -- P61-C built this method specifically for this
+     * theme to call here).
      */
     #[Override]
     public function boot(ExtensionContext $context): void
@@ -99,6 +105,8 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
             ...self::VIDEO_EXTENSIONS,
             ...array_map(strtoupper(...), self::VIDEO_EXTENSIONS),
         ];
+
+        $context->setShowMetadataEnabled(true);
     }
 
     #[Override]
@@ -218,11 +226,26 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
 
         $context->template()->assignContext(new BootstrapDarkroomViewModePageContext(
             viewMode: $context->cookies()->get('view') === 'list' ? 'list' : 'grid',
+            thumbnailNbImages: $settings->thumbnailNbImages,
+            thumbnailCaption: $settings->thumbnailCaption,
+        ));
+        $context->template()->assignContext(new BootstrapDarkroomDisplayPageContext(
+            catDescriptions: $settings->catDescriptions,
+            catNbImages: $settings->catNbImages,
+            thumbnailDesc: $settings->thumbnailDesc,
+            thumbnailCatDesc: $settings->thumbnailCatDesc,
         ));
         $context->template()->assignContext(new BootstrapDarkroomPageHeaderPageContext(
             style: $settings->pageHeaderStyle,
             image: $settings->pageHeaderImage,
         ));
+        $context->template()->assignContext(new BootstrapDarkroomLogoPageContext(
+            enabled: $settings->logoImageEnabled,
+            path: $settings->logoImagePath,
+            galleryTitle: $context->config()->galleryTitle,
+            homeUrl: $context->url()->getGalleryHomeUrl(),
+        ));
+        $this->addCustomCssAsset($event);
         // Real legacy `caps.ts`-style cookie-path passthrough (see
         // `modus`'s own `Theme.php`, `new CookieService()->cookiePath()`)
         // -- `js/view-toggle.ts` needs this to write the SAME cookie path
@@ -496,6 +519,52 @@ final class Theme implements ExtensionInterface, SettingsPageInterface
         if (is_file($path)) {
             unlink($path);
         }
+    }
+
+    /**
+     * Real legacy `header.tpl`: `{if file_exists("local/bootstrap_darkroom/custom.css")}
+     * {combine_css path="local/bootstrap_darkroom/custom.css" order=10000}{/if}`
+     * -- found unwired entirely during the P61 closing audit:
+     * `readCustomCssFile()`/`saveCustomCssFile()` already gave the admin
+     * settings page a real read/write round-trip onto this file, but
+     * nothing ever contributed it to an actual page, so saved custom CSS
+     * never took visible effect.
+     *
+     * **Not** a real static-file `AssetContribution::css()` target
+     * (a `local/`-relative path, matching legacy's own) -- found live,
+     * a genuine 404: `local/` is deliberately never web-reachable in
+     * this fork's own architecture (`docker/Caddyfile`'s own real
+     * `@deniedRelocated` block, mirrored by `public/.htaccess`'s
+     * equivalent rule; `Template::localCssRules()`'s own, differently-
+     * located per-theme override file, `local/css/{theme}-rules.css`,
+     * has the exact same real gap -- confirmed by its own tests only
+     * ever asserting the registered path string, never a real HTTP
+     * fetch -- out of scope to fix here, this theme's own feature only).
+     * `AssetContribution::inlineCss()` (added this same audit, a real,
+     * narrow, additive core capability -- the file's own *content* is
+     * always readable server-side regardless of whether `local/` itself
+     * is ever web-reachable) is the real fix: read once per page,
+     * emitted as a literal `<style>` block. `order: 10000` matches
+     * legacy's own value exactly (loads after every other stylesheet,
+     * including this theme's own `theme.css`).
+     */
+    private function addCustomCssAsset(GetPageAssets $event): void
+    {
+        $path = $this->customCssFilePath();
+        if (! is_file($path)) {
+            return;
+        }
+
+        $css = file_get_contents($path);
+        if ($css === false || $css === '') {
+            return;
+        }
+
+        $event->assets[] = AssetContribution::inlineCss(
+            $css,
+            id: 'darkroom-custom-css',
+            order: 10000,
+        );
     }
 
     /**

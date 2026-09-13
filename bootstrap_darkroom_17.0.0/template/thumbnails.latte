@@ -1,0 +1,29 @@
+{layout $ROOT_PATH . 'themes/default/template/thumbnails.latte'}
+
+{*
+  Found missing during the P61 closing audit: `BootstrapDarkroomThemeSettings::
+  $thumbnailDesc`/`$thumbnailCatDesc` (real legacy `thumbnails.tpl` fields,
+  kept since Phase 3) were stored/read/exposed in the admin form but never
+  actually consumed -- Phase 5-D reused `default`'s own `thumbnails.latte`
+  unmodified, which has no concept of a photo's own description at all
+  (`ImageThumbnail::$description`, restored the same day this file landed,
+  see its own docblock). Both settings default OFF/'simple' and match
+  `default`'s own already-shipped behavior (plain name) exactly at those
+  defaults, so this is a dead-setting-only-when-toggled gap, not a visible
+  default-behavior regression like the sibling `mainpage_categories.latte`
+  fix. `thumbnail_caption`'s own real effect (a view-mode-aware refinement,
+  not a duplicate of core's own global `show_thumbnail_caption`) is
+  CSS-only -- see `theme.css`'s own `.darkroom-hide-grid-captions` rule,
+  no template seam needed for that one.
+*}
+
+{varType bool $DARKROOM_THUMBNAIL_DESC}
+{varType string $DARKROOM_THUMBNAIL_CAT_DESC}
+
+{block thumbName}
+  {if $DARKROOM_THUMBNAIL_DESC && $thumbDescription !== null}
+    <span class="thumbName darkroom-thumb-desc{if $DARKROOM_THUMBNAIL_CAT_DESC === 'simple'} darkroom-thumb-desc-simple{/if}">{$thumbDescription}</span>
+  {else}
+    {include parent}
+  {/if}
+{/block}

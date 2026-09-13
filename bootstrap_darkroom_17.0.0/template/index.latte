@@ -20,10 +20,10 @@
     {include 'infos_errors.latte'}
   </div>
 
-  <div id="content" class="darkroom-content{if isset($MENUBAR)} darkroom-content-with-menu{/if}{if $DARKROOM_VIEW_MODE === 'list'} is-list-view{/if}">
+  <div id="content" class="darkroom-content{if isset($MENUBAR)} darkroom-content-with-menu{/if}{if $DARKROOM_VIEW_MODE === 'list'} is-list-view{/if}{if !$DARKROOM_THUMBNAIL_CAPTION} darkroom-hide-grid-captions{/if}">
     <nav class="darkroom-navbar darkroom-navbar-contextual">
       <div class="darkroom-navbar-brand">
-        <h2>{$title}<span n:if="$nbItems > 0" class="darkroom-badge">{$nbItems}</span></h2>
+        <h2>{$title}<span n:if="$DARKROOM_THUMBNAIL_NB_IMAGES && $nbItems > 0" class="darkroom-badge">{$nbItems}</span></h2>
         {$selectedTagsTemplate}
       </div>
 

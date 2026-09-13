@@ -12,11 +12,39 @@
   `default`'s own shell already renders every block as its own
   independent unit in `$blocks`' natural order, which this file
   matches instead.
+
+  The `.darkroom-site-brand` link (found missing during the P61 closing
+  audit) is legacy's own real `header.tpl` navbar-main brand slot:
+  `{if logo_image_enabled && logo_image_path !== ''}<img ...>{else}
+  {$GALLERY_TITLE}{/if}`. `MenubarView` itself has no `GALLERY_TITLE`/
+  `U_HOME` property (only `$blocks`), and core's own real
+  `Piwigo\Page\Projection\PageHeaderPageContext` (which does carry
+  `GALLERY_TITLE`/`U_HOME`) is assigned too LATE to reach this file --
+  a real bug caught by live verification: `PageHeaderRenderer::
+  prepareContext()` runs AFTER `Menu\BlockManager`'s own
+  `Renderer::render(new MenubarView(...))` call (menubar HTML is built as
+  page *content*, consumed by the page shell afterward), so both rendered
+  genuinely blank here. `BootstrapDarkroomLogoPageContext` (this theme's
+  own) computes `DARKROOM_GALLERY_TITLE`/`DARKROOM_HOME_URL` itself
+  instead, from `ExtensionContext::config()`/`url()` directly, at the one
+  hook proven to run early enough for every page (`GetPageAssets`, via
+  `Renderer::render()`'s own unconditional `dispatchPageAssetsOnce()` at
+  the top of every render, menubar's own included). `$ROOT_URL` is still
+  fine to read directly -- unconditionally assigned by
+  `Template::renderView()` itself, no context/ordering hazard at all.
+  Rendered outside `$blocks`' own `{if}` (unlike legacy, whose brand and
+  blocks share one bar unconditionally too) so the brand still shows even
+  on the rare real page with zero enabled menu blocks.
 *}
-{if $blocks !== []}
-  <nav class="darkroom-navbar" aria-label="{='Menu'|translate}">
-    <ul class="darkroom-navbar-nav">
-      <li n:foreach="$blocks as $id => $block" id="{$id}" class="darkroom-nav-item">{$block->raw_content}</li>
-    </ul>
-  </nav>
-{/if}
+<nav class="darkroom-navbar" aria-label="{='Menu'|translate}">
+  <a class="darkroom-site-brand" href="{$DARKROOM_HOME_URL}">
+    {if $DARKROOM_LOGO_ENABLED && $DARKROOM_LOGO_PATH !== null}
+      <img src="{$ROOT_URL}{$DARKROOM_LOGO_PATH}" alt="{$DARKROOM_GALLERY_TITLE}">
+    {else}
+      {$DARKROOM_GALLERY_TITLE}
+    {/if}
+  </a>
+  <ul n:if="$blocks !== []" class="darkroom-navbar-nav">
+    <li n:foreach="$blocks as $id => $block" id="{$id}" class="darkroom-nav-item">{$block->raw_content}</li>
+  </ul>
+</nav>

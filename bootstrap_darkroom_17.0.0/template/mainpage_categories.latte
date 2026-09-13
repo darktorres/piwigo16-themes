@@ -1,0 +1,27 @@
+{layout $ROOT_PATH . 'themes/default/template/mainpage_categories.latte'}
+
+{*
+  Found missing during the P61 closing audit: `BootstrapDarkroomThemeSettings::
+  $catDescriptions`/`$catNbImages` (real legacy `mainpage_categories.tpl`
+  fields, kept since Phase 3) were stored/read/exposed in the admin form
+  but never actually consumed -- Phase 5-D reused `default`'s own
+  `mainpage_categories.latte` unmodified (a real, correct decision for the
+  file's own *structural* markup, but it silently dropped these two
+  settings' entire effect in the process). `catDescriptions` defaults OFF
+  in both legacy and this port, while `default`'s own template shows a
+  category's description whenever one exists, regardless of any setting --
+  a real default-behavior inversion, not just a dead toggle. Two new,
+  minimal seams on `default`'s own shared template (`{block catNbImages}`/
+  `{block catDescription}`) carry the real fix without a full-block copy.
+*}
+
+{varType bool $DARKROOM_CAT_DESCRIPTIONS}
+{varType bool $DARKROOM_CAT_NB_IMAGES}
+
+{block catNbImages}
+  {if $DARKROOM_CAT_NB_IMAGES}{include parent}{/if}
+{/block}
+
+{block catDescription}
+  {if $DARKROOM_CAT_DESCRIPTIONS}{include parent}{/if}
+{/block}
